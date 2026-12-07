@@ -1,20 +1,51 @@
 extends Node
 
+signal albumsReady
+signal scanProgress(ratio: float)
+
 var albumPath : String = "res://audio/music/Albums/"
 var albumList : Array[MusicPlaylist]
+var albumsLoaded : bool = false
 
 #@export var imageDataString : String
 #var file = null
 
-# Called when the node enters the scene tree for the first time.
+## Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#file = FileAccess.open("res://imageTest.txt", FileAccess.WRITE)
-	createAlbumList()
+	#if not OS.has_feature("web"):
+		#createAlbumList()
 	#print(albumList)
 	#file.store_string(imageDataString)
 	#file.close()
+	pass
+
+func countTracks() -> int:
+	var n := 0
+	for a in ResourceLoader.list_directory(albumPath):
+		if not a.contains("/"):
+			continue
+		for t in ResourceLoader.list_directory(albumPath + a):
+			if t.contains(".ogg"):
+				n += 1
+	return n
+
+# Called from your loading screen
+func loadMusicPack(packName: String) -> void:
+	# Editor/desktop: the files are already in res://, nothing to download
+	if OS.has_feature("web"):
+		var ok : bool = await PackLoader.load_pack(packName) # make load_pack return a bool
+		if not ok:
+			push_error("Music pack failed to load")
+			albumsReady.emit()
+			return
+	await createAlbumList()
+	albumsLoaded = true
+	albumsReady.emit()
 
 func createAlbumList() -> void:
+	var totalTracks := countTracks()
+	var doneTracks := 0
 	# Check for Albums in Folder
 	var aL : Array[MusicPlaylist]
 	if ResourceLoader.list_directory(albumPath):
@@ -36,6 +67,7 @@ func createAlbumList() -> void:
 					var mTrack : MusicTrack = MusicTrack.new()
 					# Import Metadata
 					var stream = ResourceLoader.load(albumPath + a + t) as AudioStreamOggVorbis
+					await get_tree().process_frame
 					mTrack.track = stream
 					var tags = stream.tags
 					#for k in tags.keys():
@@ -67,6 +99,8 @@ func createAlbumList() -> void:
 							#print(mTrack.name + ": Cover ART FOUND")
 					#print(t)
 					albumTracks.append(mTrack)
+					doneTracks += 1
+					scanProgress.emit(float(doneTracks) / max(totalTracks, 1))
 			album.name = a.left(-1)
 			albumTracks.sort_custom(func(x,y): return x.trackNum < y.trackNum)
 			album.tracks = albumTracks

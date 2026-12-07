@@ -12,8 +12,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_i0c2x")
 
-[node name="XpWelcome" type="Sprite2D" parent="." unique_id=2051920741]
-position = Vector2(320, 180)
+[node name="XpWelcome" type="TextureRect" parent="." unique_id=1544597897]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
 scale = Vector2(1, 0.75)
 texture = ExtResource("1_e04e5")
 
@@ -30,3 +36,19 @@ offset_right = 256.0
 offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="StatusLabel" type="Label" parent="." unique_id=1100718151]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = 38.0
+offset_right = 260.0
+offset_bottom = 61.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "STATUS LABEL"
+horizontal_alignment = 1
