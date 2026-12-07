@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: ["master"]
     types: [closed]
-    workflow_dispatch:
+  workflow_dispatch:
     inputs:
       version:
         description: 'Version tag (e.g. v0.1.12)'
@@ -53,11 +53,11 @@ jobs:
           relative_project_path: ./
           cache: true
           archive_output: true
-          presets_to_export: 'win, linux, web, macos'
+          presets_to_export: 'win, linux, macos'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      
-            - name: Set up Godot for web export
+
+      - name: Set up Godot for web export
         run: |
           V=4.7.2
           mkdir -p ~/godot-bin
@@ -92,8 +92,9 @@ jobs:
       - name: Zip web build into the archive folder
         run: |
           mkdir -p "${{ steps.export.outputs.archive_directory }}"
+          ARCHIVE_DIR="$(realpath "${{ steps.export.outputs.archive_directory }}")"
           cd build/web
-          zip -qr "${{ steps.export.outputs.archive_directory }}/web.zip" .
+          zip -qr "$ARCHIVE_DIR/web.zip" .
 
       - name: Upload web build for testing
         if: ${{ inputs.dry_run == true }}
