@@ -27,6 +27,7 @@ MusicManager="*uid://klqktsr2spx7"
 globalParameters="*res://global_parameters.gd"
 MusicFiles="*res://musicFiles.gd"
 WebDirectory="*uid://0m14oerlycsp"
+PackLoader="*uid://chwyed0kbon2i"
 
 [display]
 

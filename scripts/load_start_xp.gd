@@ -2,20 +2,60 @@ extends Control
 
 @export var NEXT_SCENE_PATH: String = "res://scenes/game.tscn"
 
-var progress = []
+var progress := []
+var downloadRatio := 0.0
+var scanRatio := 0.0
+var phase := "download"
+var sceneRequested := false
+var finished := false
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	PackLoader.progress_changed.connect(_on_download_progress)
+	MusicFiles.scanProgress.connect(func(r: float):
+		phase = "scan"
+		scanRatio = r)
+	await MusicFiles.loadMusicPack("music.pck")
+	phase = "scene"
 	ResourceLoader.load_threaded_request(NEXT_SCENE_PATH)
+	sceneRequested = true
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _on_download_progress(ratio: float, downloaded: int, total: int) -> void:
+	downloadRatio = ratio
+	var mb := downloaded / 1048576.0
+	if total > 0:
+		$StatusLabel.text = "Downloading music… %.0f / %.0f MB" % [mb, total / 1048576.0]
+	else:
+		$StatusLabel.text = "Downloading music… %.0f MB" % mb
+
 func _process(_delta: float) -> void:
-	var status = ResourceLoader.load_threaded_get_status(NEXT_SCENE_PATH, progress)
-	$ProgressBar.value = progress[0] * 100
-	if status == ResourceLoader.THREAD_LOAD_LOADED:
-		$ProgressBar.value = 100
-		await get_tree().create_timer(0.5).timeout
-		MusicManager.is_looping_song = false
-		MusicManager.stop_music.emit()
-		var scene = ResourceLoader.load_threaded_get(NEXT_SCENE_PATH)
-		get_tree().change_scene_to_packed(scene)
+	if finished:
+		return
+
+	var target := 0.0
+	match phase:
+		"download":
+			target = downloadRatio * 60.0
+		"scan":
+			$StatusLabel.text = "Reading music library…"
+			target = 60.0 + scanRatio * 20.0
+		"scene":
+			$StatusLabel.text = "Starting…"
+			var status = ResourceLoader.load_threaded_get_status(NEXT_SCENE_PATH, progress)
+			target = 80.0 + progress[0] * 20.0
+			if status == ResourceLoader.THREAD_LOAD_LOADED:
+				_finish()
+			elif status == ResourceLoader.THREAD_LOAD_FAILED:
+				finished = true
+				push_error("Failed to load " + NEXT_SCENE_PATH)
+
+	# Smooth the bar so it glides instead of jumping
+	$ProgressBar.value = lerpf($ProgressBar.value, target, 0.15)
+
+func _finish() -> void:
+	finished = true
+	$ProgressBar.value = 100
+	await get_tree().create_timer(0.5).timeout
+	MusicManager.is_looping_song = false
+	MusicManager.stop_music.emit()
+	var scene = ResourceLoader.load_threaded_get(NEXT_SCENE_PATH)
+	get_tree().change_scene_to_packed(scene)

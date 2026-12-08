@@ -9,6 +9,10 @@ on:
       version:
         description: 'Version tag (e.g. v0.1.12)'
         required: true
+      dry_run:
+        description: 'Build only, skip release and itch publish'
+        type: boolean
+        default: true
 
 jobs:
   deploy:
@@ -49,11 +53,59 @@ jobs:
           relative_project_path: ./
           cache: true
           archive_output: true
-          presets_to_export: 'win, linux, web, macos'
+          presets_to_export: 'win, linux, macos'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      
+
+      - name: Set up Godot for web export
+        run: |
+          V=4.7.2
+          mkdir -p ~/godot-bin
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${V}-stable/Godot_v${V}-stable_linux.x86_64.zip"
+          unzip -q godot.zip -d ~/godot-bin
+          mv ~/godot-bin/Godot_v${V}-stable_linux.x86_64 ~/godot-bin/godot
+          chmod +x ~/godot-bin/godot
+
+          curl -fsSL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${V}-stable/Godot_v${V}-stable_export_templates.tpz"
+          unzip -q templates.tpz -d tpz
+          mkdir -p ~/.local/share/godot/export_templates/${V}.stable
+          mv tpz/templates/* ~/.local/share/godot/export_templates/${V}.stable/
+
+      - name: Export web build (base + music pack)
+        run: |
+          mkdir -p build/web
+          # Import can exit non-zero on some versions; the exports below fail loudly if it really broke
+          ~/godot-bin/godot --headless --path . --import || true
+          ~/godot-bin/godot --headless --path . --export-release "web" build/web/index.html
+          ~/godot-bin/godot --headless --path . --export-pack "web-music" build/web/music.pck
+          python3 tools/make_manifest.py build/web
+
+      - name: Sanity-check web build
+        run: |
+          test -f build/web/music.pck || { echo "music.pck missing"; exit 1; }
+          grep -q '"music.pck"' build/web/packs.json || { echo "manifest missing music.pck"; exit 1; }
+          # Adjust to itch's current per-file limit
+          if [ -n "$(find build/web -type f -size +190M)" ]; then
+            echo "A web file is too close to itch's size limit"; ls -lh build/web; exit 1
+          fi
+
+      - name: Zip web build into the archive folder
+        run: |
+          mkdir -p "${{ steps.export.outputs.archive_directory }}"
+          ARCHIVE_DIR="$(realpath "${{ steps.export.outputs.archive_directory }}")"
+          cd build/web
+          zip -qr "$ARCHIVE_DIR/web.zip" .
+
+      - name: Upload web build for testing
+        if: ${{ inputs.dry_run == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build-test
+          path: ${{ steps.export.outputs.archive_directory }}/web.zip
+          retention-days: 3
+
       - name: Create Release
+        if: ${{ inputs.dry_run != true }}
         uses: ncipollo/release-action@v1.21.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -64,6 +116,7 @@ jobs:
           removeArtifacts: true
 
       - name: Publish to Itch
+        if: ${{ inputs.dry_run != true }}
         uses: Ayowel/butler-to-itch@v1.2.0
         with:
           butler_key: ${{ secrets.ITCHIO_TOKEN }}
