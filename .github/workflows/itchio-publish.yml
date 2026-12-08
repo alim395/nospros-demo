@@ -71,19 +71,39 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates/${V}.stable
           mv tpz/templates/* ~/.local/share/godot/export_templates/${V}.stable/
 
-      - name: Export web build (base + music pack)
+      - name: Export web build (base + packs)
         run: |
           mkdir -p build/web
           # Import can exit non-zero on some versions; the exports below fail loudly if it really broke
           ~/godot-bin/godot --headless --path . --import || true
           ~/godot-bin/godot --headless --path . --export-release "web" build/web/index.html
-          ~/godot-bin/godot --headless --path . --export-pack "web-music" build/web/music.pck
+
+          # Every preset named web-<name> becomes <name>.pck
+          count=0
+          while read -r p; do
+            echo "Exporting pack: $p"
+            ~/godot-bin/godot --headless --path . --export-pack "$p" "build/web/${p#web-}.pck" < /dev/null \
+              || { echo "Export of $p failed"; exit 1; }
+            count=$((count+1))
+          done < <(grep -oP '^name="\Kweb-[^"]+' export_presets.cfg)
+          [ "$count" -gt 0 ] || { echo "No web-* presets found"; exit 1; }
+
           python3 tools/make_manifest.py build/web
 
       - name: Sanity-check web build
         run: |
-          test -f build/web/music.pck || { echo "music.pck missing"; exit 1; }
-          grep -q '"music.pck"' build/web/packs.json || { echo "manifest missing music.pck"; exit 1; }
+          # Packs the game can't start without
+          for required in music; do
+            test -f "build/web/$required.pck" || { echo "$required.pck missing"; exit 1; }
+          done
+
+          # Every exported pack must be in the manifest
+          for pck in build/web/*.pck; do
+            name=$(basename "$pck")
+            [ "$name" = "index.pck" ] && continue
+            grep -q "\"$name\"" build/web/packs.json || { echo "manifest missing $name"; exit 1; }
+          done
+
           # Adjust to itch's current per-file limit
           if [ -n "$(find build/web -type f -size +190M)" ]; then
             echo "A web file is too close to itch's size limit"; ls -lh build/web; exit 1
