@@ -1,0 +1,46 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c8hmoyr1ibanb"]
+
+[ext_resource type="Texture2D" uid="uid://l5salsybotiq" path="res://scenes/webPages/webGIFs/spaceship1/spaceship1_spritesheet.png" id="1_mqhx4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xx4w7"]
+atlas = ExtResource("1_mqhx4")
+region = Rect2(0, 0, 562, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qqj1"]
+atlas = ExtResource("1_mqhx4")
+region = Rect2(562, 0, 562, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tblf4"]
+atlas = ExtResource("1_mqhx4")
+region = Rect2(1124, 0, 562, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbfm8"]
+atlas = ExtResource("1_mqhx4")
+region = Rect2(0, 44, 562, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hs67q"]
+atlas = ExtResource("1_mqhx4")
+region = Rect2(562, 44, 562, 44)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xx4w7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qqj1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tblf4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbfm8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hs67q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]

@@ -1,11 +1,16 @@
 extends customWindow
 
-@export var myTaskButton : taskbarButton
+#@export var myTaskButton : taskbarButton
 var isMinimize : bool = false
 
 @export var desktopWallpaper : TextureRect
 @export var defaultWallpaper : Texture2D
 var wallpaperPath : String = "res://sprites/backgrounds/wallpapers/"
+
+# Extra Photos
+var extraPath : String = "res://sprites/backgrounds/extras/"
+@export var extraEnabled : bool = false
+var extrasGenerated : bool = false
 
 @export var folderRows : FlowContainer
 var pBScene: PackedScene = preload("res://scenes/buttons/photoButton.tscn")
@@ -20,28 +25,38 @@ func _ready() -> void:
 			desktopWallpaper.texture = defaultWallpaper
 	setProgamIcon(globalParameters.icon_dict.get("Picture"))
 	generatePhotoButtons()
+	if extraEnabled or globalParameters.extraPhotosUnlocked:
+		generateExtraPhotoButtons()
 
 func generatePhotoButtons() -> void:
-	if ResourceLoader.list_directory(wallpaperPath):
-		var photoNames : PackedStringArray = ResourceLoader.list_directory(wallpaperPath)
-		for p in photoNames:
-			# Ignore Directories
-			if p.contains("/"):
-				continue
-			var photo : Texture2D = ResourceLoader.load(wallpaperPath + p) as Texture2D
-			if photo:
-				var pB = pBScene.instantiate()
-				pB.call("setPhoto", photo)
-				var pName : String = p.split(".")[0].replace("_", " ")
-				pB.call("setLabel", pName)
-				var pBButton : TextureButton = pB.pButton
-				if pBButton:
-					pBButton.connect("pressed", _on_photo_button_pressed.bind(pBButton))
-				folderRows.add_child(pB)
+	addPhotoButtons(wallpaperPath)
+
+func generateExtraPhotoButtons() -> void:
+	if extrasGenerated:
+		return
+	extrasGenerated = true
+	globalParameters.extraPhotosUnlocked = true
+	addPhotoButtons(extraPath)
+
+func addPhotoButtons(path : String) -> void:
+	for p in ResourceLoader.list_directory(path):
+		if p.contains("/"):
+			continue   # ignore directories
+		var photo : Texture2D = ResourceLoader.load(path + p) as Texture2D
+		if not photo:
+			continue
+		var pB = pBScene.instantiate()
+		pB.call("setPhoto", photo)
+		pB.call("setLabel", p.split(".")[0].replace("_", " "))
+		var pBButton : TextureButton = pB.pButton
+		if pBButton:
+			pBButton.connect("pressed", _on_photo_button_pressed.bind(pBButton))
+		folderRows.add_child(pB)
 
 func _on_photo_button_pressed(source: TextureButton) -> void:
 	MusicManager.sfx_player.play_SFX_from_library_poly("click")
 	globalParameters.defaultWallpaper = source.texture_normal
+	globalParameters.registerWallpaper(globalParameters.defaultWallpaper)
 	if desktopWallpaper:
 		desktopWallpaper.texture = globalParameters.defaultWallpaper
 
@@ -59,8 +74,8 @@ func _on_close_button_button_up() -> void:
 
 func closeWindow() -> void:
 	myWindow.visible = false
-	if get_parent():
-		%AppManager.taskBar.closeTask("Picture")
+	if myTaskButton:
+		myTaskButton.close_task()
 
 func _on_minimize_button_button_up() -> void:
 	super._on_minimize_button_button_up()

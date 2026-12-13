@@ -2,6 +2,16 @@ extends Node
 
 enum TaskThemes {Luna, OliveGreen, Embedded, Metallic, Royale, RoyaleDark, Zune}
 enum buttonStyle {Classic, Y2K}
+enum filesize_unit {
+	## Bytes
+	Bytes, 
+	## KiloBytes
+	KB, 
+	## MegaBytes
+	MB, 
+	## GigaBytes
+	GB
+}
 
 # Window Themes
 var LunaTheme : Theme = load("res://themes/eXP/eXP_Luna.tres")
@@ -29,6 +39,7 @@ var icon_dict : Dictionary[String, Texture2D]
 @export var highFidelity : bool
 @export var crtFilter : bool
 @export var smallIcons : bool
+@export var extraPhotosUnlocked : bool
 @export var defaultTheme : TaskThemes
 @export var defaultWindowTheme : Theme
 @export var defaultButtonStyle : buttonStyle
@@ -50,12 +61,37 @@ var pfpIndex = 0
 signal GetTrolled
 signal CloseAppSignal(taskApp:String)
 signal unlockWMP
+signal secret4Unlocked
+signal secret5Unlocked
 
 @export var secret1 : bool = false
 @export var secret2 : bool = false
 @export var secret3 : bool = false
 var secret3Array : Array[String]
 @export var creditsBool : bool = false
+
+@export var secret4 : bool = false
+var secret4Array : Array[String]
+const SECRET4_PAGES : Array[String] = [
+	"JPB - Bliss",
+	"JPB - Red Moon Desert",
+	"JPB - Follow Me",
+	"JPB - Astronaut",
+	"JPB - Cook Islands",
+]
+
+@export var secret5 : bool = false
+var secret5Progress : int = 0
+const SECRET5_SEQUENCE : Array = [
+	["Red_Moon"],                 # Red
+	["Autumn", "Follow_Me"],      # Orange (Either Or)
+	["Tulips"],                   # Yellow
+	["Bliss"],                    # Green
+	["Azul"],                     # Blue
+	["Purple_Flower"],            # Purple
+]
+
+@export var gameNode : Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -87,3 +123,38 @@ func activateWMP() -> void:
 
 func closeApp(taskApp : String) -> void:
 	CloseAppSignal.emit(taskApp)
+
+# Records a visit to a blog entry, flips secret4 once all photoblogs are seen
+func registerBlogVisit(pageName : String) -> void:
+	if secret4 or not SECRET4_PAGES.has(pageName) or secret4Array.has(pageName):
+		return
+	secret4Array.append(pageName)
+	print("Secret 4 progress: %d/%d" % [secret4Array.size(), SECRET4_PAGES.size()])
+	if secret4Array.size() >= SECRET4_PAGES.size():
+		secret4 = true
+		print("SECRET 4 UNLOCKED")
+		#MusicManager.sfx_player.play_SFX_from_library_poly("notify")
+		secret4Unlocked.emit()
+
+# Tracks wallpaper changes, flips secret5 once the rainbow sequence is applied in order
+func registerWallpaper(wallpaper : Texture2D) -> void:
+	if secret5 or wallpaper == null:
+		return
+	var wName : String = wallpaper.resource_path.get_file().get_basename()
+	if SECRET5_SEQUENCE[secret5Progress].has(wName):
+		secret5Progress += 1
+	elif secret5Progress > 0 and SECRET5_SEQUENCE[secret5Progress - 1].has(wName):
+		return
+	elif SECRET5_SEQUENCE[0].has(wName):
+		secret5Progress = 1 # Restart Sequence if wrong wallpaper
+	else:
+		secret5Progress = 0
+	print("Secret 5 progress: %d/%d" % [secret5Progress, SECRET5_SEQUENCE.size()])
+	if secret5Progress >= SECRET5_SEQUENCE.size():
+		secret5 = true
+		print("SECRET 5 UNLOCKED")
+		secret5Unlocked.emit()
+
+# True if the secret flag is set
+func isSecretUnlocked(secretName : String) -> bool:
+	return bool(get(secretName)) if secretName in self else false

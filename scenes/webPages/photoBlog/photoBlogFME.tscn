@@ -1,0 +1,285 @@
+[gd_scene format=3 uid="uid://c57y1nt8w3m5k"]
+
+[ext_resource type="Theme" uid="uid://diofr3kthuaw" path="res://themes/eXP/eXP_Luna.tres" id="1_du2nv"]
+[ext_resource type="Script" uid="uid://bso82jm0bra6v" path="res://scenes/webPages/web_page.gd" id="2_xfhju"]
+[ext_resource type="Texture2D" uid="uid://b6e0oha2sgwf1" path="res://scenes/webPages/tileTextures/coral.png" id="3_xfhju"]
+[ext_resource type="Shader" uid="uid://yk2au8cg8c3a" path="res://shaders/imageReveal.gdshader" id="4_iobg6"]
+[ext_resource type="Script" uid="uid://cd11hig0l4kr4" path="res://scripts/WebGIF.gd" id="5_gfujs"]
+[ext_resource type="SpriteFrames" uid="uid://bfmtfolpxmc8o" path="res://scenes/webPages/webGIFs/welcomeFish/welcomeFish.tres" id="6_xfhju"]
+[ext_resource type="FontFile" uid="uid://dwso31wgh6gem" path="res://fonts/webPageFonts/times.ttf" id="7_qpw6g"]
+[ext_resource type="FontFile" uid="uid://lokje8ugwij3" path="res://fonts/webPageFonts/timesbd.ttf" id="8_punqa"]
+[ext_resource type="FontFile" uid="uid://chkdynm446r67" path="res://fonts/webPageFonts/timesbi.ttf" id="9_u8ljh"]
+[ext_resource type="FontFile" uid="uid://bulmcj52p2vpn" path="res://fonts/webPageFonts/timesi.ttf" id="10_3euqq"]
+[ext_resource type="FontFile" uid="uid://cc01fd3bgpqdw" path="res://fonts/webPageFonts/Courier New (Mono).ttf" id="11_b2yck"]
+[ext_resource type="Texture2D" uid="uid://6qh5m61y1yuj" path="res://textures/SCROLL_VERTICAL.png" id="12_dtih2"]
+[ext_resource type="Script" uid="uid://b354f8nrwllc7" path="res://scripts/webPanel.gd" id="13_j47w3"]
+[ext_resource type="Texture2D" uid="uid://6cglns3xdqmv" path="res://sprites/backgrounds/wallpapers/Follow_Me.png" id="14_du2nv"]
+[ext_resource type="Script" uid="uid://c6grbmcf8ovke" path="res://scripts/webImage.gd" id="15_6cwho"]
+[ext_resource type="Texture2D" uid="uid://b2u4tmvbri5oc" path="res://sprites/backgrounds/extras/Dont_Follow_Me.jpg" id="16_mn5v4"]
+[ext_resource type="Texture2D" uid="uid://dca3ua5oxxw56" path="res://sprites/backgrounds/extras/Follow_Alternative.jpg" id="16_xfhju"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_obi8x"]
+bg_color = Color(0.6, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7wnp2"]
+shader = ExtResource("4_iobg6")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_obi8x"]
+texture = ExtResource("12_dtih2")
+texture_margin_left = 33.0
+texture_margin_top = 28.0
+texture_margin_right = 33.0
+texture_margin_bottom = 28.0
+region_rect = Rect2(0, 0, 280, 750)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cbmbh"]
+shader = ExtResource("4_iobg6")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xfhju"]
+shader = ExtResource("4_iobg6")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mn5v4"]
+shader = ExtResource("4_iobg6")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[node name="webPagePanel" type="Panel" unique_id=1705289115]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_du2nv")
+theme_override_styles/panel = SubResource("StyleBoxFlat_obi8x")
+script = ExtResource("2_xfhju")
+backgroundColor = Color(0.6, 0, 0, 1)
+tiled = true
+tileTexture = ExtResource("3_xfhju")
+websiteName = "JPB - Follow Me"
+address = "http://www.jphotos.com/fme.html"
+initDelay = 1.0
+tileDelay = 1.66
+imageDelay = 1.0
+defaultTheme = ExtResource("1_du2nv")
+skip = false
+tileCacheable = true
+metadata/_edit_pinned_properties_ = [&"address", &"websiteName", &"skip"]
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2117270934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=992333694]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="webPageContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer" unique_id=759698384]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="welcomeBanner" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=233426297]
+material = SubResource("ShaderMaterial_7wnp2")
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 2
+expand_mode = 5
+stretch_mode = 5
+script = ExtResource("5_gfujs")
+frames = ExtResource("6_xfhju")
+load_duration = 3.0
+duration_variance = 0.5
+show_scan_edge = false
+altText = "welcomeBanner.gif"
+cacheable = true
+
+[node name="headerText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=767894522]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/line_separation = 2
+theme_override_constants/outline_size = 4
+theme_override_fonts/normal_font = ExtResource("7_qpw6g")
+theme_override_fonts/bold_font = ExtResource("8_punqa")
+theme_override_fonts/bold_italics_font = ExtResource("9_u8ljh")
+theme_override_fonts/italics_font = ExtResource("10_3euqq")
+theme_override_fonts/mono_font = ExtResource("11_b2yck")
+bbcode_enabled = true
+text = "[center][color=#660000][font_size=24][b]JAMES' PHOTO BLOG :D[/b][/font_size][/color][/center]"
+fit_content = true
+
+[node name="webPanel" type="PanelContainer" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=1854544967]
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_obi8x")
+script = ExtResource("13_j47w3")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel" unique_id=2117079885]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer" unique_id=1166206763]
+layout_mode = 2
+
+[node name="TitleText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=144858978]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_qpw6g")
+theme_override_fonts/bold_font = ExtResource("8_punqa")
+theme_override_fonts/bold_italics_font = ExtResource("9_u8ljh")
+theme_override_fonts/italics_font = ExtResource("10_3euqq")
+theme_override_fonts/mono_font = ExtResource("11_b2yck")
+bbcode_enabled = true
+text = "[font_size=24][b]Follow Me[/b][/font_size]
+"
+fit_content = true
+
+[node name="WebImage" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1693353087]
+material = SubResource("ShaderMaterial_cbmbh")
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+texture = ExtResource("14_du2nv")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("15_6cwho")
+altText = "School of Orange Fish Following Leader"
+metadata/_custom_type_script = "uid://c6grbmcf8ovke"
+
+[node name="bodyText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1715319998]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_qpw6g")
+theme_override_fonts/bold_font = ExtResource("8_punqa")
+theme_override_fonts/bold_italics_font = ExtResource("9_u8ljh")
+theme_override_fonts/italics_font = ExtResource("10_3euqq")
+theme_override_fonts/mono_font = ExtResource("11_b2yck")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "[b][i]Follow[/i][/b], originally known as [color=#F46036][i]School of Orange Fish Following Leader[/i][/color] and known as [i]Follow me[/i] in earlier builds, is a wallpaper included in XP. It was taken by [b]Warren Morgan[/b] as part of the photographic duo [b]R.W. Jones[/b] (the other member being [b]Rick Rappaport[/b]). It depicts a school of orange fish following a butterfly fish. It appears to be a digital composite, as the same orange fish is pasted multiple times.
+
+Similar to [url=JPB - Bliss]Bliss[/url], it also originates from [b]Westlight[/b], a small stock photo agency bought by a larger one in 1998. Although none of Morgan's images are commercially available anymore, a high-resolution version has surfaced, along with a shot featuring only one of the orange fish in a darker ocean. There is also a version showing just the leading fish, though no high-resolution version is available."
+fit_content = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1926770945]
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 0
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1803181796]
+custom_maximum_size = Vector2(-1, 170)
+layout_mode = 2
+
+[node name="WebImage2" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1399643025]
+material = SubResource("ShaderMaterial_xfhju")
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+texture = ExtResource("16_mn5v4")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("15_6cwho")
+altText = "Follow Alt"
+metadata/_custom_type_script = "uid://c6grbmcf8ovke"
+
+[node name="bodyText3" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=981186553]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_qpw6g")
+theme_override_fonts/bold_font = ExtResource("8_punqa")
+theme_override_fonts/bold_italics_font = ExtResource("9_u8ljh")
+theme_override_fonts/italics_font = ExtResource("10_3euqq")
+theme_override_fonts/mono_font = ExtResource("11_b2yck")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "[b][i]Don't Follow Me[/i][/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=585971138]
+custom_maximum_size = Vector2(-1, 170)
+layout_mode = 2
+
+[node name="WebImage2" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=16943754]
+material = SubResource("ShaderMaterial_mn5v4")
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+texture = ExtResource("16_xfhju")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("15_6cwho")
+altText = "Follow Alt"
+metadata/_custom_type_script = "uid://c6grbmcf8ovke"
+
+[node name="bodyText3" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1282306296]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_qpw6g")
+theme_override_fonts/bold_font = ExtResource("8_punqa")
+theme_override_fonts/bold_italics_font = ExtResource("9_u8ljh")
+theme_override_fonts/italics_font = ExtResource("10_3euqq")
+theme_override_fonts/mono_font = ExtResource("11_b2yck")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "[b][i]Follow (Alternative)[/i][/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="IndexText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1508194245]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_qpw6g")
+theme_override_fonts/bold_font = ExtResource("8_punqa")
+theme_override_fonts/bold_italics_font = ExtResource("9_u8ljh")
+theme_override_fonts/italics_font = ExtResource("10_3euqq")
+theme_override_fonts/mono_font = ExtResource("11_b2yck")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "<- [url=James Photo Blog]Back to Index[/url]"
+fit_content = true
+
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/bodyText3" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/bodyText3" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/IndexText" to="." method="_on_body_text_meta_clicked"]

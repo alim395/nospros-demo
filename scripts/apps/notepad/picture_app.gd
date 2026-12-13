@@ -63,6 +63,7 @@ func maximizeWindow() -> void:
 func _on_photo_button_pressed(source: TextureButton) -> void:
 	MusicManager.sfx_player.play_SFX_from_library_poly("click")
 	globalParameters.defaultWallpaper = source.texture_normal
+	globalParameters.registerWallpaper(globalParameters.defaultWallpaper)
 	desktopWallpaper.texture = globalParameters.defaultWallpaper
 
 func _on_theme_changed() -> void:

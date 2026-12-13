@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d0kgdyhg6ren2"]
+
+[ext_resource type="Shader" uid="uid://yk2au8cg8c3a" path="res://shaders/imageReveal.gdshader" id="1_dov2f"]
+
+[resource]
+shader = ExtResource("1_dov2f")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true

@@ -1,0 +1,279 @@
+[gd_scene format=3 uid="uid://oldjvlci6u33"]
+
+[ext_resource type="Theme" uid="uid://diofr3kthuaw" path="res://themes/eXP/eXP_Luna.tres" id="1_4c4n6"]
+[ext_resource type="Script" uid="uid://bso82jm0bra6v" path="res://scenes/webPages/web_page.gd" id="2_qwwrk"]
+[ext_resource type="Texture2D" uid="uid://b2u4tmvbri5oc" path="res://sprites/backgrounds/extras/Dont_Follow_Me.jpg" id="3_gowhl"]
+[ext_resource type="Shader" uid="uid://yk2au8cg8c3a" path="res://shaders/imageReveal.gdshader" id="4_n6cl1"]
+[ext_resource type="Script" uid="uid://cd11hig0l4kr4" path="res://scripts/WebGIF.gd" id="5_l5oig"]
+[ext_resource type="SpriteFrames" uid="uid://do5rke4elpdrh" path="res://scenes/webPages/webGIFs/welcomeFish2/welcomeFish2.tres" id="6_gowhl"]
+[ext_resource type="FontFile" uid="uid://dwso31wgh6gem" path="res://fonts/webPageFonts/times.ttf" id="7_cprnk"]
+[ext_resource type="FontFile" uid="uid://lokje8ugwij3" path="res://fonts/webPageFonts/timesbd.ttf" id="8_d27my"]
+[ext_resource type="FontFile" uid="uid://chkdynm446r67" path="res://fonts/webPageFonts/timesbi.ttf" id="9_xjbmd"]
+[ext_resource type="FontFile" uid="uid://bulmcj52p2vpn" path="res://fonts/webPageFonts/timesi.ttf" id="10_y6sx6"]
+[ext_resource type="FontFile" uid="uid://cc01fd3bgpqdw" path="res://fonts/webPageFonts/Courier New (Mono).ttf" id="11_7qbvv"]
+[ext_resource type="Texture2D" uid="uid://6qh5m61y1yuj" path="res://textures/SCROLL_VERTICAL.png" id="12_ag2gu"]
+[ext_resource type="Script" uid="uid://b354f8nrwllc7" path="res://scripts/webPanel.gd" id="13_f4wsc"]
+[ext_resource type="Texture2D" uid="uid://dpt52ws8f7tmr" path="res://sprites/backgrounds/wallpapers/Azul.png" id="14_tkcu8"]
+[ext_resource type="Script" uid="uid://c6grbmcf8ovke" path="res://scripts/webImage.gd" id="15_3rvsb"]
+[ext_resource type="Texture2D" uid="uid://bpaes1od0i1i3" path="res://sprites/backgrounds/extras/Cook_Island.jpg" id="16_gowhl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_obi8x"]
+bg_color = Color(0.95686275, 0.3764706, 0.21176471, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7wnp2"]
+shader = ExtResource("4_n6cl1")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_obi8x"]
+texture = ExtResource("12_ag2gu")
+texture_margin_left = 33.0
+texture_margin_top = 28.0
+texture_margin_right = 33.0
+texture_margin_bottom = 28.0
+region_rect = Rect2(0, 0, 280, 750)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cbmbh"]
+shader = ExtResource("4_n6cl1")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_08m0y"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u8fnf"]
+shader = ExtResource("4_n6cl1")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[node name="webPagePanel" type="Panel" unique_id=1705289115]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_4c4n6")
+theme_override_styles/panel = SubResource("StyleBoxFlat_obi8x")
+script = ExtResource("2_qwwrk")
+backgroundColor = Color(0.21176471, 0.3764706, 0.95686275, 1)
+tiled = true
+tileTexture = ExtResource("3_gowhl")
+websiteName = "JPB - Cook Islands"
+address = "http://www.jphotos.com/cook.html"
+initDelay = 1.0
+tileDelay = 1.66
+imageDelay = 1.0
+defaultTheme = ExtResource("1_4c4n6")
+skip = false
+tileCacheable = true
+metadata/_edit_pinned_properties_ = [&"address", &"websiteName", &"skip"]
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2117270934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=992333694]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="webPageContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer" unique_id=759698384]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="welcomeBanner" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=233426297]
+material = SubResource("ShaderMaterial_7wnp2")
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 2
+expand_mode = 5
+stretch_mode = 5
+script = ExtResource("5_l5oig")
+frames = ExtResource("6_gowhl")
+load_duration = 3.0
+duration_variance = 0.5
+show_scan_edge = false
+altText = "welcomeBanner.gif"
+cacheable = true
+
+[node name="headerText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=767894522]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/line_separation = 2
+theme_override_constants/outline_size = 4
+theme_override_fonts/normal_font = ExtResource("7_cprnk")
+theme_override_fonts/bold_font = ExtResource("8_d27my")
+theme_override_fonts/bold_italics_font = ExtResource("9_xjbmd")
+theme_override_fonts/italics_font = ExtResource("10_y6sx6")
+theme_override_fonts/mono_font = ExtResource("11_7qbvv")
+bbcode_enabled = true
+text = "[center][color=#660000][font_size=24][b]JAMES' PHOTO BLOG :D[/b][/font_size][/color][/center]"
+fit_content = true
+
+[node name="webPanel" type="PanelContainer" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=1854544967]
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_obi8x")
+script = ExtResource("13_f4wsc")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel" unique_id=2117079885]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer" unique_id=1166206763]
+layout_mode = 2
+
+[node name="TitleText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=144858978]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_cprnk")
+theme_override_fonts/bold_font = ExtResource("8_d27my")
+theme_override_fonts/bold_italics_font = ExtResource("9_xjbmd")
+theme_override_fonts/italics_font = ExtResource("10_y6sx6")
+theme_override_fonts/mono_font = ExtResource("11_7qbvv")
+bbcode_enabled = true
+text = "[font_size=24][b]Azul[/b][/font_size]
+"
+fit_content = true
+
+[node name="WebImage" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1693353087]
+material = SubResource("ShaderMaterial_cbmbh")
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+texture = ExtResource("14_tkcu8")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("15_3rvsb")
+altText = "Sailing on the Blue Sea"
+metadata/_custom_type_script = "uid://c6grbmcf8ovke"
+
+[node name="bodyText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1715319998]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_cprnk")
+theme_override_fonts/bold_font = ExtResource("8_d27my")
+theme_override_fonts/bold_italics_font = ExtResource("9_xjbmd")
+theme_override_fonts/italics_font = ExtResource("10_y6sx6")
+theme_override_fonts/mono_font = ExtResource("11_7qbvv")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "[b][i]Azul[/i][/b], originally known as [color=#1B6FD1][i]Sailing on the Blue Sea[/i][/color], is a wallpaper included in XP, licensed from a stock photo agency. It was taken by [b]Bill Ross[/b] in 1991, who also took [color=#E0A800][i]Tulips[/i][/color], which was also included in XP. It depicts a boat next to a small island with palm trees on turquoise water at [b]Aitutaki, Cook Islands[/b]. Like [url=JPB - Bliss]Bliss[/url], it also came from [b]Westlight[/b], a small stock photo agency bought by a larger one in 1998.
+
+[font_size=24][b]History[/b][/font_size]
+Bill Ross was on a trip to the Cook Islands in 1991. As a full-time stock photographer, he was \"aggressively\" looking to take tropical stock photos, so he arranged a private boat tour at Aitutaki, where he took [i]Azul[/i] at the lagoon south of the island, using Fuji 50 film. He felt that the trip was \"quite productive and easily paid for itself\". All of this info was provided during correspondence with Ross in late 2019/early 2020.
+"
+fit_content = true
+
+[node name="PhotoPanel" type="PanelContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1401295036]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_08m0y")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/PhotoPanel" unique_id=1513490993]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/PhotoPanel/MarginContainer" unique_id=969728591]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Photo" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/PhotoPanel/MarginContainer/VBoxContainer" unique_id=1909550472]
+material = SubResource("ShaderMaterial_u8fnf")
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("16_gowhl")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("15_3rvsb")
+altText = "Follow Alt"
+metadata/_custom_type_script = "uid://c6grbmcf8ovke"
+
+[node name="Caption" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/PhotoPanel/MarginContainer/VBoxContainer" unique_id=818502341]
+custom_maximum_size = Vector2(240, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_cprnk")
+theme_override_fonts/bold_font = ExtResource("8_d27my")
+theme_override_fonts/bold_italics_font = ExtResource("9_xjbmd")
+theme_override_fonts/italics_font = ExtResource("10_y6sx6")
+theme_override_fonts/mono_font = ExtResource("11_7qbvv")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "Another photo of Aitutaki by Bill Ross, presumably taken on the same trip."
+fit_content = true
+
+[node name="bodyText2" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1493887999]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_cprnk")
+theme_override_fonts/bold_font = ExtResource("8_d27my")
+theme_override_fonts/bold_italics_font = ExtResource("9_xjbmd")
+theme_override_fonts/italics_font = ExtResource("10_y6sx6")
+theme_override_fonts/mono_font = ExtResource("11_7qbvv")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "
+In 2000, the developers licensed it for use in XP, then codenamed [i]Whistler[/i]. It was one of the first new wallpapers to be included with the operating system, along with [url=JPB - Bliss]Bliss[/url], [url=JPB - Follow Me]Follow[/url] (then titled [i]Follow me[/i]), [i]Moon flower[/i], [url=JPB - Red Moon Desert]Red moon desert[/url], and [i]Vortec space[/i]. It was titled \"[i]Azul[/i]\" for the English release, which is Spanish for \"blue\"; the Spanish and Portuguese releases also title it \"[i]Azul[/i]\".
+
+It was briefly taken down from [b]Getty Images[/b] in January 2020, along with many other photos, due to Getty discontinuing rights-managed licenses. However, it returned as a royalty-free image, oddly being placed in [i]The Image Bank[/i] collection along with other Westlight photos.
+
+[font_size=24][b]Location[/b][/font_size]
+Much like other wallpapers included in XP, its location remained a mystery for several years. None of its pages on stock photo sites specify where it was taken, so some people speculated that it was taken in the Caribbean. Some people also suspected that the image was a digital composite, akin to [url=JPB - Red Moon Desert]Red moon desert[/url]. It would later be confirmed by Ross himself that it was taken at Aitutaki, Cook Islands, through correspondence on Facebook.
+
+The copy of this file included in the XP had \"Motu\" in its tag, possibly leading some people to assume it refers to [b]Motu One[/b], French Polynesia. It is highly likely, however, that this is a tag reflecting the Cook Islands Māori word \"[i]Motu[/i]\", which translated to English means \"island\"."
+fit_content = true
+
+[node name="IndexText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=791212443]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_cprnk")
+theme_override_fonts/bold_font = ExtResource("8_d27my")
+theme_override_fonts/bold_italics_font = ExtResource("9_xjbmd")
+theme_override_fonts/italics_font = ExtResource("10_y6sx6")
+theme_override_fonts/mono_font = ExtResource("11_7qbvv")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "<- [url=James Photo Blog]Back to Index[/url]"
+fit_content = true
+
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText2" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/IndexText" to="." method="_on_body_text_meta_clicked"]

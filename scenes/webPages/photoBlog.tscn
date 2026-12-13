@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://dl62pkkjhijs7"]
+
+[ext_resource type="Theme" uid="uid://diofr3kthuaw" path="res://themes/eXP/eXP_Luna.tres" id="1_5vx7r"]
+[ext_resource type="Script" uid="uid://bso82jm0bra6v" path="res://scenes/webPages/web_page.gd" id="2_obi8x"]
+[ext_resource type="Shader" uid="uid://yk2au8cg8c3a" path="res://shaders/imageReveal.gdshader" id="3_5vx7r"]
+[ext_resource type="Texture2D" uid="uid://b353j23sy4c7f" path="res://scenes/webPages/tileTextures/CarvedStone.jpg" id="3_obi8x"]
+[ext_resource type="Script" uid="uid://cd11hig0l4kr4" path="res://scripts/WebGIF.gd" id="4_obi8x"]
+[ext_resource type="SpriteFrames" uid="uid://dpxwfcfosagbo" path="res://scenes/webPages/webGIFs/welcomeBanner/welcomeBanner.tres" id="5_emeht"]
+[ext_resource type="FontFile" uid="uid://dwso31wgh6gem" path="res://fonts/webPageFonts/times.ttf" id="6_6nycg"]
+[ext_resource type="FontFile" uid="uid://lokje8ugwij3" path="res://fonts/webPageFonts/timesbd.ttf" id="7_27k71"]
+[ext_resource type="FontFile" uid="uid://chkdynm446r67" path="res://fonts/webPageFonts/timesbi.ttf" id="8_opk38"]
+[ext_resource type="FontFile" uid="uid://bulmcj52p2vpn" path="res://fonts/webPageFonts/timesi.ttf" id="9_v71he"]
+[ext_resource type="FontFile" uid="uid://cc01fd3bgpqdw" path="res://fonts/webPageFonts/Courier New (Mono).ttf" id="10_hn542"]
+[ext_resource type="Texture2D" uid="uid://6qh5m61y1yuj" path="res://textures/SCROLL_VERTICAL.png" id="12_6nycg"]
+[ext_resource type="Script" uid="uid://b354f8nrwllc7" path="res://scripts/webPanel.gd" id="13_27k71"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_obi8x"]
+bg_color = Color(0.95686275, 0.3764706, 0.21176471, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7wnp2"]
+shader = ExtResource("3_5vx7r")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_obi8x"]
+texture = ExtResource("12_6nycg")
+texture_margin_left = 33.0
+texture_margin_top = 28.0
+texture_margin_right = 33.0
+texture_margin_bottom = 28.0
+region_rect = Rect2(0, 0, 280, 750)
+
+[node name="webPagePanel2" type="Panel" unique_id=1705289115]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_5vx7r")
+theme_override_styles/panel = SubResource("StyleBoxFlat_obi8x")
+script = ExtResource("2_obi8x")
+backgroundColor = Color(0.95686275, 0.3764706, 0.21176471, 1)
+tiled = true
+tileTexture = ExtResource("3_obi8x")
+websiteName = "James Photo Blog"
+address = "http://www.jphotos.com/index.php"
+initDelay = 1.0
+tileDelay = 1.66
+imageDelay = 1.0
+defaultTheme = ExtResource("1_5vx7r")
+skip = false
+tileCacheable = true
+metadata/_edit_pinned_properties_ = [&"address", &"websiteName", &"skip"]
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2117270934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=992333694]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="webPageContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer" unique_id=759698384]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="welcomeBanner" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=233426297]
+material = SubResource("ShaderMaterial_7wnp2")
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 2
+expand_mode = 5
+stretch_mode = 5
+script = ExtResource("4_obi8x")
+frames = ExtResource("5_emeht")
+load_duration = 3.0
+duration_variance = 0.5
+show_scan_edge = false
+altText = "welcomeBanner.gif"
+cacheable = true
+
+[node name="headerText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=767894522]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/line_separation = 2
+theme_override_constants/outline_size = 4
+theme_override_fonts/normal_font = ExtResource("6_6nycg")
+theme_override_fonts/bold_font = ExtResource("7_27k71")
+theme_override_fonts/bold_italics_font = ExtResource("8_opk38")
+theme_override_fonts/italics_font = ExtResource("9_v71he")
+theme_override_fonts/mono_font = ExtResource("10_hn542")
+bbcode_enabled = true
+text = "[center][color=#660000][font_size=24][b]JAMES' PHOTO BLOG :D[/b][/font_size][/color][/center]"
+fit_content = true
+
+[node name="webPanel" type="PanelContainer" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=1854544967]
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_obi8x")
+script = ExtResource("13_27k71")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel" unique_id=2117079885]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer" unique_id=1166206763]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=144858978]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("6_6nycg")
+theme_override_fonts/bold_font = ExtResource("7_27k71")
+theme_override_fonts/bold_italics_font = ExtResource("8_opk38")
+theme_override_fonts/italics_font = ExtResource("9_v71he")
+theme_override_fonts/mono_font = ExtResource("10_hn542")
+bbcode_enabled = true
+text = "[font_size=24][b]Overview[/b][/font_size]
+Welcome to my Photo Blog! Pick an Entry below:
+"
+fit_content = true
+
+[node name="secretEntry" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1715319998]
+visible = false
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("6_6nycg")
+theme_override_fonts/bold_font = ExtResource("7_27k71")
+theme_override_fonts/bold_italics_font = ExtResource("8_opk38")
+theme_override_fonts/italics_font = ExtResource("9_v71he")
+theme_override_fonts/mono_font = ExtResource("10_hn542")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "[b]Entry 6:[/b] [url=JPB - Charles]Charles O'Rear[/url] [color=gray] (1941-2026)[/color]"
+fit_content = true
+metadata/requiresSecret = "secret4"
+
+[node name="bodyText2" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1378664722]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("6_6nycg")
+theme_override_fonts/bold_font = ExtResource("7_27k71")
+theme_override_fonts/bold_italics_font = ExtResource("8_opk38")
+theme_override_fonts/italics_font = ExtResource("9_v71he")
+theme_override_fonts/mono_font = ExtResource("10_hn542")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "[b]Entry 5:[/b] [url=JPB - Cook Islands]Cook Islands[/url]
+[b]Entry 4:[/b] [url=JPB - Astronaut]Astronaut[/url]
+[b]Entry 3:[/b] [url=JPB - Follow Me]Follow Me[/url]
+[b]Entry 2:[/b] [url=JPB - Red Moon Desert]Red Moon Desert[/url]
+[b]Entry 1:[/b] [url=JPB - Bliss]Bliss[/url]"
+fit_content = true
+
+[node name="bonusEntry" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1928374650]
+visible = false
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("6_6nycg")
+theme_override_fonts/bold_font = ExtResource("7_27k71")
+theme_override_fonts/bold_italics_font = ExtResource("8_opk38")
+theme_override_fonts/italics_font = ExtResource("9_v71he")
+theme_override_fonts/mono_font = ExtResource("10_hn542")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "[b]BONUS:[/b] [url=download:Photo_Archive][rainbow freq=0.5 sat=0.8 val=0.8]Over the Rainbow[/rainbow][/url]"
+fit_content = true
+metadata/requiresSecret = "secret5"
+
+[node name="bodyText3" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1675607206]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("6_6nycg")
+theme_override_fonts/bold_font = ExtResource("7_27k71")
+theme_override_fonts/bold_italics_font = ExtResource("8_opk38")
+theme_override_fonts/italics_font = ExtResource("9_v71he")
+theme_override_fonts/mono_font = ExtResource("10_hn542")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "
+[rainbow freq=0.5 sat=0.8 val=0.8][b]New Entries coming soon![/b][/rainbow]"
+fit_content = true
+
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/secretEntry" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText2" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bonusEntry" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText3" to="." method="_on_body_text_meta_clicked"]

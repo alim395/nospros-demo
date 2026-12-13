@@ -27,14 +27,18 @@ var shutdownSong : MusicTrack
 # Error Window
 @export var dialogueWindowNode : Control
 @onready var errorWindow = preload("res://scenes/dialogs/errorWindow.tscn")
-@onready var ynWindow = preload("res://scenes/dialogs/YNWindow.tscn")
+#@onready var ynWindow = preload("res://scenes/dialogs/YNWindow.tscn")
+@onready var ynWindow = preload("res://scenes/dialogs/customYN.tscn")
 #var currentError : Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	globalParameters.gameNode = self
 	# Connect Signal
 	globalParameters.CloseAppSignal.connect(closeApp)
 	globalParameters.unlockWMP.connect(_on_secret_3_button_pressed)
+	globalParameters.secret4Unlocked.connect(_on_secret_4_unlocked)
+	globalParameters.secret5Unlocked.connect(_on_secret_5_unlocked)
 	startSong = globalParameters.startTheme
 	shutdownSong = globalParameters.shutdownTheme
 	welcomeName.text = globalParameters.playerName
@@ -55,6 +59,7 @@ func _ready() -> void:
 		Task_Bar.visible = true;
 		Task_Bar.visibility_changed.emit()
 		iconManager.visible = true;
+	WebDirectory.AppManager = appManager
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -123,6 +128,7 @@ func spawnError(msg : String = "This feature is not available yet.", eType : int
 	if dialogueWindowNode.get_children():
 		if dialogueWindowNode.get_child_count() > 1:
 			d.myWindow.position += Vector2i(randi_range(10,40), randi_range(10,40))
+	dialogueWindowNode.move_to_front()
 
 func spawnYN(msg:String = "YES or No?", title:String = "Untitled", isCool : bool = false):
 	var d = ynWindow.instantiate()
@@ -134,6 +140,7 @@ func spawnYN(msg:String = "YES or No?", title:String = "Untitled", isCool : bool
 	if dialogueWindowNode.get_children():
 		if dialogueWindowNode.get_child_count() > 1:
 			d.myWindow.position += Vector2i(randi_range(10,40), randi_range(10,40))
+	dialogueWindowNode.move_to_front()
 	return d
 
 func _on_secret_2_button_pressed() -> void:
@@ -145,10 +152,33 @@ func _on_secret_3_button_pressed() -> void:
 	if globalParameters.secret3 == false:
 		globalParameters.secret3 = true
 		spawnError("SECRET 3 UNLOCKED!\n Media Player Available", globalParameters.errorType.alert)
-		await get_tree().create_timer(10.0).timeout
-		globalParameters.creditsBool = true
-		var yn = spawnYN("ALL SECRETS UNLOCKED\nWould you like to see the credits?","Game Complete", true)
-		yn.yesPress.connect(beginCredits)
+		checkAllSecrets()
+
+func _on_secret_4_unlocked() -> void:
+	await get_tree().create_timer(5.0).timeout
+	spawnError("SECRET 4 UNLOCKED!\n New Blog Entry Available", globalParameters.errorType.alert)
+	checkAllSecrets()
+
+func _on_secret_5_unlocked() -> void:
+	await get_tree().create_timer(1.0).timeout
+	if not is_inside_tree():
+		return
+	spawnError("SECRET 5 UNLOCKED!\n Something appeared at the end of the rainbow...", globalParameters.errorType.alert)
+	checkAllSecrets()
+
+func allSecretsFound() -> bool:
+	return globalParameters.secret1 and globalParameters.secret2 and globalParameters.secret3 and globalParameters.secret4 and globalParameters.secret5
+
+func checkAllSecrets() -> void:
+	if globalParameters.creditsBool or not allSecretsFound():
+		return
+	globalParameters.creditsBool = true
+	await get_tree().create_timer(10.0).timeout
+	# Prevents popup if player logs out
+	if not is_inside_tree():
+		return
+	var yn = spawnYN("ALL SECRETS UNLOCKED\nWould you like to see the credits?","Game Complete", true)
+	yn.yesPress.connect(beginCredits)
 
 func beginCredits() -> void:
 	#globalParameters.creditsBool = true
