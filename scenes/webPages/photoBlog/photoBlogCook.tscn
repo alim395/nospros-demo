@@ -255,6 +255,25 @@ Much like other wallpapers included in XP, its location remained a mystery for s
 The copy of this file included in the XP had \"Motu\" in its tag, possibly leading some people to assume it refers to [b]Motu One[/b], French Polynesia. It is highly likely, however, that this is a tag reflecting the Cook Islands Māori word \"[i]Motu[/i]\", which translated to English means \"island\"."
 fit_content = true
 
+[node name="citationText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1161319826]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_cprnk")
+theme_override_fonts/bold_font = ExtResource("8_d27my")
+theme_override_fonts/bold_italics_font = ExtResource("9_xjbmd")
+theme_override_fonts/italics_font = ExtResource("10_y6sx6")
+theme_override_fonts/mono_font = ExtResource("11_7qbvv")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "[color=#555555][font_size=10]Source: [i]Azul[/i], Windows Wallpaper Wiki (windowswallpaper.miraheze.org)[/font_size][/color]"
+fit_content = true
+
 [node name="IndexText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=791212443]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2

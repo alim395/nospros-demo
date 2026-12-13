@@ -491,6 +491,23 @@ O'Rear wrote and produced books about wine and wine regions from 1989. He worked
 [/ul]"
 fit_content = true
 
+[node name="citationText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=148235067]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "[color=#555555][font_size=10]Source: [i]Charles O'Rear[/i], Wikipedia (en.wikipedia.org), CC BY-SA 4.0[/font_size][/color]"
+fit_content = true
+
 [node name="IndexText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=791212443]
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
