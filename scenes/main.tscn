@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cdbp5fvk1bfe8" path="res://sprites/buttons/Settings_Hover.png" id="6_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://c0hu1e07v6ucs" path="res://sprites/userIcons/airplane.jpg" id="6_fv21b"]
 [ext_resource type="Texture2D" uid="uid://cvkppvgw27ijf" path="res://sprites/buttons/Shutdown.png" id="7_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://835ry3pg1bat" path="res://sprites/userIcons/astronaut.jpg" id="7_qkpxi"]
 [ext_resource type="Texture2D" uid="uid://swgwys4nxehk" path="res://sprites/userIcons/ball.jpg" id="7_tel4y"]
 [ext_resource type="Texture2D" uid="uid://uy5c3ng84ymj" path="res://sprites/buttons/Settings_Disabled.png" id="7_trceg"]
 [ext_resource type="Texture2D" uid="uid://bykkb1qar665q" path="res://sprites/userIcons/beach.jpg" id="8_qkpxi"]
@@ -81,7 +82,7 @@ offset_top = 102.0
 offset_right = 604.0
 offset_bottom = 280.0
 script = ExtResource("4_jkv2x")
-userProfilePics = Array[Texture2D]([ExtResource("4_a8y0u"), ExtResource("6_fv21b"), ExtResource("7_tel4y"), ExtResource("8_qkpxi"), ExtResource("9_5q0nq"), ExtResource("10_dgi5k"), ExtResource("11_j8jky"), ExtResource("12_kmb1v"), ExtResource("13_fuf3a"), ExtResource("14_pibwh"), ExtResource("15_c6pm6"), ExtResource("16_5he1u"), ExtResource("17_5poiv"), ExtResource("18_2cjbq"), ExtResource("19_chjal"), ExtResource("20_cjqg0")])
+userProfilePics = Array[Texture2D]([ExtResource("4_a8y0u"), ExtResource("6_fv21b"), ExtResource("7_qkpxi"), ExtResource("7_tel4y"), ExtResource("8_qkpxi"), ExtResource("9_5q0nq"), ExtResource("10_dgi5k"), ExtResource("11_j8jky"), ExtResource("12_kmb1v"), ExtResource("13_fuf3a"), ExtResource("14_pibwh"), ExtResource("15_c6pm6"), ExtResource("16_5he1u"), ExtResource("17_5poiv"), ExtResource("18_2cjbq"), ExtResource("19_chjal"), ExtResource("20_cjqg0")])
 PFP = NodePath("FormContainer/PFP_Container/PFP_Panel/PFP")
 playerNameInput = NodePath("FormContainer/NameContainer/NameInput")
 userNameInput = NodePath("FormContainer/UsernameContainer/UserInput")

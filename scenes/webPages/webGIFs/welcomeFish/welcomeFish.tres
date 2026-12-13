@@ -1,0 +1,74 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bfmtfolpxmc8o"]
+
+[ext_resource type="Texture2D" uid="uid://dwy3ci2wgnumq" path="res://scenes/webPages/webGIFs/welcomeFish/welcomeFish_spritesheet.png" id="1_y5y4d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwvwl"]
+atlas = ExtResource("1_y5y4d")
+region = Rect2(0, 0, 490, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tubx"]
+atlas = ExtResource("1_y5y4d")
+region = Rect2(490, 0, 490, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8alj"]
+atlas = ExtResource("1_y5y4d")
+region = Rect2(980, 0, 490, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iuxtq"]
+atlas = ExtResource("1_y5y4d")
+region = Rect2(0, 63, 490, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_te8hi"]
+atlas = ExtResource("1_y5y4d")
+region = Rect2(490, 63, 490, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apwg8"]
+atlas = ExtResource("1_y5y4d")
+region = Rect2(980, 63, 490, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bi4kd"]
+atlas = ExtResource("1_y5y4d")
+region = Rect2(0, 126, 490, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17tqo"]
+atlas = ExtResource("1_y5y4d")
+region = Rect2(490, 126, 490, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apuau"]
+atlas = ExtResource("1_y5y4d")
+region = Rect2(980, 126, 490, 63)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwvwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7tubx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8alj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iuxtq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_te8hi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apwg8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bi4kd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17tqo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apuau")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]

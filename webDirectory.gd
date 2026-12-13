@@ -1,6 +1,16 @@
 extends Node
 
 var examplePage : PackedScene
+var photoBlog : PackedScene
+
+# Photo Blog Subpages
+var photoBlogBliss : PackedScene
+var photoBlogRMD : PackedScene
+var photoBlogFME : PackedScene
+var photoBlogASTRO : PackedScene
+var photoBlogCook : PackedScene
+var photoBlogCharles : PackedScene
+
 var error404 : PackedScene
 var imageError : PackedScene
 
@@ -8,18 +18,32 @@ var webDictionary : Dictionary[String,PackedScene]
 var webAddressBook : Dictionary[String, String]
 var downloadDictionary : Dictionary[String, DownloadEntry]
 
+# Cache Repo
+var assetCache : Dictionary[String, bool] = {}
+
 const DEFAULT_DOCUMENTS : Array[String] = [
 	"index.php", "index.html", "index.htm",
 	"default.asp", "default.aspx", "default.htm",
 ]
 
 var AppManager : Node
-var testNote : notepadInstance = notepadInstance.new("TEST DOWNLOAD", "TESTING TESTING 123!")
+var testNote : notepadInstance = notepadInstance.new("TEST DOWNLOAD", "TESTING TESTING 123!\n\n\n\n\n\n\n\n\n\nCheck out jphotos.com!")
 
 var activeDownload : Node = null
 
+var photoBlogSub : Dictionary[String, PackedScene]
+
 func _ready() -> void:
 	examplePage = preload("res://scenes/webPages/exampleWebPage.tscn")
+	photoBlog = preload("res://scenes/webPages/photoBlog.tscn")
+	
+	photoBlogBliss = preload("res://scenes/webPages/photoBlog/photoBlogBliss.tscn")
+	photoBlogRMD = preload("res://scenes/webPages/photoBlog/photoBlogRMD.tscn")
+	photoBlogFME = preload("res://scenes/webPages/photoBlog/photoBlogFME.tscn")
+	photoBlogASTRO = preload("res://scenes/webPages/photoBlog/photoBlogASTRO.tscn")
+	photoBlogCook = preload("res://scenes/webPages/photoBlog/photoBlogCook.tscn")
+	photoBlogCharles = preload("res://scenes/webPages/photoBlog/photoBlogCharles.tscn")
+	
 	error404 = preload("res://scenes/webPages/error404.tscn")
 	imageError = preload("res://scenes/webPages/imageError.tscn")
 
@@ -31,6 +55,20 @@ func createWebDictionary() -> void:
 		insertWebPage(examplePage)
 	if error404:
 		insertWebPage(error404)
+	if photoBlog:
+		insertWebPage(photoBlog)
+	if photoBlogBliss:
+		insertWebPage(photoBlogBliss)
+	if photoBlogRMD:
+		insertWebPage(photoBlogRMD)
+	if photoBlogFME:
+		insertWebPage(photoBlogFME)
+	if photoBlogASTRO:
+		insertWebPage(photoBlogASTRO)
+	if photoBlogCook:
+		insertWebPage(photoBlogCook)
+	if photoBlogCharles:
+		insertWebPage(photoBlogCharles)
 
 	print(webDictionary.keys())
 
@@ -76,15 +114,30 @@ func getPageName(address : String) -> String:
 	return webAddressBook.get(normalizeAddress(address), "")
 
 func createDownloadDictionary() -> void:
-	var entry := DownloadEntry.new()
-	entry.fileName = "TEST DOWNLOAD"
-	entry.fileType = "txt"
-	entry.fileTypeLong = "Text Document"
-	entry.filesize_num = 456.0
-	entry.filesize_unit = globalParameters.filesize_unit.Bytes
-	entry.websiteSource = "example.com"
-	entry.payload = testNote
+	# Test TEXT File
+	var entry := DownloadEntry.new(
+		"TEST DOWNLOAD",
+		"txt",
+		"Text Document",
+		456.0,
+		globalParameters.filesize_unit.Bytes,
+		"example.com",
+		5.0,
+		testNote
+	)
 	insertDownload(entry)
+	
+	# Photo archive (unlocks the extra wallpapers)
+	var archive := DownloadEntry.new(
+		"Photo_Archive",
+		"zip",
+		"Compressed (zipped) Folder",
+		14.2,
+		globalParameters.filesize_unit.MB,
+		"jphotos.com",
+		20.0
+	)
+	insertDownload(archive)
 
 func insertDownload(d : DownloadEntry) -> void:
 	if d == null or d.fileName == "":
@@ -95,7 +148,7 @@ func insertDownload(d : DownloadEntry) -> void:
 func getDownload(key : String) -> DownloadEntry:
 	return downloadDictionary.get(key)
 
-## Called when the fake download completes ("save" step)
+## Called when the download completes ("save" step)
 func deliverDownload(d : DownloadEntry) -> void:
 	if d == null:
 		push_error("deliverDownload: entry is null")
@@ -104,6 +157,8 @@ func deliverDownload(d : DownloadEntry) -> void:
 	match d.fileType.to_lower():
 		"txt":
 			_deliver_text(d)
+		"zip":
+			_deliver_photo_archive(d)
 		_:
 			push_warning("No deliver handler for filetype: " + d.fileType)
 
@@ -116,11 +171,12 @@ func openDownload(d : DownloadEntry) -> void:
 	match d.fileType.to_lower():
 		"txt":
 			_open_text(d)
+		"zip":
+			_open_photo_archive(d)
 		_:
 			push_warning("No open handler for filetype: " + d.fileType)
 
-
-# --- Text files (notepadInstance payload) ---
+# --- Text files payload ---
 
 func _deliver_text(d : DownloadEntry) -> void:
 	if not d.payload is notepadInstance:
@@ -140,6 +196,17 @@ func _open_text(d : DownloadEntry) -> void:
 		wins.saveNotepad(note.getName(), note.getText())
 	wins.openNotepad(note.getName())
 
+# --- Photo Archive Payload ---
+
+func _deliver_photo_archive(_d : DownloadEntry) -> void:
+	globalParameters.extraPhotosUnlocked = true
+	var pics = AppManager.customPictureApp
+	if pics:
+		pics.call("generateExtraPhotoButtons")
+
+func _open_photo_archive(_d : DownloadEntry) -> void:
+	AppManager.openCustomPictureApp()
+
 func downloadExists(d : DownloadEntry) -> bool:
 	if d == null:
 		return false
@@ -148,6 +215,8 @@ func downloadExists(d : DownloadEntry) -> bool:
 			if d.payload is notepadInstance:
 				var note : notepadInstance = d.payload
 				return AppManager.NotepadWins.getSavedNotepad(note.getName()) != null
+		"zip":
+			return globalParameters.extraPhotosUnlocked
 	return false
 
 func isDownloadBusy() -> bool:
@@ -156,3 +225,13 @@ func isDownloadBusy() -> bool:
 func releaseDownload(who : Node) -> void:
 	if activeDownload == who:
 		activeDownload = null
+
+func isCached(key : String) -> bool:
+	return key != "" and assetCache.has(key)
+
+func markCached(key : String) -> void:
+	if key != "":
+		assetCache[key] = true
+
+func clearCache() -> void:
+	assetCache.clear()

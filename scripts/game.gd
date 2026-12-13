@@ -37,6 +37,8 @@ func _ready() -> void:
 	# Connect Signal
 	globalParameters.CloseAppSignal.connect(closeApp)
 	globalParameters.unlockWMP.connect(_on_secret_3_button_pressed)
+	globalParameters.secret4Unlocked.connect(_on_secret_4_unlocked)
+	globalParameters.secret5Unlocked.connect(_on_secret_5_unlocked)
 	startSong = globalParameters.startTheme
 	shutdownSong = globalParameters.shutdownTheme
 	welcomeName.text = globalParameters.playerName
@@ -150,10 +152,33 @@ func _on_secret_3_button_pressed() -> void:
 	if globalParameters.secret3 == false:
 		globalParameters.secret3 = true
 		spawnError("SECRET 3 UNLOCKED!\n Media Player Available", globalParameters.errorType.alert)
-		await get_tree().create_timer(10.0).timeout
-		globalParameters.creditsBool = true
-		var yn = spawnYN("ALL SECRETS UNLOCKED\nWould you like to see the credits?","Game Complete", true)
-		yn.yesPress.connect(beginCredits)
+		checkAllSecrets()
+
+func _on_secret_4_unlocked() -> void:
+	await get_tree().create_timer(5.0).timeout
+	spawnError("SECRET 4 UNLOCKED!\n New Blog Entry Available", globalParameters.errorType.alert)
+	checkAllSecrets()
+
+func _on_secret_5_unlocked() -> void:
+	await get_tree().create_timer(1.0).timeout
+	if not is_inside_tree():
+		return
+	spawnError("SECRET 5 UNLOCKED!\n Something appeared at the end of the rainbow...", globalParameters.errorType.alert)
+	checkAllSecrets()
+
+func allSecretsFound() -> bool:
+	return globalParameters.secret1 and globalParameters.secret2 and globalParameters.secret3 and globalParameters.secret4 and globalParameters.secret5
+
+func checkAllSecrets() -> void:
+	if globalParameters.creditsBool or not allSecretsFound():
+		return
+	globalParameters.creditsBool = true
+	await get_tree().create_timer(10.0).timeout
+	# Prevents popup if player logs out
+	if not is_inside_tree():
+		return
+	var yn = spawnYN("ALL SECRETS UNLOCKED\nWould you like to see the credits?","Game Complete", true)
+	yn.yesPress.connect(beginCredits)
 
 func beginCredits() -> void:
 	#globalParameters.creditsBool = true

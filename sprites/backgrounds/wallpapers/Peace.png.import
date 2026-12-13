@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/Peace.png-8acf35dac4e1bdf13aed1f383cd02c70.ct
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.8
+compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

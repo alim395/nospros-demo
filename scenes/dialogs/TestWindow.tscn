@@ -5,7 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://qjkyaffojyep" path="res://themes/eXP/styles/custom/statusbar/StatusBorder_First.tres" id="3_gid0c"]
 [ext_resource type="StyleBox" uid="uid://b7rv7ifftsbm" path="res://themes/eXP/styles/custom/statusbar/StatusBorderStack.tres" id="4_33fri"]
 [ext_resource type="StyleBox" uid="uid://dbfg8c65ul42t" path="res://themes/eXP/styles/custom/statusbar/StatusBorder_Last.tres" id="5_cvlg8"]
-[ext_resource type="FontFile" uid="uid://dhsjug0gnmqg5" path="res://themes/eXP/styles/fonts/MS Sans Serif.ttf" id="7_cvlg8"]
+[ext_resource type="FontFile" uid="uid://qg1jp48qfeqs" path="res://themes/eXP/styles/fonts/tahoma8.otf" id="7_cvlg8"]
 
 [node name="TestWindow" type="Control" unique_id=29374369]
 layout_mode = 3
@@ -57,7 +57,6 @@ size_flags_vertical = 3
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("7_cvlg8")
-theme_override_font_sizes/normal_font_size = 11
 bbcode_enabled = true
 text = "There are so many possibilities:
 [list]

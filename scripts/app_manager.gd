@@ -380,7 +380,9 @@ func _on_wmp_button_pressed() -> void:
 	MusicManager.sfx_player.play_SFX_from_library_poly("click")
 
 func updateAppIcons() -> void:
+	print("UPDATING ICONS")
 	for p in get_children():
 		if p.get("programIcon"):
-			p.updateProgramIcon()
+			if p.has_method("updateProgramIcon"):
+				p.updateProgramIcon()
 	NotepadWins.updateIcon()

@@ -92,6 +92,10 @@ func dragWindow(event):
 		if isDraggable:
 			if event is InputEventMouseMotion:
 				myWindow.position += event.relative
+		#elif isMaximize:
+			#_on_restore_button_button_up()
+			#if event is InputEventMouseMotion:
+				#myWindow.position += event.relative
 
 func titleButtonPressed():
 	myWindow.grab_focus()

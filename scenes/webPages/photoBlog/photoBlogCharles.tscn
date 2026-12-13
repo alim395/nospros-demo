@@ -1,0 +1,520 @@
+[gd_scene format=3 uid="uid://8j78um6tqxdv"]
+
+[ext_resource type="Theme" uid="uid://diofr3kthuaw" path="res://themes/eXP/eXP_Luna.tres" id="1_wu4t7"]
+[ext_resource type="Script" uid="uid://bso82jm0bra6v" path="res://scenes/webPages/web_page.gd" id="2_d7urh"]
+[ext_resource type="Texture2D" uid="uid://b353j23sy4c7f" path="res://scenes/webPages/tileTextures/CarvedStone.jpg" id="3_1fsmd"]
+[ext_resource type="Shader" uid="uid://yk2au8cg8c3a" path="res://shaders/imageReveal.gdshader" id="4_3xvxy"]
+[ext_resource type="Script" uid="uid://cd11hig0l4kr4" path="res://scripts/WebGIF.gd" id="5_kcnwj"]
+[ext_resource type="SpriteFrames" uid="uid://dpxwfcfosagbo" path="res://scenes/webPages/webGIFs/welcomeBanner/welcomeBanner.tres" id="6_lv5rk"]
+[ext_resource type="FontFile" uid="uid://dwso31wgh6gem" path="res://fonts/webPageFonts/times.ttf" id="7_a18qf"]
+[ext_resource type="FontFile" uid="uid://lokje8ugwij3" path="res://fonts/webPageFonts/timesbd.ttf" id="8_vex4r"]
+[ext_resource type="FontFile" uid="uid://chkdynm446r67" path="res://fonts/webPageFonts/timesbi.ttf" id="9_1fwdp"]
+[ext_resource type="FontFile" uid="uid://bulmcj52p2vpn" path="res://fonts/webPageFonts/timesi.ttf" id="10_321kb"]
+[ext_resource type="FontFile" uid="uid://cc01fd3bgpqdw" path="res://fonts/webPageFonts/Courier New (Mono).ttf" id="11_ffx45"]
+[ext_resource type="Texture2D" uid="uid://6qh5m61y1yuj" path="res://textures/SCROLL_VERTICAL.png" id="12_bscrm"]
+[ext_resource type="Script" uid="uid://b354f8nrwllc7" path="res://scripts/webPanel.gd" id="13_bo2ou"]
+[ext_resource type="Texture2D" uid="uid://baxs2tx6lxuh6" path="res://scenes/webPages/photoBlog/assets/COR.jpg" id="14_3rmh5"]
+[ext_resource type="Texture2D" uid="uid://cr2ref0h8d581" path="res://sprites/backgrounds/wallpapers/Bliss.png" id="14_fnkng"]
+[ext_resource type="Script" uid="uid://c6grbmcf8ovke" path="res://scripts/webImage.gd" id="15_6hdv1"]
+[ext_resource type="Texture2D" uid="uid://dk7g2dcapq50u" path="res://scenes/webPages/photoBlog/assets/COR2.jpg" id="16_d7urh"]
+[ext_resource type="StyleBox" uid="uid://devliitr8hi7c" path="res://themes/eXP/styles/custom/quotebox.tres" id="16_xc7hv"]
+[ext_resource type="Texture2D" uid="uid://bicu3e2gh5g0q" path="res://sprites/backgrounds/wallpapers/Red_Moon.png" id="18_ctutx"]
+[ext_resource type="Texture2D" uid="uid://cxkjry16m10be" path="res://sprites/backgrounds/extras/Nostalgia_Bliss.jpg" id="19_wu4t7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_obi8x"]
+bg_color = Color(0.95686275, 0.3764706, 0.21176471, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7wnp2"]
+shader = ExtResource("4_3xvxy")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_obi8x"]
+texture = ExtResource("12_bscrm")
+texture_margin_left = 33.0
+texture_margin_top = 28.0
+texture_margin_right = 33.0
+texture_margin_bottom = 28.0
+region_rect = Rect2(0, 0, 280, 750)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cbmbh"]
+shader = ExtResource("4_3xvxy")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_08m0y"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u8fnf"]
+shader = ExtResource("4_3xvxy")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wu4t7"]
+shader = ExtResource("4_3xvxy")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d7urh"]
+shader = ExtResource("4_3xvxy")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[node name="webPagePanel" type="Panel" unique_id=1705289115]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_wu4t7")
+theme_override_styles/panel = SubResource("StyleBoxFlat_obi8x")
+script = ExtResource("2_d7urh")
+backgroundColor = Color(0.95686275, 0.3764706, 0.21176471, 1)
+tiled = true
+tileTexture = ExtResource("3_1fsmd")
+websiteName = "JPB - Charles"
+address = "http://www.jphotos.com/cor.html"
+initDelay = 1.0
+tileDelay = 1.66
+imageDelay = 1.0
+defaultTheme = ExtResource("1_wu4t7")
+skip = false
+tileCacheable = true
+metadata/_edit_pinned_properties_ = [&"address", &"websiteName", &"skip"]
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2117270934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=992333694]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="webPageContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer" unique_id=759698384]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="welcomeBanner" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=233426297]
+material = SubResource("ShaderMaterial_7wnp2")
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 2
+expand_mode = 5
+stretch_mode = 5
+script = ExtResource("5_kcnwj")
+frames = ExtResource("6_lv5rk")
+load_duration = 3.0
+duration_variance = 0.5
+show_scan_edge = false
+altText = "welcomeBanner.gif"
+cacheable = true
+
+[node name="headerText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=767894522]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/line_separation = 2
+theme_override_constants/outline_size = 4
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+bbcode_enabled = true
+text = "[center][color=#660000][font_size=24][b]JAMES' PHOTO BLOG :D[/b][/font_size][/color][/center]"
+fit_content = true
+
+[node name="webPanel" type="PanelContainer" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=1854544967]
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_obi8x")
+script = ExtResource("13_bo2ou")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel" unique_id=2117079885]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer" unique_id=1166206763]
+layout_mode = 2
+
+[node name="TitleText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=144858978]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+bbcode_enabled = true
+text = "[font_size=24][b]Charles O'Rear[/b][/font_size]
+(November 26, 1941 – November 17, 2026)"
+fit_content = true
+
+[node name="WebImage" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1693353087]
+material = SubResource("ShaderMaterial_cbmbh")
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("14_3rmh5")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("15_6hdv1")
+altText = "Bucolic Green Hills"
+metadata/_custom_type_script = "uid://c6grbmcf8ovke"
+
+[node name="bodyText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1715319998]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "[b]Charles O'Rear[/b] was an American photographer and author, known for photographing [i]Bliss[/i], the default wallpaper of Microsoft's Windows XP operating system, and for being a [i]National Geographic[/i] photographer from 1971 to 1995.
+
+O'Rear was born in Butler, Missouri, and developed an interest in photography at a young age. He started his career at the [i]Butler Daily Democrat[/i] and later worked as a photographer for the [i]Emporia Gazette[/i], [i]The Kansas City Star[/i], and [i]Los Angeles Times[/i] newspapers. He then worked as a freelancer for [i]The New York Times[/i] and Western Airlines. O'Rear participated in the Environmental Protection Agency's Documerica project in the 1970s, where he is credited with the most photographs. He was hired by [i]National Geographic[/i] in 1971, covering Old Believers, Napa Valley, and various international stories. He worked for the magazine until 1995 and is the only photographer to have appeared on its cover.
+
+Following his Napa Valley assignment in 1978, O'Rear developed an interest in wine photography; relocated to St. Helena, California; and formed the Los Angeles-based stock photo agency Westlight in 1980. In January 1996, he captured a stock photo of a green rolling hill and cirrus clouds during a daytime sky in southern Sonoma County. After the acquisition of Westlight by Bill Gates's Corbis, O'Rear was approached by Microsoft, who offered to buy full rights to the photograph; they renamed it [i]Bliss[/i] and chose it as the default wallpaper of Windows XP. Journalists have speculated it to be the most-viewed photograph in history. O'Rear continued to cover Napa Valley by authoring coffee table books and books about wines and vineyards with his wife, Daphne Larkin. The couple moved to Brevard, North Carolina, in 2017, and by 2020, O'Rear had retired. He died in 2026.
+
+[font_size=24][b]Early life[/b][/font_size]
+Charles O'Rear was born on November 26, 1941, in Butler, Missouri. His mother, a Humansville native, was a journalist, home economist, and social worker. O'Rear grew up in his home state and was interested in aircraft during his youth, obtaining a pilot license by the age of 16. During his elementary education, O'Rear participated in a shuffleboard competition in 1952 and authored his first newspaper article for the [i]Bates County Democrat[/i] in 1955. He also worked as a sports reporter on behalf of Butler High School. He graduated from the school in 1959 and attended Emporia State University, then known as Kansas State Teachers College, in the 1960s.
+
+[font_size=24][b]Photographic career[/b][/font_size]
+Throughout his career, O'Rear photographed in all 50 states in the United States and 30 countries. Most of his photographs were shot in black-and-white with film cameras, though by 2014, he advocated for the use of digital cameras. O'Rear was a member of The Photo Society, a group of prominent magazine photographers.
+"
+fit_content = true
+
+[node name="bodyText7" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=839459488]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "[font_size=20][b]Early career[/b][/font_size]"
+fit_content = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=299770790]
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="bodyText6" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1639650608]
+custom_maximum_size = Vector2(329, -1)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "O'Rear had been interested in photography since he was ten years old, when he obtained a Kodak Brownie camera. He started his photographic career as a sports reporter for the [i]Butler Daily Democrat[/i]. In 1960, he joined the daily newspaper [i]Emporia Gazette[/i] as a photographer, during which the [i]World Book Encyclopedia[/i] selected one of O'Rear's photographs of Kansas as its \"Pictures of the Year\" in 1961. A year later, in 1962, O'Rear joined [i]The Kansas City Star[/i] as a reporter-photographer. During his time at [i]The Kansas City Star[/i], he covered stories about society and politics and was commissioned by [i]Time[/i] as their Kansas City photographer. His role at the newspaper slowly changed to that of a photographer, as the editors were more satisfied with his photographs than with his writing. In 1966, he moved to Los Angeles to join as a staff photographer for the [i]Los Angeles Times[/i]. He covered the first Super Bowl game for the newspaper but left the newspaper in 1968, after which he began working as a freelance photographer. During his time as a freelancer, he was hired as a photographer by [i]The New York Times[/i] and Western Airlines.
+"
+fit_content = true
+
+[node name="PhotoPanel" type="PanelContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=192733035]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_08m0y")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer/PhotoPanel" unique_id=1161478036]
+custom_maximum_size = Vector2(180, 318)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer/PhotoPanel/MarginContainer" unique_id=2053312463]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Photo" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer/PhotoPanel/MarginContainer/VBoxContainer" unique_id=578346480]
+material = SubResource("ShaderMaterial_u8fnf")
+custom_minimum_size = Vector2(0, 230)
+layout_mode = 2
+texture = ExtResource("16_d7urh")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("15_6hdv1")
+altText = "Follow Alt"
+metadata/_custom_type_script = "uid://c6grbmcf8ovke"
+
+[node name="Caption" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer/PhotoPanel/MarginContainer/VBoxContainer" unique_id=284401802]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "[i]Hitchhiker With His Dog[/i], was one of the photographs O'Rear took as part of the [b]Documerica[/b] project."
+fit_content = true
+
+[node name="bodyText6" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=806865727]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "From 1972 to 1977, O'Rear was part of the Environmental Protection Agency's Documerica project, aimed at \"photographically documenting the subjects of environmental concern in America during the 1970s\" along with 70 other photographers, including Bill Strode, Danny Lyon, and John H. White. O'Rear is credited with the most photographs in the final Documerica collection. He took photographs of Honolulu, Hawaii, Nebraska, Las Vegas, Arizona, California, and Hoover Dam on the Colorado River. C. Jerry Simmons of [i]Prologue[/i] saw O'Rear's work in Nebraska as \"a lasting snapshot of Midwest America\". He noted that O'Rear's [i]Hitchhiker With His Dog[/i] photograph from May 1972 was considered one of the most popular photographs from the Documerica project. Regarding his nature photographs, O'Rear showed the destruction of the environment \"as a threat to the social future of the United States,\" according to historian Caleb Wellum."
+fit_content = true
+
+[node name="bodyText5" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=354650525]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "[font_size=20][b]National Geographic[/b][/font_size]
+The [i]National Geographic[/i] magazine hired O'Rear in 1971 to document the lives of Old Believers, a group of Russian Eastern Orthodox Christians who live in Alaska. The magazine sent him to Napa Valley later that year, but the assignment was cut short considering that [i]National Geographic[/i] did not yet cover alcohol in their magazine. O'Rear said that the [i]National Geographic[/i] editors did not know that Napa Valley was a vineyard region. The magazine then tasked him with an assignment in Acapulco, Mexico, instead. When the magazine started covering wine, he was sent back to the Napa Valley in 1978 to photograph the vineyards. During his time at Napa Valley, O'Rear established connections with winemakers Robert and Margrit Mondavi. He became interested in wine photography after the assignment.
+
+O'Rear was tasked by the magazine with covering international stories in the 1980s. During this period, he was one of the four winners of the 1984 AAAS Science Photography Contest. He traveled to Indonesia in 1985 on another assignment, during which he used 500 rolls of film and took over 15,000 photographs. O'Rear later recalled that his photographs from Indonesia, France, and Turkey are some of his favorite. He was also assigned with photographing at the Mexican Riviera and in Canada and Siberia. In 1993, O'Rear covered a story about bacteria in St. Helena, California.
+
+He worked for [i]National Geographic[/i] until 1995. He is the only photographer to ever appear on the magazine's cover, having appeared twice; on the cover of \"[i]The Chip: Electronic Mini Marvel That is Changing Your Life[/i]\" in 1982, regarding microchip production in the Silicon Valley, and \"[i]The Bird Men[/i],\" appearing as an aircraft pilot, in 1983. The photograph for \"[i]The Bird Men[/i]\" was taken in North Dakota; he hoped that he would capture a pelican flying to their roost but was unsuccessful. He also recalled that he earned more than US$100,000 from his photographs after the 1982 story. While working with [i]National Geographic[/i], he learned to use small strobes and taught the subject at the Santa Fe Photographic Workshop.
+
+[font_size=20][b]Bliss and Corbis[/b][/font_size]
+[i]Main article:[/i] [url=JPB - Bliss]Bliss[/url]"
+fit_content = true
+
+[node name="WebImage2" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=424044037]
+material = SubResource("ShaderMaterial_wu4t7")
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("14_fnkng")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("15_6hdv1")
+altText = "Bucolic Green Hills"
+metadata/_custom_type_script = "uid://c6grbmcf8ovke"
+
+[node name="QuoteContainer" type="CenterContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=589064374]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="WebPanel" type="PanelContainer" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/QuoteContainer" unique_id=1081533361]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("16_xc7hv")
+script = ExtResource("13_bo2ou")
+metadata/_custom_type_script = "uid://b354f8nrwllc7"
+
+[node name="bodyText2" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/QuoteContainer/WebPanel" unique_id=1580721673]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(480, -1)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "[indent][b][i]Photographers like to become famous for pictures they created. I didn't 'create' this. I just happened to be there at the right moment and documented it.[/i][/b]
+[right]— O'Rear on making [i]Bliss[/i][/right][/indent]"
+fit_content = true
+
+[node name="bodyText2" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1086267811]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "
+O'Rear co-founded Westlight, a Los Angeles-based photo agency, with photographer Craig Aurness in 1980. Westlight offered photographs that could have been bought or rented. While on his way to visit his girlfriend, Daphne Larkin, in Marin, O'Rear made a photograph of a lush green rolling hill and cirrus clouds during a daytime sky. The photograph was taken in January 1996. He recalled that he was looking for an opportunity to shoot a photograph that day, considering that a storm had passed over and winter rains had left the hill green. He drove along the Sonoma Highway, California State Route 121 intersecting 12, and came to a stop in southern Sonoma County. O'Rear used a Mamiya RZ67 medium-format camera and Fujifilm's Velvia color film to take the photograph. Despite being widely believed that the photograph was manipulated or created with software such as Adobe Photoshop, O'Rear said that he did not digitally enhance or manipulate the photograph in any way.
+
+He made it available as a stock photo through Westlight, which was bought by Bill Gates' Corbis in May 1998. The photograph was initially titled [i]Bucolic Green Hills[/i]. By the time of its acquisition, Westlight was estimated to have been one of the largest stock photo agencies in the United States. Corbis had previously hired O'Rear to photograph wine auctions in Burgundy in 1995, and after the acquisition, they digitized Westlight's images. Microsoft contacted O'Rear through Corbis in 2000, wanting to buy full rights to the photograph. O'Rear had to personally deliver the film to Microsoft in Seattle due to delivery services declining because of its high value. The [i]Napa Valley Register[/i] reported that O'Rear was paid \"in the low six figures\". He had signed a confidentiality agreement and cannot disclose the exact amount. Microsoft renamed the photograph to [i]Bliss[/i] and chose it as the default wallpaper of Windows XP. Another photograph of his, titled [url=JPB - Red Moon Desert]Red Moon Desert[/url] in Windows XP, was initially considered the default wallpaper.
+
+"
+fit_content = true
+
+[node name="WebImage3" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=871597891]
+material = SubResource("ShaderMaterial_d7urh")
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("18_ctutx")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("15_6hdv1")
+altText = "Bucolic Green Hills"
+metadata/_custom_type_script = "uid://c6grbmcf8ovke"
+
+[node name="bodyText3" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1458908676]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "
+[i]Bliss[/i] received a positive reception after the release of Windows XP. Hannah Rooke of [i]Digital Camera World[/i] said that the photograph became a metaphor for peace, nostalgia, and natural charm, while Wayne Freedman of KGO-TV called it the contemporary version of Ansel Adams' [i]Monolith[/i] photograph. Because of Windows XP's success, journalists and Microsoft have speculated whether [i]Bliss[/i] is the most-viewed photograph in history. O'Rear estimated that the photograph was seen on a billion computers worldwide. Meg McConahey of [i]Sonoma Magazine[/i] said that a cult following emerged around the photograph. Microsoft used [i]Bliss[/i] in several promotions after the release of Windows XP, notably adding a modified version of the photograph as a Microsoft Teams background in 2021 and featuring it on a limited-edition holiday sweater in November 2023.
+
+"
+fit_content = true
+
+[node name="WebImage4" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1423214827]
+material = SubResource("ShaderMaterial_d7urh")
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("19_wu4t7")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("15_6hdv1")
+altText = "Bucolic Green Hills"
+metadata/_custom_type_script = "uid://c6grbmcf8ovke"
+
+[node name="bodyText4" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1366748642]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "
+[font_size=20][b]After Bliss[/b][/font_size]
+O'Rear continued to work on covering Napa Valley after [i]Bliss[/i], publishing several coffee table books and books about different types of wines, as well as a book about Beringer Vineyards. He also launched a website dedicated to wine photography. In [i]Napa Valley: The Land, the Wine, the People[/i] (2011), O'Rear covered vineyards in varied environmental conditions, vineyard history, wineries, and wine's presence in restaurants and excursions. He also discussed custom vehicle registration plates that included wine. Larkin contributed to the book by writing prose. The book also includes a photograph of [i]Bliss[/i], which Microsoft allowed O'Rear to include in the book.
+
+In 2017, O'Rear was hired by Lufthansa to work on the \"New Angles of America\" project. He captured the Maroon Bells, the White Pocket in Arizona, and the Peek-A-Boo Slot in Utah. The photographs were made available as free wallpapers for mobile phones. By 2020, O'Rear had retired. In September 2023, [i]The Transylvania Times[/i] named O'Rear the \"Transylvanian of the Week\" in recognition of his career accomplishments.
+
+[font_size=24][b]Personal life and death[/b][/font_size]
+O'Rear was also known as Chuck. He was married three times and had one child with his first wife, Mary Wright. He had another child with Wright in 1961 who died shortly after birth. After being sent to work in Napa Valley, O'Rear developed an interest in vineyards and ultimately relocated to St. Helena, California, during the 1980s. He had previously lived in an apartment and a condominium until purchasing a home in St. Helena in 1989. There he met Larkin, a journalist by profession, whom he married in June 2001. Together they owned Wineviews Publishing, a book publishing company. The couple relocated to Brevard, North Carolina, in 2017. Their hobbies included hiking and swimming.
+
+He was a conservationist who advocated for affordable housing. He also enjoyed piloting rental aircraft. He was a user of Apple Inc. products.
+
+O'Rear died of cancer in Hendersonville, North Carolina, on November 17, 2026, nine days before his 85th birthday.
+
+[font_size=24][b]Bibliography[/b][/font_size]
+O'Rear wrote and produced books about wine and wine regions from 1989. He worked with his wife on several books, including [i]Wine Across America[/i] (2007) and [i]Napa Valley: The Land, the Wine, the People[/i] (2011), and with designer Jenny Barry. Dan Berger of the [i]Los Angeles Times[/i] positively received O'Rear's 1990 book about Napa Valley, calling it \"one of the most spectacular coffee-table books ever\". Alfred Borcover of the [i]Chicago Tribune[/i] recommended the book for fans of Napa Valley. Fred Tasker of the [i]Miami Herald[/i] positively received the [i]Chardonnay: Photographs from Around the World[/i] book.
+
+[ul]
+[i]High Tech: Windows to the Future[/i] (1st ed.). Intercontinental Publishing. 1985.
+[i]Napa Valley: Land of Vines and Wines[/i]. Wineviews Publishing. 1989.
+[i]Napa Valley[/i] (1st ed.). Collins Publishers. 1990.
+[i]Cabernet: A Photographic Journey from Vine to Wine[/i]. Smithmark. 1998.
+[i]Chardonnay: Photographs from Around the World[/i]. Smithmark. 1999.
+[i]Wine Country: California's Napa & Sonoma Valleys[/i]. Compass American Guides. 2000.
+[i]Napa Valley: The Land, the Wine, the People[/i] (2nd ed.). Ten Speed Press. 2001.
+[i]Beautiful Wineries of Wine Country[/i]. Ten Speed Press. 2004.
+[i]Wine Places: The Land, the Wine, the People[/i]. Mitchell Beazley. 2005.
+[i]California Wine Country[/i]. Fodor's Travel Publications. 2007.
+[i]Wine Across America: A Photographic Road Trip[/i]. Wineviews Publishing. 2007.
+[i]The Rhine House, Beringer Vineyards: Napa Valley's Historic Estate[/i]. Wineviews Publishing. 2009.
+[i]Napa Valley: The Land, the Wine, the People[/i] (3rd ed.). Wineviews Publishing. 2011.
+[/ul]"
+fit_content = true
+
+[node name="IndexText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=791212443]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "<- [url=James Photo Blog]Back to Index[/url]"
+fit_content = true
+
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText7" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/HBoxContainer/bodyText6" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText6" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText5" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/QuoteContainer/WebPanel/bodyText2" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText2" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText3" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText4" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/IndexText" to="." method="_on_body_text_meta_clicked"]

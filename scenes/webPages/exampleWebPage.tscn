@@ -2,10 +2,12 @@
 
 [ext_resource type="Theme" uid="uid://diofr3kthuaw" path="res://themes/eXP/eXP_Luna.tres" id="1_rd5ko"]
 [ext_resource type="Script" uid="uid://bso82jm0bra6v" path="res://scenes/webPages/web_page.gd" id="2_5f7tm"]
-[ext_resource type="Shader" uid="uid://yk2au8cg8c3a" path="res://shaders/imageReveal.gdshader" id="3_g7hht"]
 [ext_resource type="Texture2D" uid="uid://cdtgnkarq8ef1" path="res://sprites/logos/Boggle00.png" id="4_1ico6"]
 [ext_resource type="Script" uid="uid://c6grbmcf8ovke" path="res://scripts/webImage.gd" id="5_loxxq"]
+[ext_resource type="Shader" uid="uid://yk2au8cg8c3a" path="res://shaders/imageReveal.gdshader" id="6_1ico6"]
+[ext_resource type="Script" uid="uid://cd11hig0l4kr4" path="res://scripts/WebGIF.gd" id="6_g7hht"]
 [ext_resource type="FontFile" uid="uid://dwso31wgh6gem" path="res://fonts/webPageFonts/times.ttf" id="6_rd5ko"]
+[ext_resource type="SpriteFrames" uid="uid://dpxwfcfosagbo" path="res://scenes/webPages/webGIFs/welcomeBanner/welcomeBanner.tres" id="7_1ico6"]
 [ext_resource type="FontFile" uid="uid://lokje8ugwij3" path="res://fonts/webPageFonts/timesbd.ttf" id="7_5f7tm"]
 [ext_resource type="FontFile" uid="uid://chkdynm446r67" path="res://fonts/webPageFonts/timesbi.ttf" id="8_g7hht"]
 [ext_resource type="FontFile" uid="uid://bulmcj52p2vpn" path="res://fonts/webPageFonts/timesi.ttf" id="9_1ico6"]
@@ -14,8 +16,14 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_674ex"]
 bg_color = Color(0, 0.54509807, 0.54509807, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5w3vl"]
-shader = ExtResource("3_g7hht")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_loxxq"]
+shader = ExtResource("6_1ico6")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g7hht"]
+shader = ExtResource("6_1ico6")
 shader_parameter/progress = 1.0
 shader_parameter/line_count = 60
 shader_parameter/show_scan_edge = true
@@ -53,8 +61,22 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="exampleGIF" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=1168257399]
+material = SubResource("ShaderMaterial_loxxq")
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 2
+expand_mode = 5
+stretch_mode = 5
+script = ExtResource("6_g7hht")
+frames = ExtResource("7_1ico6")
+load_duration = 3.0
+duration_variance = 0.5
+show_scan_edge = false
+altText = "welcomeBanner.gif"
+cacheable = true
+
 [node name="exampleImage" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=931486169]
-material = SubResource("ShaderMaterial_5w3vl")
+material = SubResource("ShaderMaterial_g7hht")
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -62,7 +84,9 @@ texture = ExtResource("4_1ico6")
 expand_mode = 3
 stretch_mode = 5
 script = ExtResource("5_loxxq")
+duration_variance = 0.3
 altText = "Boggle Example Image"
+cacheable = true
 metadata/_edit_pinned_properties_ = [&"altText"]
 
 [node name="bodyText" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer" unique_id=767894522]
@@ -87,7 +111,7 @@ This is [b]bold text[/b], this is [i]italic text[/i], this is [u]underlined[/u],
 [code]print(\"Hello World\")[/code]
 
 [b]2. Colors & Styling:[/b]
-You can use [color=red]named colors[/color] or [color=#123456]hex codes[/color].
+You can use [color=red]named colors[/color] or [color=#123456]hex codes(#123456)[/color].
 You can also change the [bgcolor=yellow][color=black]background color[/color][/bgcolor] of text.
 [outline_size=4][outline_color=blue][color=yellow]Yellow text with a blue outline![/color][/outline_color][/outline_size]
 

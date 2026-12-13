@@ -114,7 +114,7 @@ func toggleSmallIcons() -> void:
 		var button : TextureButton = app.get_child(0).get_child(0)
 		var label : Label = app.get_child(0).get_child(1)
 		button.custom_minimum_size = Vector2(32,32) if smallIcons else Vector2(64,64)
-		label.add_theme_font_size_override("font_size", 8 if smallIcons else 16)
+		label.add_theme_font_size_override("font_size", 16 if smallIcons else 24)
 	print("SMALL ICONS TOGGLED")
 
 func _on_small_icons_toggled(toggled_on: bool) -> void:

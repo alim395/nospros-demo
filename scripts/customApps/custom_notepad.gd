@@ -188,13 +188,17 @@ func getFileName() -> String:
 
 func setTextStatic(msg : String) -> void:
 	textPanel.editable = true
-	textPanel.text = msg
+	textPanel.clear()
+	textPanel.insert_text(msg,0,0)
 	textPanel.editable = false
 	updateStatusBar()
 
 func setTextFree(msg : String) -> void:
 	textPanel.editable = true
-	textPanel.text = msg
+	textPanel.clear()
+	textPanel.insert_text(msg,0,0)
+	textPanel.set_caret_column(0)
+	textPanel.set_caret_line(0)
 	updateStatusBar()
 
 func getText() -> String:

@@ -28,7 +28,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7vdpk"]
 
-[node name="DownloadWindow" type="Control" unique_id=766435961 node_paths=PackedStringArray("fileDescLabel", "saveButton", "cancelButton", "titleLabel")]
+[node name="DownloadWindow" type="Control" unique_id=766435961 node_paths=PackedStringArray("fileTypeIcon", "fileDescLabel", "saveButton", "cancelButton", "titleLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,6 +45,7 @@ fileType = "txt"
 fileTypeLong = "Text"
 filesize_num = 42.0
 websiteSource = "example.com"
+fileTypeIcon = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/FileDesc/FileTypeIcon")
 fileDescLabel = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/FileDesc/FileDescLabel")
 saveButton = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ButtonContainer/Save")
 cancelButton = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ButtonContainer/Cancel")

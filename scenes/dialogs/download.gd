@@ -40,6 +40,7 @@ var _confirmDlg : Node
 		websiteSource = value
 		_update_description()
 
+@export var fileTypeIcon : TextureRect
 @export var fileDescLabel : Label
 @export var saveButton : Button
 @export var cancelButton : Button
@@ -53,6 +54,8 @@ var _answerHandled : bool = false
 
 func _ready() -> void:
 	super._ready()
+	if not fileTypeIcon:
+		fileTypeIcon = find_child("")
 	if not fileDescLabel:
 		fileDescLabel = find_child("FileDescLabel", true, false) as Label
 	if not saveButton:

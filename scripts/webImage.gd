@@ -31,6 +31,11 @@ var _tween: Tween
 var _is_loading: bool = false
 var _load_generation: int = 0
 
+# Cache Properties
+@export var cacheable : bool = false
+@export var cacheKey : String = ""
+var loadTimeScale : float = 1.0
+
 func _ready() -> void:
 	_shader_material = material as ShaderMaterial
 	_shader_material.set_shader_parameter("progress", 0.0)
@@ -45,6 +50,8 @@ func _ready() -> void:
 
 	# Remove after testing:
 	#start_load()
+	if cacheable and getCacheKey() == "":
+		push_warning("WebImage '%s' is cacheable but has no cacheKey or texture path" % name)
 
 func start_load(duration_override: float = -1.0) -> void:
 	if _is_loading:
@@ -80,6 +87,8 @@ func start_load(duration_override: float = -1.0) -> void:
 				return
 
 	_is_loading = false
+	if cacheable:
+		WebDirectory.markCached(getCacheKey())
 	load_finished.emit()
 
 func skip_load() -> void:
@@ -94,6 +103,17 @@ func is_loading() -> bool:
 	return _is_loading
 
 func _rolled_duration() -> float:
-	if duration_variance <= 0.0:
-		return load_duration
-	return load_duration + randf_range(-duration_variance, duration_variance)
+	var d : float = load_duration
+	if duration_variance > 0.0:
+		d += randf_range(-duration_variance, duration_variance)
+	return d * loadTimeScale
+
+func getCacheKey() -> String:
+	if cacheKey != "":
+		return cacheKey
+	if texture and texture.resource_path != "":
+		return texture.resource_path
+	return ""
+
+func isCached() -> bool:
+	return cacheable and WebDirectory.isCached(getCacheKey())

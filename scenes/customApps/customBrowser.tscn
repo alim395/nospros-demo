@@ -31,6 +31,7 @@
 [ext_resource type="StyleBox" uid="uid://b7rv7ifftsbm" path="res://themes/eXP/styles/custom/statusbar/StatusBorderStack.tres" id="22_i4u6b"]
 [ext_resource type="StyleBox" uid="uid://dqiwhhn8gdjhg" path="res://themes/eXP/styles/button/barButton-Normal.tres" id="23_4mxt5"]
 [ext_resource type="StyleBox" uid="uid://dbfg8c65ul42t" path="res://themes/eXP/styles/custom/statusbar/StatusBorder_Last.tres" id="23_egxyx"]
+[ext_resource type="Texture2D" uid="uid://ceuct1yssdfih" path="res://sprites/musicButtons/DownArrow.png" id="24_70776"]
 [ext_resource type="StyleBox" uid="uid://bfo124qkitmv8" path="res://themes/eXP/styles/button/barButton-Hover.tres" id="24_qi0xu"]
 [ext_resource type="Texture2D" uid="uid://c3mjy41n7x3hs" path="res://sprites/UI/XP/panels/Home.png" id="25_70776"]
 [ext_resource type="PackedScene" uid="uid://do2ya3oa7quue" path="res://scenes/webPages/exampleWebPage.tscn" id="27_yf3wm"]
@@ -112,6 +113,7 @@ prevNavButton = NodePath("WindowContainer/Layout/PanelMargin/Panel/VContainer/Na
 downloadScene = ExtResource("3_yf3wm")
 errorScene = ExtResource("4_4mxt5")
 title = "Untitled"
+isSubWindow = null
 titleLabel = NodePath("WindowContainer/Layout/TitleBarContainer/MarginContainer/TitleBar/TitleLabel")
 
 [node name="WindowContainer" type="Control" parent="." unique_id=521974364]
@@ -354,7 +356,8 @@ theme_override_styles/normal = ExtResource("23_4mxt5")
 theme_override_styles/pressed = ExtResource("19_qi0xu")
 theme_override_styles/hover = ExtResource("24_qi0xu")
 theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_4mxt5")
-text = "⏷"
+icon = ExtResource("24_70776")
+icon_alignment = 1
 expand_icon = true
 item_count = 1
 popup/item_0/text = "-DISABLED-"
@@ -388,8 +391,9 @@ theme_override_styles/normal = ExtResource("23_4mxt5")
 theme_override_styles/pressed = ExtResource("19_qi0xu")
 theme_override_styles/hover = ExtResource("24_qi0xu")
 theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_4mxt5")
-text = "⏷"
+icon = ExtResource("24_70776")
 flat = false
+icon_alignment = 1
 expand_icon = true
 item_count = 1
 popup/item_0/text = "-DISABLED-"

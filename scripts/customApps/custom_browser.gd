@@ -105,6 +105,7 @@ func updateProgressBar() -> void:
 func changeWebPage(page : PackedScene, nav : Nav = Nav.NEW, targetIndex : int = -1) -> void:
 	webPage.queue_free()
 	webPage = page.instantiate()
+	webPage.bypassCache = (nav == Nav.REFRESH)
 	bodyContainer.add_child(webPage)
 	currentSceneName = webPage.websiteName
 	addressBar.text = webPage.address
@@ -121,6 +122,9 @@ func changeWebPage(page : PackedScene, nav : Nav = Nav.NEW, targetIndex : int = 
 
 	# Update Web History
 	updateWebHistory(webPage.websiteName, nav, targetIndex)
+	
+	# Check S4
+	checkSecret4()
 
 func updateWebHistory(pageName : String, nav : Nav = Nav.NEW, targetIndex : int = -1) -> void:
 	match nav:
@@ -248,3 +252,7 @@ func showError(msg : String) -> void:
 	err.setErrorType(globalParameters.errorType.critical)
 	err.setErrorMessage(msg)
 	get_parent().dWins.add_child(err)
+
+func checkSecret4() -> void:
+	if not globalParameters.secret4:
+		globalParameters.registerBlogVisit(webPage.websiteName)
