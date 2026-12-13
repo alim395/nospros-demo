@@ -85,6 +85,8 @@ func _ensure_manifest() -> void:
 	# Timestamp keeps the manifest itself from ever being served stale
 	var url := _resolve_url("%s?t=%d" % [MANIFEST_FILE, int(Time.get_unix_time_from_system())])
 	var http := HTTPRequest.new()
+	# On web the browser already decompresses gzip responses; letting Godot try again fails
+	http.accept_gzip = false
 	add_child(http)
 	if http.request(url) == OK:
 		var r = await http.request_completed  # [result, code, headers, body]
@@ -93,6 +95,10 @@ func _ensure_manifest() -> void:
 			if parsed is Dictionary:
 				_manifest = parsed
 				_manifest_loaded = true
+			else:
+				push_error("Manifest %s is not valid JSON" % MANIFEST_FILE)
+		else:
+			push_error("Manifest request failed (result %d, HTTP %d)" % [r[0], r[1]])
 	http.queue_free()
 
 
@@ -114,6 +120,7 @@ func _download(pack_name: String, local_path: String, entry: Dictionary) -> bool
 	# ?v= makes the browser treat a new version as a new URL
 	var url := _resolve_url("%s?v=%s" % [pack_name, entry["version"]])
 	var http := HTTPRequest.new()
+	http.accept_gzip = false
 	add_child(http)
 
 	var state := {"done": false, "ok": false, "body": PackedByteArray()}
