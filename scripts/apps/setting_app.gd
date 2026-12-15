@@ -68,6 +68,7 @@ func _on_icon_style_item_selected(index: int) -> void:
 	%IconManager.changeStyle(index)
 	print("Index Selected: ", index)
 	taskBar.updateTaskIcons()
+	taskBar.startMenu.refreshIcons()
 	%AppManager.updateAppIcons()
 
 func _on_crt_button_toggled(toggled_on: bool) -> void:

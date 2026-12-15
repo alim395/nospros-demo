@@ -21,3 +21,5 @@ screenshots/
 /exports
 nospros-README.txt
 *.tmp
+/scenes/screensavers
+tools/test_web.py

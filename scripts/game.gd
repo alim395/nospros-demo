@@ -5,6 +5,8 @@ var startSong : MusicTrack
 @export var welcomeName : Label
 @export var welcomeAnimation : AnimationPlayer
 
+@export var startMenu : StartMenu
+
 @export var ScreenFilter : Node2D
 @export var softBlur : ColorRect
 @export var crtNode : CRT
@@ -86,6 +88,7 @@ func _on_power_options_pressed() -> void:
 	appManager.closeAllTasks()
 	#if currentError != null:
 		#currentError.queue_free()
+	startMenu.close()
 	logScreen.visible = true;
 	logAnimation.play("becomeGray")
 

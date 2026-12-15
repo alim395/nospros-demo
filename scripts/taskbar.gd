@@ -14,7 +14,7 @@ var currentTheme = defaultTheme
 @export var barPanelTextureArray : Array[Texture2D]
 @export var StartButton : TextureButton
 @export var startButtonTextures : Resource
-@export var startMenu : Control
+@export var startMenu : StartMenu
 
 @export var buttonContainer : HFlowContainer
 
@@ -26,7 +26,7 @@ var currentTheme = defaultTheme
 func _ready() -> void:
 	defaultTheme = globalParameters.defaultTheme
 	changeTheme(defaultTheme, globalParameters.TaskThemes.find_key(int(defaultTheme)))
-	startMenu.visible = false
+	startMenu.close()
 
 func calculateTimeString() -> String:
 	var minute : int = Time.get_datetime_dict_from_system().get("minute")
@@ -125,12 +125,15 @@ func changeTheme(themeIndex : globalParameters.TaskThemes, themeName := "Luna") 
 	
 	# Updata AppManager
 	%AppManager.updateTheme()
+	
+	# Update Start Menu
+	startMenu.applyTheme()
 
 func _on_start_button_pressed() -> void:
-	startMenu.visible = not startMenu.visible
+	startMenu.toggle()
 
 func _on_power_options_pressed() -> void:
-	startMenu.visible = false
+	startMenu.close()
 
 func openTask(task : String) -> taskbarButton:
 	var tB = taskbarButton.new(task)
@@ -139,6 +142,7 @@ func openTask(task : String) -> taskbarButton:
 	tB.set_pressed(true)
 	tB.set_task(task)
 	buttonContainer.add_child(tB)
+	tB.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	focusTask(task)
 	return tB
 

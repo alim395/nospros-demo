@@ -84,6 +84,10 @@
 [ext_resource type="Texture2D" uid="uid://p3dh556hrmbe" path="res://themes/eXP/styles/window/customWindow/Embedded/minimize-backdrop-hover.png" id="76_xc2pt"]
 [ext_resource type="Texture2D" uid="uid://b5bkc85ljgqyw" path="res://themes/eXP/styles/window/customWindow/Embedded/minimize-backdrop.png" id="78_5milu"]
 
+[ext_resource type="StyleBox" path="res://themes/eXP/styles/startMenu/startMenuPanel_Embedded.tres" id="sm_1_panel"]
+[ext_resource type="StyleBox" path="res://themes/eXP/styles/startMenu/startMenuItem.tres" id="sm_2_item"]
+[ext_resource type="StyleBox" path="res://themes/eXP/styles/startMenu/startMenuHighlight.tres" id="sm_3_highlight"]
+
 [sub_resource type="StyleBox" id="StyleBox_f2ya5"]
 resource_local_to_scene = false
 resource_name = ""
@@ -361,3 +365,32 @@ customWindow/icons/restore_hover = ExtResource("72_sxg7s")
 customWindow/icons/restore_pressed = ExtResource("73_km730")
 customWindow/styles/border = ExtResource("64_kp54r")
 customWindow/styles/borderUnfocused = ExtResource("65_r4cd7")
+StartMenu/base_type = &"PanelContainer"
+StartMenu/styles/panel = ExtResource("sm_1_panel")
+StartMenuButton/base_type = &"Button"
+StartMenuButton/colors/font_color = Color(1, 1, 1, 1)
+StartMenuButton/colors/font_focus_color = Color(1, 1, 1, 1)
+StartMenuButton/colors/font_hover_color = Color(1, 1, 1, 1)
+StartMenuButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+StartMenuButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+StartMenuButton/constants/h_separation = 6
+StartMenuButton/constants/icon_max_width = 24
+StartMenuButton/styles/disabled = ExtResource("sm_2_item")
+StartMenuButton/styles/focus = ExtResource("sm_2_item")
+StartMenuButton/styles/hover = ExtResource("sm_3_highlight")
+StartMenuButton/styles/hover_pressed = ExtResource("sm_3_highlight")
+StartMenuButton/styles/normal = ExtResource("sm_2_item")
+StartMenuButton/styles/pressed = ExtResource("sm_3_highlight")
+StartMenuText/base_type = &"RichTextLabel"
+StartMenuText/colors/default_color = Color(1, 1, 1, 1)
+MenuBarButton/base_type = &"MenuButton"
+MenuBarButton/colors/font_color = Color(0, 0, 0, 1)
+MenuBarButton/colors/font_focus_color = Color(0, 0, 0, 1)
+MenuBarButton/colors/font_hover_color = Color(1, 1, 1, 1)
+MenuBarButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+MenuBarButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+MenuBarButton/styles/focus = ExtResource("sm_2_item")
+MenuBarButton/styles/hover = ExtResource("sm_3_highlight")
+MenuBarButton/styles/hover_pressed = ExtResource("sm_3_highlight")
+MenuBarButton/styles/normal = ExtResource("sm_2_item")
+MenuBarButton/styles/pressed = ExtResource("sm_3_highlight")

@@ -86,6 +86,8 @@
 [ext_resource type="Script" uid="uid://bcjmsd8htc48n" path="res://scripts/sys_tray_popups.gd" id="86_473mq"]
 [ext_resource type="StyleBox" uid="uid://cqoxwovvtldc4" path="res://themes/eXP/styles/custom/classic/button/buttonClassic.tres" id="87_1va0p"]
 [ext_resource type="StyleBox" uid="uid://dea58gi66rjws" path="res://themes/eXP/styles/custom/range/Vslider_Simple.tres" id="88_2tvof"]
+[ext_resource type="Script" uid="uid://bs4pa3574ybim" path="res://scripts/start_menu.gd" id="90_smenu"]
+[ext_resource type="Texture2D" uid="uid://ii41uyskk7uw" path="res://sprites/icons/errorProgram.png" id="91_errprog"]
 
 [sub_resource type="Gradient" id="Gradient_d5iur"]
 colors = PackedColorArray(0.5019608, 0.5019608, 0.5019608, 1, 0.5019608, 0.5019608, 0.5019608, 1)
@@ -93,6 +95,23 @@ colors = PackedColorArray(0.5019608, 0.5019608, 0.5019608, 1, 0.5019608, 0.50196
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_fsry6"]
 gradient = SubResource("Gradient_d5iur")
 width = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_veukt"]
+content_margin_left = 1.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [sub_resource type="Gradient" id="Gradient_iywne"]
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
@@ -416,11 +435,12 @@ _data = {
 &"becomeGray": SubResource("Animation_rysoc")
 }
 
-[node name="Game" type="Node2D" unique_id=1925003757 node_paths=PackedStringArray("welcomeScreen", "welcomeName", "welcomeAnimation", "ScreenFilter", "softBlur", "crtNode", "Task_Bar", "iconManager", "appManager", "taskBar", "loginDelay", "logScreen", "logAnimation", "shutdownScreen", "shutdownAnimation", "dialogueWindowNode")]
+[node name="Game" type="Node2D" unique_id=1925003757 node_paths=PackedStringArray("welcomeScreen", "welcomeName", "welcomeAnimation", "startMenu", "ScreenFilter", "softBlur", "crtNode", "Task_Bar", "iconManager", "appManager", "taskBar", "loginDelay", "logScreen", "logAnimation", "shutdownScreen", "shutdownAnimation", "dialogueWindowNode")]
 script = ExtResource("1_lnu2h")
 welcomeScreen = NodePath("WelcomeScreen")
 welcomeName = NodePath("WelcomeScreen/Profile/VBoxContainer/NameLabel")
 welcomeAnimation = NodePath("WelcomeScreen/welcomeAnimation")
+startMenu = NodePath("Taskbar/Start/StartMenu")
 ScreenFilter = NodePath("ScreenFilters")
 softBlur = NodePath("ScreenFilters/BackBufferCopy1/CanvasLayer/SoftBlur")
 crtNode = NodePath("CRT")
@@ -828,7 +848,7 @@ myPCInfo = "System:
              Nostalgia Process eXP
              Alpha Build
              Version 0.1.14
-             Revision 1
+             Revision 2
 
 Registered to:
              PLAYERNAME"
@@ -961,6 +981,23 @@ script = ExtResource("59_h5tdf")
 taskbar = NodePath("../../Taskbar")
 readmeText = "README
 --------------------------------------------------------------------------------
+v0.1.14-2 - Start Menu and QoL Update (16/12/2026)
+
+Start Menu:
+- Replaced the placeholder start menu with real one :D
+- Updated custom theme with start menu textures for every theme
+
+Media Player:
+- Added Fullscreen mode (button + double click)
+- Controls slide up when the mouse nears the bottom of the screen
+- Fixed Video sometimes clipping through window
+- Applied Linear Filtering to video node
+- Upscaled planet.ogv to 480p with better compression
+
+Misc:
+- Fixed Long taskbar button names, now trimmed with elipses(\"...\")
+- Notepad menu bar buttons now use have blue highlights
+
 v0.1.14-1 - Globetrotter (Browser) Update Part 2 (13/12/2026)
 
 Globetrotter:
@@ -1040,7 +1077,10 @@ v0.1.13-1 - Custom Window Update 2 (21/07/2026)
 v0.1.13 - Custom Window Update (20/07/2026)
 - Added Small Icons Setting for the Desktop
 - Fixed a bug where Secret 3 Flags would reset if music player was closed early
-- Added Custom Window Implementation with Custom Program Icons, Tile bar Buttons (Min, Max, Restore, Close), and Custom Resizing Handles
+- Added Custom Window Implementation with:
+	- Custom Program Icons
+	- Tile bar Buttons (Min, Max, Restore, Close) 
+	- Custom Resizing Handles
 - Implemented Custom Window for the following programs:
 	- Media Player
 	- Music Player
@@ -1308,7 +1348,7 @@ barPanel = NodePath("Bar/BarContainer/BarPanel")
 barPanelTextureArray = Array[Texture2D]([ExtResource("50_3x338"), ExtResource("51_s0g06"), ExtResource("52_2gnni"), ExtResource("53_4nbsr"), ExtResource("54_fkywm"), ExtResource("77_lddog"), ExtResource("55_dku7i")])
 StartButton = NodePath("Start/StartButton")
 startButtonTextures = ExtResource("6_ir15t")
-startMenu = NodePath("Start/StartLayer/StartMenu")
+startMenu = NodePath("Start/StartMenu")
 buttonContainer = NodePath("Bar/BarButtonContainer")
 clockTimer = NodePath("clockTimer")
 timeLabel = NodePath("Bar/BarContainer/BarPanel/SystemTrayContainer/Time")
@@ -1497,9 +1537,9 @@ vertical_alignment = 1
 
 [node name="StartLayer" type="CanvasLayer" parent="Taskbar/Start" unique_id=68485925]
 layer = 1024
-visible = false
 
 [node name="StartMenu" type="VBoxContainer" parent="Taskbar/Start/StartLayer" unique_id=242766695]
+visible = false
 offset_left = 1.0
 offset_top = 63.0
 offset_right = 193.0
@@ -1513,6 +1553,198 @@ text = "NOT YET IMPLEMENTED"
 [node name="PowerOptions" type="Button" parent="Taskbar/Start/StartLayer/StartMenu" unique_id=712672015]
 layout_mode = 2
 text = "POWER OPTIONS"
+
+[node name="StartMenu" type="PanelContainer" parent="Taskbar/Start" unique_id=1206580004 node_paths=PackedStringArray("userIcon", "userLabel", "browserButton", "musicButton", "wmpButton", "pictureButton", "notesButton", "computerButton", "settingButton", "errorButton", "shutdownButton", "shutdownLabel", "appManager", "startButton")]
+layout_mode = 1
+offset_top = -276.0
+offset_right = 260.0
+grow_vertical = 0
+theme = ExtResource("41_p4npv")
+theme_type_variation = &"StartMenu"
+script = ExtResource("90_smenu")
+userIcon = NodePath("VBoxContainer/UserMargin/UserInfo/IconContainer/StartIcon")
+userLabel = NodePath("VBoxContainer/UserMargin/UserInfo/Username")
+browserButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/GT")
+musicButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/Music")
+wmpButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/MP")
+pictureButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/Wallpaper")
+notesButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/README")
+computerButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/Computer")
+settingButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/Settings")
+errorButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/AllPrograms")
+shutdownButton = NodePath("VBoxContainer/PowerMargin/ShutdownContainer/Quit")
+shutdownLabel = NodePath("VBoxContainer/PowerMargin/ShutdownContainer/ShutdownLabel")
+appManager = NodePath("../../../AppManager")
+startButton = NodePath("../StartButton")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Taskbar/Start/StartMenu" unique_id=89398136]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UserMargin" type="MarginContainer" parent="Taskbar/Start/StartMenu/VBoxContainer" unique_id=703329113]
+custom_minimum_size = Vector2(0, 67)
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="UserInfo" type="HBoxContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/UserMargin" unique_id=609167971]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="IconContainer" type="PanelContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/UserMargin/UserInfo" unique_id=1365265344]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_veukt")
+
+[node name="StartIcon" type="TextureRect" parent="Taskbar/Start/StartMenu/VBoxContainer/UserMargin/UserInfo/IconContainer" unique_id=100221574]
+show_behind_parent = true
+layout_mode = 2
+texture = ExtResource("39_3hbvx")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Username" type="RichTextLabel" parent="Taskbar/Start/StartMenu/VBoxContainer/UserMargin/UserInfo" unique_id=28379891]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StartMenuText"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3137255)
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/normal_font = ExtResource("22_bhx41")
+theme_override_font_sizes/normal_font_size = 16
+text = "User"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="ContentMargin" type="MarginContainer" parent="Taskbar/Start/StartMenu/VBoxContainer" unique_id=1768404541]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = -1
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 1
+
+[node name="StartButtonContainer" type="VBoxContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin" unique_id=481455549]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="GT" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1458191777]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "Globe Trotter"
+icon = ExtResource("10_3hbvx")
+alignment = 0
+expand_icon = true
+
+[node name="Music" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1840027113]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "Music"
+icon = ExtResource("8_q8j3a")
+alignment = 0
+expand_icon = true
+
+[node name="MP" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=57706374]
+visible = false
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "Media Player"
+icon = ExtResource("22_84hbc")
+alignment = 0
+expand_icon = true
+
+[node name="Wallpaper" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1526893041]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "Wallpapers"
+icon = ExtResource("16_4nbsr")
+alignment = 0
+expand_icon = true
+
+[node name="README" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=2075000696]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "README"
+icon = ExtResource("20_veaf0")
+alignment = 0
+expand_icon = true
+
+[node name="Computer" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1372640581]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "My PC"
+icon = ExtResource("21_xbifu")
+alignment = 0
+expand_icon = true
+
+[node name="Settings" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=2029788987]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "Settings"
+icon = ExtResource("14_bk1p3")
+alignment = 0
+expand_icon = true
+
+[node name="AllPrograms" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1693027418]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "All Programs"
+icon = ExtResource("91_errprog")
+alignment = 0
+expand_icon = true
+
+[node name="PowerMargin" type="MarginContainer" parent="Taskbar/Start/StartMenu/VBoxContainer" unique_id=306580018]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 0
+
+[node name="ShutdownContainer" type="HBoxContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/PowerMargin" unique_id=1989062401]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 2
+
+[node name="Quit" type="TextureButton" parent="Taskbar/Start/StartMenu/VBoxContainer/PowerMargin/ShutdownContainer" unique_id=605532746]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture_normal = ExtResource("18_37s47")
+texture_pressed = ExtResource("19_bt5mj")
+texture_hover = ExtResource("20_e1j6l")
+texture_disabled = ExtResource("21_pl11u")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="ShutdownLabel" type="RichTextLabel" parent="Taskbar/Start/StartMenu/VBoxContainer/PowerMargin/ShutdownContainer" unique_id=1321275977]
+clip_contents = false
+layout_mode = 2
+theme_type_variation = &"StartMenuText"
+theme_override_fonts/normal_font = ExtResource("22_bhx41")
+theme_override_font_sizes/normal_font_size = 12
+text = "Turn off Computer"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
 
 [node name="clockTimer" type="Timer" parent="Taskbar" unique_id=147475279]
 autostart = true
@@ -1821,6 +2053,7 @@ metadata/_custom_type_script = "uid://bghaddibpt6f1"
 [connection signal="pressed" from="Taskbar/Start/StartLayer/StartMenu/Button" to="." method="_on_untitled_button_pressed"]
 [connection signal="pressed" from="Taskbar/Start/StartLayer/StartMenu/PowerOptions" to="." method="_on_power_options_pressed"]
 [connection signal="pressed" from="Taskbar/Start/StartLayer/StartMenu/PowerOptions" to="Taskbar" method="_on_power_options_pressed"]
+[connection signal="pressed" from="Taskbar/Start/StartMenu/VBoxContainer/PowerMargin/ShutdownContainer/Quit" to="." method="_on_power_options_pressed"]
 [connection signal="timeout" from="Taskbar/clockTimer" to="Taskbar" method="_on_clock_timer_timeout"]
 [connection signal="animation_finished" from="WelcomeScreen/welcomeAnimation" to="." method="_on_welcome_animation_animation_finished"]
 [connection signal="animation_finished" from="ShutdownScreen/shutdownAnimation" to="." method="_on_shutdown_animation_animation_finished"]

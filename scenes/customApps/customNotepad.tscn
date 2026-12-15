@@ -188,9 +188,12 @@ layout_mode = 2
 size_flags_vertical = 0
 
 [node name="File" type="MenuButton" parent="WindowContainer/Layout/PanelMargin/Panel/VContainer/TopBarContainer" unique_id=1363399568]
+custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
+theme_type_variation = &"MenuBarButton"
 theme_override_styles/focus = SubResource("StyleBoxEmpty_8bp3r")
 text = "File"
+flat = false
 item_count = 6
 popup/item_0/text = "New"
 popup/item_0/id = 0
@@ -206,6 +209,7 @@ popup/item_5/text = "Exit"
 popup/item_5/id = 4
 
 [node name="Button2" type="Button" parent="WindowContainer/Layout/PanelMargin/Panel/VContainer/TopBarContainer" unique_id=1486995164]
+custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
 theme_override_styles/focus = SubResource("StyleBoxEmpty_8bp3r")
 disabled = true
@@ -213,15 +217,19 @@ text = "Edit"
 flat = true
 
 [node name="Format" type="MenuButton" parent="WindowContainer/Layout/PanelMargin/Panel/VContainer/TopBarContainer" unique_id=375529134]
+custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
+theme_type_variation = &"MenuBarButton"
 theme_override_styles/focus = SubResource("StyleBoxEmpty_8bp3r")
 text = "Format"
+flat = false
 item_count = 1
 popup/item_0/text = "Word Wrap"
 popup/item_0/checkable = 1
 popup/item_0/id = 0
 
 [node name="Button4" type="Button" parent="WindowContainer/Layout/PanelMargin/Panel/VContainer/TopBarContainer" unique_id=1809789529]
+custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
 theme_override_styles/focus = SubResource("StyleBoxEmpty_8bp3r")
 disabled = true
@@ -229,6 +237,7 @@ text = "View"
 flat = true
 
 [node name="Button5" type="Button" parent="WindowContainer/Layout/PanelMargin/Panel/VContainer/TopBarContainer" unique_id=1116442648]
+custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
 theme_override_styles/focus = SubResource("StyleBoxEmpty_8bp3r")
 disabled = true
