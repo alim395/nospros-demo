@@ -88,7 +88,11 @@
 [ext_resource type="Texture2D" uid="uid://byby3truofkev" path="res://themes/eXP/styles/window/customWindow/Metallic/minimize-backdrop.png" id="80_w4kqm"]
 [ext_resource type="Texture2D" uid="uid://7uqkjrvegu0b" path="res://themes/eXP/styles/window/customWindow/Metallic/restore-backdrop-hover.png" id="83_54nk6"]
 [ext_resource type="Texture2D" uid="uid://deac20huvjgtm" path="res://themes/eXP/styles/window/customWindow/Metallic/restore-backdrop.png" id="85_vohyq"]
-
+[ext_resource type="Texture2D" uid="uid://wn6nt17n6fj2" path="res://themes/eXP/styles/custom/slider_alt/slider-horz-scale.png" id="sc_grabber"]
+[ext_resource type="Texture2D" uid="uid://dt4njyt18d6ic" path="res://themes/eXP/styles/custom/slider_alt/slider-horz-scale-disabled.png" id="sc_grabber_dis"]
+[ext_resource type="Texture2D" uid="uid://bmaaeu5lysxqi" path="res://themes/eXP/styles/custom/slider_alt/slider-horz-scale-hover.png" id="sc_grabber_hl"]
+[ext_resource type="Texture2D" path="res://themes/eXP/styles/custom/slider_alt/tick_horizontal.tres" id="sc_tick_h"]
+[ext_resource type="Texture2D" path="res://themes/eXP/styles/custom/slider_alt/tick_vertical.tres" id="sc_tick_v"]
 [ext_resource type="StyleBox" path="res://themes/eXP/styles/startMenu/startMenuPanel_Metallic.tres" id="sm_1_panel"]
 [ext_resource type="StyleBox" path="res://themes/eXP/styles/startMenu/startMenuItem.tres" id="sm_2_item"]
 [ext_resource type="StyleBox" path="res://themes/eXP/styles/startMenu/startMenuHighlight.tres" id="sm_3_highlight"]
@@ -320,6 +324,12 @@ HSlider/icons/grabber = ExtResource("30_54nk6")
 HSlider/icons/grabber_disabled = ExtResource("31_vohyq")
 HSlider/icons/grabber_highlight = ExtResource("32_mqhi7")
 HSlider/styles/slider = ExtResource("33_bxplm")
+HSliderScale/base_type = &"HSlider"
+HSliderScale/constants/tick_offset = 11
+HSliderScale/icons/grabber = ExtResource("sc_grabber")
+HSliderScale/icons/grabber_disabled = ExtResource("sc_grabber_dis")
+HSliderScale/icons/grabber_highlight = ExtResource("sc_grabber_hl")
+HSliderScale/icons/tick = ExtResource("sc_tick_h")
 Label/colors/font_color = Color(0, 0, 0, 1)
 Label/font_sizes/font_size = 16
 Label/fonts/font = ExtResource("1_p7dxj")
@@ -334,6 +344,17 @@ MarginContainer/constants/margin_bottom = 8
 MarginContainer/constants/margin_left = 8
 MarginContainer/constants/margin_right = 8
 MarginContainer/constants/margin_top = 8
+MenuBarButton/base_type = &"MenuButton"
+MenuBarButton/colors/font_color = Color(0, 0, 0, 1)
+MenuBarButton/colors/font_focus_color = Color(0, 0, 0, 1)
+MenuBarButton/colors/font_hover_color = Color(1, 1, 1, 1)
+MenuBarButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+MenuBarButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+MenuBarButton/styles/focus = ExtResource("sm_2_item")
+MenuBarButton/styles/hover = ExtResource("sm_3_highlight")
+MenuBarButton/styles/hover_pressed = ExtResource("sm_3_highlight")
+MenuBarButton/styles/normal = ExtResource("sm_2_item")
+MenuBarButton/styles/pressed = ExtResource("sm_3_highlight")
 OptionButton/constants/arrow_margin = 2
 OptionButton/font_sizes/font_size = 16
 OptionButton/fonts/font = ExtResource("1_vlf8d")
@@ -358,6 +379,24 @@ PopupMenu/styles/panel = ExtResource("39_ai4t0")
 ProgressBar/font_sizes/font_size = 8
 ProgressBar/styles/background = ExtResource("40_6eeky")
 ProgressBar/styles/fill = ExtResource("42_p7dxj")
+StartMenu/base_type = &"PanelContainer"
+StartMenu/styles/panel = ExtResource("sm_1_panel")
+StartMenuButton/base_type = &"Button"
+StartMenuButton/colors/font_color = Color(0, 0, 0, 1)
+StartMenuButton/colors/font_focus_color = Color(0, 0, 0, 1)
+StartMenuButton/colors/font_hover_color = Color(1, 1, 1, 1)
+StartMenuButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+StartMenuButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+StartMenuButton/constants/h_separation = 6
+StartMenuButton/constants/icon_max_width = 24
+StartMenuButton/styles/disabled = ExtResource("sm_2_item")
+StartMenuButton/styles/focus = ExtResource("sm_2_item")
+StartMenuButton/styles/hover = ExtResource("sm_3_highlight")
+StartMenuButton/styles/hover_pressed = ExtResource("sm_3_highlight")
+StartMenuButton/styles/normal = ExtResource("sm_2_item")
+StartMenuButton/styles/pressed = ExtResource("sm_3_highlight")
+StartMenuText/base_type = &"RichTextLabel"
+StartMenuText/colors/default_color = Color(0, 0, 0, 1)
 TabContainer/colors/font_hovered_color = Color(0, 0, 0, 1)
 TabContainer/colors/font_selected_color = Color(0, 0, 0, 1)
 TabContainer/colors/font_unselected_color = Color(0, 0, 0, 1)
@@ -402,6 +441,9 @@ VSlider/icons/grabber = ExtResource("54_d80bb")
 VSlider/icons/grabber_disabled = ExtResource("55_i0e87")
 VSlider/icons/grabber_highlight = ExtResource("56_1hkf8")
 VSlider/styles/slider = ExtResource("58_42gwx")
+VSliderScale/base_type = &"VSlider"
+VSliderScale/constants/tick_offset = 11
+VSliderScale/icons/tick = ExtResource("sc_tick_v")
 Window/colors/title_color = Color(0, 0, 0, 1)
 Window/colors/title_outline_modulate = Color(0.4, 0.4, 0.49411765, 1)
 Window/constants/close_h_offset = 24
@@ -436,32 +478,3 @@ customWindow/icons/restore_pressed = ExtResource("75_p7dxj")
 customWindow/icons/restore_unfocused = ExtResource("85_vohyq")
 customWindow/styles/border = ExtResource("76_28pqt")
 customWindow/styles/borderUnfocused = ExtResource("77_fipe0")
-StartMenu/base_type = &"PanelContainer"
-StartMenu/styles/panel = ExtResource("sm_1_panel")
-StartMenuButton/base_type = &"Button"
-StartMenuButton/colors/font_color = Color(0, 0, 0, 1)
-StartMenuButton/colors/font_focus_color = Color(0, 0, 0, 1)
-StartMenuButton/colors/font_hover_color = Color(1, 1, 1, 1)
-StartMenuButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-StartMenuButton/colors/font_pressed_color = Color(1, 1, 1, 1)
-StartMenuButton/constants/h_separation = 6
-StartMenuButton/constants/icon_max_width = 24
-StartMenuButton/styles/disabled = ExtResource("sm_2_item")
-StartMenuButton/styles/focus = ExtResource("sm_2_item")
-StartMenuButton/styles/hover = ExtResource("sm_3_highlight")
-StartMenuButton/styles/hover_pressed = ExtResource("sm_3_highlight")
-StartMenuButton/styles/normal = ExtResource("sm_2_item")
-StartMenuButton/styles/pressed = ExtResource("sm_3_highlight")
-StartMenuText/base_type = &"RichTextLabel"
-StartMenuText/colors/default_color = Color(0, 0, 0, 1)
-MenuBarButton/base_type = &"MenuButton"
-MenuBarButton/colors/font_color = Color(0, 0, 0, 1)
-MenuBarButton/colors/font_focus_color = Color(0, 0, 0, 1)
-MenuBarButton/colors/font_hover_color = Color(1, 1, 1, 1)
-MenuBarButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-MenuBarButton/colors/font_pressed_color = Color(1, 1, 1, 1)
-MenuBarButton/styles/focus = ExtResource("sm_2_item")
-MenuBarButton/styles/hover = ExtResource("sm_3_highlight")
-MenuBarButton/styles/hover_pressed = ExtResource("sm_3_highlight")
-MenuBarButton/styles/normal = ExtResource("sm_2_item")
-MenuBarButton/styles/pressed = ExtResource("sm_3_highlight")

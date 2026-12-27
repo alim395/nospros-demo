@@ -7,6 +7,10 @@ var albumPath : String = "res://audio/music/Albums/"
 var albumList : Array[MusicPlaylist]
 var albumsLoaded : bool = false
 
+# Cache for Album Covers
+const COVER_MAX_PX : int = 512
+var coverCache : Dictionary = {}
+
 #@export var imageDataString : String
 #var file = null
 
@@ -84,19 +88,31 @@ func createAlbumList() -> void:
 					if tags.has("tracknumber"):
 						mTrack.trackNum = tags["tracknumber"]
 					if tags.has("metadata_block_picture"):
-						# Remove image/jpeg header
-						var imageIndex : int = tags["metadata_block_picture"].find("/9j/")
-						#var imageHeader : String = tags["metadata_block_picture"].left(imageIndex)
-						var cleanString : String = tags["metadata_block_picture"].right(-imageIndex)
-						var imageCover : Image = Image.new()
-						var imageRaw : PackedByteArray = Marshalls.base64_to_raw(cleanString)
-							#print(imageHeader)
-						var error = imageCover.load_jpg_from_buffer(imageRaw)
-						if error != OK:
-							push_error("FAILED TO LOAD IMAGE FROM BUFFER")
+						var coverKey : String = tags["metadata_block_picture"].md5_text()
+						if coverCache.has(coverKey):
+							# Same image as an earlier track: reuse its texture
+							mTrack.coverArt = coverCache[coverKey]
 						else:
-							mTrack.coverArt = ImageTexture.create_from_image(imageCover)
-							#print(mTrack.name + ": Cover ART FOUND")
+							# Remove image/jpeg header
+							var imageIndex : int = tags["metadata_block_picture"].find("/9j/")
+							#var imageHeader : String = tags["metadata_block_picture"].left(imageIndex)
+							var cleanString : String = tags["metadata_block_picture"].right(-imageIndex)
+							var imageCover : Image = Image.new()
+							var imageRaw : PackedByteArray = Marshalls.base64_to_raw(cleanString)
+								#print(imageHeader)
+							var error = imageCover.load_jpg_from_buffer(imageRaw)
+							if error != OK:
+								push_error("FAILED TO LOAD IMAGE FROM BUFFER")
+							else:
+								# Downscale large covers (a 1200px cover is ~5.8MB uncompressed)
+								var longest : int = maxi(imageCover.get_width(), imageCover.get_height())
+								if longest > COVER_MAX_PX:
+									var factor : float = float(COVER_MAX_PX) / longest
+									imageCover.resize(maxi(1, roundi(imageCover.get_width() * factor)), maxi(1, roundi(imageCover.get_height() * factor)), Image.INTERPOLATE_LANCZOS)
+								var coverTexture : ImageTexture = ImageTexture.create_from_image(imageCover)
+								coverCache[coverKey] = coverTexture
+								mTrack.coverArt = coverTexture
+								#print(mTrack.name + ": Cover ART FOUND")
 					#print(t)
 					albumTracks.append(mTrack)
 					doneTracks += 1

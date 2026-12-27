@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cxcx2kv2pdkwp"]
+
+[ext_resource type="Script" uid="uid://dq01clsgukrry" path="res://scenes/screensavers/bezier.gd" id="1_vkfql"]
+
+[node name="Bezier" type="Control" unique_id=967120989]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vkfql")
+resolution_scale = 3.0
+curves_per_loop = 10
+trail_length = 100
+fade_trail = true
+hue_shift = true
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]

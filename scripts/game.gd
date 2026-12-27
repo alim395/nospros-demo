@@ -33,6 +33,10 @@ var shutdownSong : MusicTrack
 @onready var ynWindow = preload("res://scenes/dialogs/customYN.tscn")
 #var currentError : Node
 
+# Screensaver Manager
+var screensaverManager : ScreensaverManager
+@export var Wallpaper : TextureRect
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	globalParameters.gameNode = self
@@ -62,6 +66,9 @@ func _ready() -> void:
 		Task_Bar.visibility_changed.emit()
 		iconManager.visible = true;
 	WebDirectory.AppManager = appManager
+	screensaverManager = ScreensaverManager.new()
+	screensaverManager.name = "ScreensaverManager"
+	add_child(screensaverManager)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -119,6 +126,16 @@ func _on_log_off_pressed() -> void:
 func _on_untitled_button_pressed() -> void:
 	taskBar._on_power_options_pressed()
 	spawnError()
+
+# If not welcome or Logging on/off or shutting dow.=n.
+func canStartScreensaver() -> bool:
+	if is_instance_valid(welcomeScreen) and welcomeScreen.visible:
+		return false
+	if not Task_Bar.visible:
+		return false
+	if logScreen.visible or shutdownScreen.visible:
+		return false
+	return true
 
 func closeApp(taskApp : String) -> void:
 	appManager.taskBar.closeTask(taskApp)

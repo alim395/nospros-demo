@@ -1,7 +1,6 @@
 [gd_resource type="StyleBoxTexture" format=3 uid="uid://cgragplha7elt"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fd01d"]
-load_path = "res://.godot/imported/imageError.png-4ea6564d762df2913daa0168f36db3c2.ctex"
 
 [resource]
 content_margin_left = 6.0

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bnh2u2edq3j87"]
+
+[ext_resource type="Script" uid="uid://2qy0iis2gcoc" path="res://scenes/groupBox/group_box.gd" id="1_t31qv"]
+[ext_resource type="FontFile" uid="uid://qg1jp48qfeqs" path="res://themes/eXP/styles/fonts/tahoma8.otf" id="2_kgcl4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pa11a"]
+content_margin_left = 8.0
+content_margin_top = 10.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.9607843, 0.95686275, 0.9411765, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8156863, 0.8156863, 0.7490196, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kgcl4"]
+content_margin_left = 3.0
+content_margin_top = 0.0
+content_margin_right = 3.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9254902, 0.9137255, 0.84705883, 1)
+border_width_bottom = 6
+border_color = Color(0.9607843, 0.95686275, 0.9411765, 1)
+
+[node name="GroupBox" type="MarginContainer" unique_id=249055485]
+offset_right = 160.0
+offset_bottom = 60.0
+theme_override_constants/margin_top = 7
+script = ExtResource("1_t31qv")
+
+[node name="Frame" type="PanelContainer" parent="." unique_id=191686460]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pa11a")
+
+[node name="Content" type="VBoxContainer" parent="Frame" unique_id=2099260457]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TitleLayer" type="Control" parent="." unique_id=1871022547]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="TitleLayer" unique_id=926229960]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -7.0
+offset_right = 59.0
+offset_bottom = 6.0
+theme_override_colors/font_color = Color(0, 0.27450982, 0.8352941, 1)
+theme_override_fonts/font = ExtResource("2_kgcl4")
+theme_override_styles/normal = SubResource("StyleBoxFlat_kgcl4")
+text = "GroupBox"

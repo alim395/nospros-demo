@@ -32,7 +32,7 @@ func _ready() -> void:
 		scanRatio = r)
 
 	if OS.has_feature("web"):
-		var ok := await PackLoader.load_packs(web_packs)
+		var ok : bool = await PackLoader.load_packs(web_packs)
 		if not ok:
 			return  # pack_failed already set the label
 	await MusicFiles.loadMusicPack("music.pck")

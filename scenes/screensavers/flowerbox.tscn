@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://5qhucolevbxo"]
+
+[ext_resource type="Script" uid="uid://5js2kcsc1e3a" path="res://scenes/screensavers/flowerbox.gd" id="1_agspw"]
+
+[sub_resource type="Environment" id="Environment_7snd1"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_agspw"]
+cull_mode = 2
+vertex_color_use_as_albedo = true
+roughness = 0.35
+
+[node name="Flowerbox" type="Control" unique_id=316171268]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_agspw")
+resolution_scale = 3.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=2140056034]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=2228111]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=81697018]
+environment = SubResource("Environment_7snd1")
+
+[node name="Sun" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport" unique_id=1769896687]
+transform = Transform3D(0.81915224, -0.43938473, 0.36868778, 0, 0.6427878, 0.76604426, -0.57357615, -0.6275069, 0.5265411, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=563173868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+fov = 50.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=1572177234]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_agspw")
+
+[connection signal="resized" from="." to="." method="_on_resized"]
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]

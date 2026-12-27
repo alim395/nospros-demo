@@ -93,6 +93,21 @@ const SECRET5_SEQUENCE : Array = [
 
 @export var gameNode : Node2D
 
+# Screensaver Properties:
+const SCREENSAVERS: Array[Dictionary] = [
+	{"name": "(None)", "scene": "", "script": ""},
+	{"name": "Starfield", "scene": "res://scenes/screensavers/starfield.tscn", "script": "res://scenes/screensavers/starfield.gd"},
+	{"name": "Beziers", "scene": "res://scenes/screensavers/bezier.tscn", "script": "res://scenes/screensavers/bezier.gd"},
+	{"name": "3D Pipes", "scene": "res://scenes/screensavers/pipes.tscn", "script": "res://scenes/screensavers/pipes.gd"},
+	{"name": "3D FlowerBox", "scene": "res://scenes/screensavers/flowerbox.tscn", "script": "res://scenes/screensavers/flowerbox.gd"}
+]
+@export var screensaverIndex : int = 0
+@export var screensaverWaitMinutes : int = 10 :
+	set(value):
+		screensaverWaitMinutes = clampi(value,1,99)
+var screensaverSettings : Dictionary = {}
+const SCREENSAVER_BASE_HEIGHT : int = 360 # Base Resolution is 640*360
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	firstBoot = true
@@ -110,6 +125,11 @@ func _ready() -> void:
 	# ProjectSettings.load_resource_pack("res://graphics.pck")
 	# ProjectSettings.load_resource_pack("res://audio.pck")
 	# get_tree().change_scene_to_file("res://scenes/main.tscn")
+	#screensaverSettings.set(1,{"numStars": 400})
+	#print(getScreensaverSettings(1))
+	#var instance = getScreensaverScene(1)
+	#setScreensaverSettings(1, {"numStars": 400, "streaks": true, "resolution": 5})
+	#print(getScreensaverSettings(1))
 
 func activateTroll() -> void:
 	GetTrolled.emit()
@@ -158,3 +178,73 @@ func registerWallpaper(wallpaper : Texture2D) -> void:
 # True if the secret flag is set
 func isSecretUnlocked(secretName : String) -> bool:
 	return bool(get(secretName)) if secretName in self else false
+
+# Get Screensaver by Index
+func getScreensaverScene(index : int = screensaverIndex) -> PackedScene:
+	if index < 0 or index >= SCREENSAVERS.size():
+		return null
+	var scenePath : String = SCREENSAVERS[index].get("scene","")
+	if scenePath.is_empty():
+		return null
+	return load(scenePath)
+
+# Get Screensaver Defaults
+func getScreensaverDefaults(index : int = screensaverIndex) -> Dictionary:
+	var settingsArray : Array[Dictionary] = getScreensaverSettingsList(index)
+	var ss_Defaults : Dictionary = {}
+	for s in settingsArray:
+		if s.get("type") == "group":
+			for ss : Dictionary in s.get("settings"):
+				var key : String = ss.get("key")
+				var value : Variant = ss.get("default")
+				ss_Defaults.set(key,value)
+		else:
+			var key : String = s.get("key")
+			var value : Variant = s.get("default")
+			ss_Defaults.set(key,value)
+	# Speed + Resoulution
+	ss_Defaults.set("speed", 1.0)
+	ss_Defaults.set("resolution", 0)
+	return ss_Defaults
+
+func getScreensaverSettings(index : int = screensaverIndex) -> Dictionary:
+	var settings := getScreensaverDefaults(index)
+	var current : Dictionary = screensaverSettings.get(index,{})
+	settings.merge(current,true)
+	return settings
+
+func setScreensaverSettings(index : int, values : Dictionary) -> void:
+	var current : Dictionary = screensaverSettings.get(index,{})
+	current.merge(values,true)
+	screensaverSettings.set(index, current)
+
+func getScreensaverResolutionCount() -> int:
+	var native : float = float(get_window().size.y)
+	var count : int = int(native/SCREENSAVER_BASE_HEIGHT)
+	return maxi(count,1)
+
+func applyScreensaverSettings(instance : Node, index : int = screensaverIndex) -> void:
+	var current : Dictionary = getScreensaverSettings(index)
+	for k in current:
+		if k == "speed" or k == "resolution":
+			continue
+		instance.set(k, current[k])
+	instance.set("speed_scale",current.get("speed"))
+	
+	var n : int = getScreensaverResolutionCount()
+	var level : int = clampi(int(current.get("resolution")),0, n-1)
+	instance.set("resolution_scale", level+1)
+	if n > 1:
+		instance.set("detail",level/float(n-1))
+	else:
+		instance.set("detail",0.0)
+
+func getScreensaverSettingsList(index : int = screensaverIndex) -> Array[Dictionary]:
+	if index < 0 or index >= SCREENSAVERS.size():
+		return []
+	var scriptPath : String = SCREENSAVERS[index].get("script","")
+	if scriptPath.is_empty():
+		return []
+	var ss_Script : Script = load(scriptPath)
+	var settingsArray : Array[Dictionary] = ss_Script.get_script_constant_map().get("SCREENSAVER_SETTINGS",[])
+	return settingsArray

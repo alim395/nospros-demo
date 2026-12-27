@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://b8tps8221ax7f"]
+
+[ext_resource type="Script" uid="uid://cplgr2kxq6y3e" path="res://scenes/screensavers/pipes.gd" id="1_ws71k"]
+
+[sub_resource type="Environment" id="Environment_ws71k"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ws71k"]
+vertex_color_use_as_albedo = true
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dikxs"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_ws71k")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 1.0
+radial_segments = 12
+
+[sub_resource type="MultiMesh" id="MultiMesh_08m0y"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = SubResource("CylinderMesh_dikxs")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dikxs"]
+vertex_color_use_as_albedo = true
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_dikxs"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_dikxs")
+radius = 0.3
+height = 0.6
+radial_segments = 12
+rings = 6
+
+[sub_resource type="MultiMesh" id="MultiMesh_cbtdr"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = SubResource("SphereMesh_dikxs")
+
+[node name="Pipes" type="Control" unique_id=768120606]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ws71k")
+resolution_scale = 3.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1599324546]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1370970180]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=1403087965]
+environment = SubResource("Environment_ws71k")
+
+[node name="Sun" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport" unique_id=1064084973]
+transform = Transform3D(0.81915224, -0.43938473, 0.36868778, 0, 0.6427878, 0.76604426, -0.57357615, -0.6275069, 0.5265411, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=1095162844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+fov = 50.0
+
+[node name="Pipes" type="MultiMeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=1180228492]
+multimesh = SubResource("MultiMesh_08m0y")
+
+[node name="Balls" type="MultiMeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=163220975]
+multimesh = SubResource("MultiMesh_cbtdr")
+
+[connection signal="resized" from="." to="." method="_on_resized"]
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="size_changed" from="SubViewportContainer/SubViewport" to="." method="_on_sub_viewport_size_changed"]

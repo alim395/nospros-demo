@@ -435,7 +435,7 @@ _data = {
 &"becomeGray": SubResource("Animation_rysoc")
 }
 
-[node name="Game" type="Node2D" unique_id=1925003757 node_paths=PackedStringArray("welcomeScreen", "welcomeName", "welcomeAnimation", "startMenu", "ScreenFilter", "softBlur", "crtNode", "Task_Bar", "iconManager", "appManager", "taskBar", "loginDelay", "logScreen", "logAnimation", "shutdownScreen", "shutdownAnimation", "dialogueWindowNode")]
+[node name="Game" type="Node2D" unique_id=1925003757 node_paths=PackedStringArray("welcomeScreen", "welcomeName", "welcomeAnimation", "startMenu", "ScreenFilter", "softBlur", "crtNode", "Task_Bar", "iconManager", "appManager", "taskBar", "loginDelay", "logScreen", "logAnimation", "shutdownScreen", "shutdownAnimation", "dialogueWindowNode", "Wallpaper")]
 script = ExtResource("1_lnu2h")
 welcomeScreen = NodePath("WelcomeScreen")
 welcomeName = NodePath("WelcomeScreen/Profile/VBoxContainer/NameLabel")
@@ -455,6 +455,7 @@ logOffSong = ExtResource("3_66xif")
 shutdownScreen = NodePath("ShutdownScreen")
 shutdownAnimation = NodePath("ShutdownScreen/shutdownAnimation")
 dialogueWindowNode = NodePath("AppManager/DialogueWindows")
+Wallpaper = NodePath("DesktopBackground/Wallpaper")
 
 [node name="DesktopBackground" type="Control" parent="." unique_id=605795239]
 layout_mode = 3
@@ -847,8 +848,8 @@ layout_mode = 1
 myPCInfo = "System:
              Nostalgia Process eXP
              Alpha Build
-             Version 0.1.14
-             Revision 2
+             Version 0.1.15
+             Revision 0
 
 Registered to:
              PLAYERNAME"
@@ -980,6 +981,34 @@ mouse_filter = 2
 script = ExtResource("59_h5tdf")
 taskbar = NodePath("../../Taskbar")
 readmeText = "README
+--------------------------------------------------------------------------------
+v0.1.15 - Screen Saver and Picture Viewer Update (27/12/2026)
+
+Screen Savers:
+- Added 4 screen savers: Starfield, Beziers, 3D Pipes and 3D FlowerBox
+- Added Screen Saver tab to My PC, with a live monitor preview
+- Added settings window for each screen saver
+- Added wait time (1 - 99 minutes)
+
+Picture Viewer:
+- Memes now open in the new Picture Viewer
+- Added previous, next, zoom, rotate and best fit buttons
+- Try deleting a meme ;)
+
+Media Player:
+- Fullscreen button is now disabled when no video is playing
+- Fullscreen now closes when the video ends or is stopped
+- Updated fullscreen icon
+
+Windows:
+- Fixed window edges lagging behind the mouse on slow drags
+- Fixed resize cursor staying \"forbidden\" after restoring a window
+
+Misc:
+- Re-encoded music to around 128kbps and shrunk album covers
+- Album covers now use less memory
+- Moved alternate slider styles into the themes
+
 --------------------------------------------------------------------------------
 v0.1.14-2 - Start Menu and QoL Update (16/12/2026)
 

@@ -2,11 +2,6 @@
 
 [ext_resource type="Theme" uid="uid://diofr3kthuaw" path="res://themes/eXP/eXP_Luna.tres" id="1_qrhmk"]
 [ext_resource type="Script" uid="uid://bu3qfxchjklil" path="res://scripts/customApps/custom_meme_folder.gd" id="2_dlbtt"]
-[ext_resource type="VideoStream" uid="uid://b74aqqw5qjwyv" path="res://video/memes/PBJ.ogv" id="3_p340w"]
-[ext_resource type="VideoStream" uid="uid://bmv2ybevrlgar" path="res://video/memes/HamsterDance.ogv" id="5_5chid"]
-[ext_resource type="Texture2D" uid="uid://yqragrtffyd1" path="res://sprites/memes/calmpanic.jpg" id="6_88yr4"]
-[ext_resource type="Texture2D" uid="uid://cmwhnparokkeo" path="res://sprites/memes/philosoraptor.jpg" id="7_250fu"]
-[ext_resource type="VideoStream" uid="uid://dukoms7a2sd46" path="res://video/memes/RickRoll.ogv" id="9_01u7g"]
 [ext_resource type="Texture2D" uid="uid://btmx7ucaj3ujt" path="res://icon.png" id="10_fvffy"]
 [ext_resource type="Texture2D" uid="uid://cubl7kvq1j6g8" path="res://themes/eXP/styles/window/customWindow/Luna/minimize-normal.png" id="10_y7mlb"]
 [ext_resource type="Texture2D" uid="uid://pfnj3firs26b" path="res://themes/eXP/styles/window/customWindow/Luna/minimize-active.png" id="11_8gfo3"]
@@ -22,13 +17,11 @@
 [ext_resource type="Texture2D" uid="uid://mpkkm415hxqw" path="res://themes/eXP/styles/window/close-hover.svg" id="21_rpw84"]
 [ext_resource type="FontFile" uid="uid://clh8vo8b0pbmx" path="res://themes/eXP/styles/fonts/trebucbd.ttf" id="22_3er80"]
 [ext_resource type="Script" uid="uid://bwv74ljx4xnh7" path="res://scripts/handlesCustom.gd" id="23_vuqwe"]
-[ext_resource type="Texture2D" uid="uid://ke5w3s7ijiqo" path="res://sprites/memes/courage.jpg" id="24_fvffy"]
-[ext_resource type="PackedScene" uid="uid://oqtloxixj5fo" path="res://scenes/customApps/customSubWindow.tscn" id="25_fvffy"]
-[ext_resource type="VideoStream" uid="uid://dfj2oofn0fmol" path="res://video/memes/Photograph.ogv" id="25_ugn60"]
+[ext_resource type="PackedScene" uid="uid://b5b7cl2a22dej" path="res://scenes/customApps/customPhotoViewer.tscn" id="25_fvffy"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7vdpk"]
 
-[node name="customMemeFolder" type="Control" unique_id=1771816132 node_paths=PackedStringArray("subWindowNode", "folderRows", "titleLabel")]
+[node name="customMemeFolder" type="Control" unique_id=1771816132 node_paths=PackedStringArray("photoViewer", "folderRows", "titleLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,16 +31,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("1_qrhmk")
 script = ExtResource("2_dlbtt")
-subWindowNode = NodePath("CustomSubWindow")
-mediaDict = Dictionary[String, Resource]({
-"PBJ": ExtResource("3_p340w"),
-"courage": ExtResource("24_fvffy"),
-"hamster": ExtResource("5_5chid"),
-"keepcalm": ExtResource("6_88yr4"),
-"philosoraptor": ExtResource("7_250fu"),
-"photograph": ExtResource("25_ugn60"),
-"rickroll": ExtResource("9_01u7g")
-})
+photoViewer = NodePath("CustomPhotoViewer")
 folderRows = NodePath("WindowContainer/Layout/PanelMargin/Panel/ScrollContainer/FolderRows")
 title = "Memes"
 titleLabel = NodePath("WindowContainer/Layout/TitleBarContainer/MarginContainer/TitleBar/TitleLabel")
@@ -280,10 +264,9 @@ grow_horizontal = 0
 grow_vertical = 0
 mouse_default_cursor_shape = 12
 
-[node name="CustomSubWindow" parent="." unique_id=196961267 instance=ExtResource("25_fvffy")]
+[node name="CustomPhotoViewer" parent="." unique_id=1371743151 instance=ExtResource("25_fvffy")]
 visible = false
 layout_mode = 1
-title = "Untitled.xyz"
 
 [connection signal="theme_changed" from="." to="." method="_on_theme_changed"]
 [connection signal="focus_entered" from="WindowContainer" to="." method="_on_window_container_focus_entered"]

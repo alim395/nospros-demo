@@ -92,6 +92,11 @@
 [ext_resource type="StyleBox" path="res://themes/eXP/styles/startMenu/startMenuPanel_Zune.tres" id="sm_1_panel"]
 [ext_resource type="StyleBox" path="res://themes/eXP/styles/startMenu/startMenuItem.tres" id="sm_2_item"]
 [ext_resource type="StyleBox" path="res://themes/eXP/styles/startMenu/startMenuHighlight.tres" id="sm_3_highlight"]
+[ext_resource type="Texture2D" uid="uid://wn6nt17n6fj2" path="res://themes/eXP/styles/custom/slider_alt/slider-horz-scale.png" id="sc_grabber"]
+[ext_resource type="Texture2D" uid="uid://bmaaeu5lysxqi" path="res://themes/eXP/styles/custom/slider_alt/slider-horz-scale-hover.png" id="sc_grabber_hl"]
+[ext_resource type="Texture2D" uid="uid://dt4njyt18d6ic" path="res://themes/eXP/styles/custom/slider_alt/slider-horz-scale-disabled.png" id="sc_grabber_dis"]
+[ext_resource type="Texture2D" path="res://themes/eXP/styles/custom/slider_alt/tick_horizontal.tres" id="sc_tick_h"]
+[ext_resource type="Texture2D" path="res://themes/eXP/styles/custom/slider_alt/tick_vertical.tres" id="sc_tick_v"]
 
 [sub_resource type="StyleBox" id="StyleBox_f2ya5"]
 resource_local_to_scene = false
@@ -465,3 +470,12 @@ MenuBarButton/styles/hover = ExtResource("sm_3_highlight")
 MenuBarButton/styles/hover_pressed = ExtResource("sm_3_highlight")
 MenuBarButton/styles/normal = ExtResource("sm_2_item")
 MenuBarButton/styles/pressed = ExtResource("sm_3_highlight")
+HSliderScale/base_type = &"HSlider"
+HSliderScale/constants/tick_offset = 11
+HSliderScale/icons/grabber = ExtResource("sc_grabber")
+HSliderScale/icons/grabber_disabled = ExtResource("sc_grabber_dis")
+HSliderScale/icons/grabber_highlight = ExtResource("sc_grabber_hl")
+HSliderScale/icons/tick = ExtResource("sc_tick_h")
+VSliderScale/base_type = &"VSlider"
+VSliderScale/constants/tick_offset = 11
+VSliderScale/icons/tick = ExtResource("sc_tick_v")

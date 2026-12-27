@@ -16,6 +16,11 @@ var mouseStartPos : Vector2i
 var myWindow : Control
 var maxSize : Vector2 = Vector2(640, 336)
 
+# Media sizing
+const MEDIA_CHROME : Vector2 = Vector2(8, 32)
+const MEDIA_MIN_WIDTH : float = 120.0
+const MEDIA_OPEN_SCALE : float = 0.8
+
 # Title Bar
 var borderPanel : PanelContainer
 var borderFocus : StyleBox
@@ -181,9 +186,26 @@ func _on_window_container_gui_input(event: InputEvent) -> void:
 func _on_window_container_resized() -> void:
 	size.clamp(get_minimum_size(), maxSize)
 
+# Size the window around an image/video, and keep that aspect ratio when resizing
+func fitToMedia(mediaSize : Vector2) -> void:
+	if mediaSize.x <= 0 or mediaSize.y <= 0:
+		return
+	var ratio : float = mediaSize.aspect()
+	var room : Vector2 = maxSize - MEDIA_CHROME
+	var biggest : float = minf(room.x, room.y * ratio)
+	var width : float = minf(mediaSize.x, biggest * MEDIA_OPEN_SCALE)
+	
+	var center : Vector2 = myWindow.position + myWindow.size * 0.5
+	myWindow.custom_minimum_size = Vector2.ZERO
+	myWindow.size = Vector2(width, width / ratio) + MEDIA_CHROME
+	myWindow.position = (center - myWindow.size * 0.5).clamp(Vector2.ZERO, maxSize - myWindow.size)
+	
+	var maxWidth : float = biggest + MEDIA_CHROME.x
+	handles.lockAspect(ratio, MEDIA_CHROME, minf(MEDIA_MIN_WIDTH, maxWidth), maxWidth)
+
 func updateTheme() -> void:
 	if theme:
-		print("Updating THEME")
+		#print("Updating THEME")
 		# Border
 		borderFocus = theme.get_stylebox("border", "customWindow")
 		borderUnfocused = theme.get_stylebox("borderUnfocused", "customWindow")
