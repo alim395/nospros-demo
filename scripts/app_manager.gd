@@ -31,7 +31,6 @@ var taskCount : int = 0
 @onready var wmpApp = preload("res://scenes/customApps/customMediaPlayer.tscn")
 
 # custom Apps
-@export var customPictureApp : Control
 @export var customMemeFolder : Control
 #@export var customMediaPlayer : Control
 
@@ -128,7 +127,11 @@ func openCustomMusicApp() -> void:
 		musicInstance.myTaskButton.set_pressed_no_signal(true)
 		musicInstance.minimizeWindow()
 		
-	if globalParameters.secret1 and globalParameters.secret2 and not globalParameters.secret3:
+	checkSecret3()
+
+# Secret 3 starts once the first two are found
+func checkSecret3() -> void:
+	if musicInstance and globalParameters.secret1 and globalParameters.secret2 and not globalParameters.secret3:
 		musicInstance.activateS3()
 
 #func openPhotoApp() -> void:
@@ -140,22 +143,10 @@ func openCustomMusicApp() -> void:
 	#var tB = taskBar.openTask(activeTaskName)
 	#pictureApp.setTaskButton(tB)
 
+# The Wallpapers app is Explorer in filmstrip view
 func openCustomPictureApp() -> void:
-	customPictureApp.closeWindow()
-	customPictureApp.openWindow()
-	updateAppIcons()
-	customPictureApp.visible = true
-	#if taskCount > 0:
-			#customPictureApp.myWindow.position += Vector2(randi_range(10,20), randi_range(10,20))
-	activeTaskName = "Picture"
-	var tB = taskBar.openTask(activeTaskName)
-	customPictureApp.setTaskButton(tB)
-	updateTaskCount()
-
-func closeCustomPictureApp() -> void:
-	customPictureApp.closeWindow()
-	taskBar.closeTask("Picture")
-	updateTaskCount()
+	customMemeFolder.filmstripFolders[FileDirectory.WALLPAPERS] = true
+	openFolder(FileDirectory.WALLPAPERS)
 
 func openSettingsApp() -> void:
 	closeCoreApps()
@@ -221,7 +212,6 @@ func closeAllTasks() -> void:
 	closeCoreApps()
 	closePCApp()
 	closeTroll()
-	closeCustomPictureApp()
 	closeCustomMemeFolder()
 	closeCustomMediaPlayer()
 	dWins.closeAllDialogues()
@@ -258,7 +248,6 @@ func updateTheme() -> void:
 	settingApp.theme = globalParameters.defaultWindowTheme
 	trollApp.theme = globalParameters.defaultWindowTheme
 	pcApp.theme = globalParameters.defaultWindowTheme
-	customPictureApp.theme = globalParameters.defaultWindowTheme
 	customMemeFolder.theme = globalParameters.defaultWindowTheme
 	
 	# Dialog Windows
@@ -285,31 +274,56 @@ func _on_meme_button_pressed() -> void:
 	#memeFolder.setTaskButton(tB)
 
 func openCustomMemeFolder() -> void:
+	openFolder(FileDirectory.MEMES)
+
+func _on_folder_button_pressed(path : String) -> void:
+	openFolder(path)
+	MusicManager.sfx_player.play_SFX_from_library_poly("click")
+
+# Every folder shares one window
+func openFolder(path : String) -> void:
+	if customMemeFolder.visible and customMemeFolder.myWindow.visible:
+		customMemeFolder.openFolder(path)
+		customMemeFolder.myWindow.grab_focus()
+		return
+	if not NotepadWins.notesChanged.is_connected(customMemeFolder._on_notes_changed):
+		NotepadWins.notesChanged.connect(customMemeFolder._on_notes_changed)
 	customMemeFolder.closeWindow()
 	customMemeFolder.openWindow()
 	updateAppIcons()
 	customMemeFolder.visible = true
+	customMemeFolder.clearHistory()
+	customMemeFolder.openFolder(path)
 	if taskCount > 0:
 			customMemeFolder.myWindow.position += Vector2(randi_range(10,20), randi_range(10,20))
-	activeTaskName = "Memes"
+	activeTaskName = "Explorer"
 	var tB = taskBar.openTask(activeTaskName)
 	customMemeFolder.setTaskButton(tB)
 
 func closeCustomMemeFolder() -> void:
 	customMemeFolder.closeEverything()
-	taskBar.closeTask("Memes")
+	taskBar.closeTask("Explorer")
 	updateTaskCount()
+
+# Files opened from a folder
+func openSong(albumName : String, trackNum : int) -> void:
+	openCustomMusicApp()
+	musicInstance.playFile(albumName, trackNum)
+	musicInstance.myWindow.grab_focus()
+
+func openNote(fName : String) -> void:
+	if not NotepadWins.getActiveNotepad(fName):
+		NotepadWins.openNotepad(fName)
+	else:
+		NotepadWins.unMinNotepad(fName)
+		taskBar.focusTask(fName + " - Notepad")
 
 func _on_textFile_button_pressed() -> void:
 	openTextFile()
 	MusicManager.sfx_player.play_SFX_from_library_poly("click")
 
 func openTextFile() -> void:
-	if not NotepadWins.getActiveNotepad("README"):
-		NotepadWins.openNotepad("README")
-	else:
-		NotepadWins.unMinNotepad("README")
-		taskBar.focusTask("README - Notepad")
+	openNote("README")
 
 func closeTextInstance() -> void:
 	taskBar.closeTask("README - Notepad")

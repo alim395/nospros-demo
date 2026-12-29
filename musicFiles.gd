@@ -125,4 +125,28 @@ func createAlbumList() -> void:
 		albumList = aL
 
 func getAlbumList() -> Array[MusicPlaylist]:
+	if globalParameters.allSecretsFound():
+		addSystemMusic()
 	return albumList
+
+# Bonus album with the game's own startup, background and ending music
+const SYSTEM_ALBUM : String = "System Music"
+const SYSTEM_PATH : String = "res://audio/music/OS/"
+func addSystemMusic() -> void:
+	for a in albumList:
+		if a.name == SYSTEM_ALBUM:
+			return
+	var album : MusicPlaylist = MusicPlaylist.new()
+	album.name = SYSTEM_ALBUM
+	for folder in ResourceLoader.list_directory(SYSTEM_PATH):
+		if not folder.contains("/"):
+			continue
+		for t in ResourceLoader.list_directory(SYSTEM_PATH + folder):
+			if not t.contains(".ogg"):
+				continue
+			var mTrack : MusicTrack = MusicTrack.new()
+			mTrack.track = ResourceLoader.load(SYSTEM_PATH + folder + t)
+			mTrack.name = t.get_basename()
+			mTrack.artist = "System"
+			album.tracks.append(mTrack)
+	albumList.append(album)

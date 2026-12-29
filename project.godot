@@ -12,8 +12,11 @@ config_version=5
 
 config/name="NosPros"
 config/version="1.15.0"
-run/main_scene="uid://c7pbugsh5ew6t"
+run/main_scene="res://scenes/splash.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/use_filter=false
+boot_splash/image="uid://cjg68ihwujqhr"
 config/icon="uid://dnhy2aob6kpqw"
 config/windows_native_icon="res://icon.ico"
 

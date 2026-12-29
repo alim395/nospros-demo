@@ -195,7 +195,6 @@ grow_horizontal = 2
 grow_vertical = 2
 stream = ExtResource("18_fmis2")
 expand = true
-loop = true
 
 [node name="Secret2Button" type="TextureButton" parent="WindowContainer/Layout/PanelMargin/Panel/VideoPlayer" unique_id=2070808765]
 layout_mode = 1
@@ -309,4 +308,5 @@ mouse_default_cursor_shape = 12
 [connection signal="button_up" from="WindowContainer/Layout/TitleBarContainer/MarginContainer/TitleBar/RestoreButton" to="." method="_on_restore_button_button_up"]
 [connection signal="button_up" from="WindowContainer/Layout/TitleBarContainer/MarginContainer/TitleBar/CloseButton" to="." method="_on_close_button_button_up"]
 [connection signal="gui_input" from="WindowContainer/Layout/PanelMargin/Panel" to="." method="_on_panel_gui_input"]
+[connection signal="finished" from="WindowContainer/Layout/PanelMargin/Panel/VideoPlayer" to="." method="_on_video_player_finished"]
 [connection signal="pressed" from="WindowContainer/Layout/PanelMargin/Panel/VideoPlayer/Secret2Button" to="." method="_on_secret_2_button_pressed"]

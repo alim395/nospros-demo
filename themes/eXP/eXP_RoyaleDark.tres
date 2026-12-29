@@ -94,6 +94,7 @@
 [ext_resource type="Texture2D" path="res://themes/eXP/styles/custom/slider_alt/tick_horizontal.tres" id="sc_tick_h"]
 [ext_resource type="Texture2D" path="res://themes/eXP/styles/custom/slider_alt/tick_vertical.tres" id="sc_tick_v"]
 [ext_resource type="StyleBox" path="res://themes/eXP/styles/startMenu/startMenuPanel_RoyaleDark.tres" id="sm_1_panel"]
+[ext_resource type="StyleBox" path="res://themes/eXP/styles/startMenu/startMenuFavs_RoyaleDark.tres" id="sm_4_favs"]
 [ext_resource type="StyleBox" path="res://themes/eXP/styles/startMenu/startMenuItem.tres" id="sm_2_item"]
 [ext_resource type="StyleBox" path="res://themes/eXP/styles/startMenu/startMenuHighlight.tres" id="sm_3_highlight"]
 
@@ -395,6 +396,8 @@ StartMenuButton/styles/hover = ExtResource("sm_3_highlight")
 StartMenuButton/styles/hover_pressed = ExtResource("sm_3_highlight")
 StartMenuButton/styles/normal = ExtResource("sm_2_item")
 StartMenuButton/styles/pressed = ExtResource("sm_3_highlight")
+StartMenuFavs/base_type = &"PanelContainer"
+StartMenuFavs/styles/panel = ExtResource("sm_4_favs")
 StartMenuText/base_type = &"RichTextLabel"
 StartMenuText/colors/default_color = Color(1, 1, 1, 1)
 TabContainer/colors/font_hovered_color = Color(0, 0, 0, 1)

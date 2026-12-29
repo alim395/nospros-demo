@@ -170,7 +170,7 @@ func _on_overwrite_answered(accepted : bool) -> void:
 	if accepted:
 		_start_download()
 	else:
-		_on_cancel_pressed()   # "no" cancels the whole download
+		_on_cancel_pressed() # "no" cancels the whole download
 
 
 func _start_download() -> void:
@@ -180,6 +180,7 @@ func _start_download() -> void:
 	dl.fileName = fileName
 	dl.fileType = fileType
 	dl.websiteSource = websiteSource
+	dl.saveLocation = entry.saveLocation
 	dl.filesize_num = filesize_num
 	dl.filesize_unit = filesize_unit
 	dl.duration = downloadDuration if downloadDuration > 0.0 else _estimate_duration()
@@ -192,7 +193,7 @@ func _start_download() -> void:
 
 func _on_browser_closed() -> void:
 	if _confirmDlg:
-		_answerHandled = true       # stop the confirm's tree_exiting from re-running the "No" path
+		_answerHandled = true # stop the confirm's tree_exiting from re-running the "No" path
 		_confirmDlg.queue_free()
 	_on_cancel_pressed()
 

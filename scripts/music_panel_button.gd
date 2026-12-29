@@ -21,7 +21,11 @@ func _on_pressed() -> void:
 	currentIndex += 1
 	if currentIndex > panelVisuals.size() - 1:
 		currentIndex = 0
-	for v in panelVisuals:
-		v.visible = false
-	panelVisuals[currentIndex].visible = true
+	showVisual(panelVisuals[currentIndex])
 	MusicManager.sfx_player.play_SFX_from_library("glassTap")
+
+# Switch straight to one display. The next click continues from there
+func showVisual(visual : Control) -> void:
+	currentIndex = panelVisuals.find(visual)
+	for v in panelVisuals:
+		v.visible = v == visual

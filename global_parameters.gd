@@ -93,6 +93,9 @@ const SECRET5_SEQUENCE : Array = [
 
 @export var gameNode : Node2D
 
+# Saved notes and downloads.
+var savedNotes : Array[notepadInstance] = []
+
 # Screensaver Properties:
 const SCREENSAVERS: Array[Dictionary] = [
 	{"name": "(None)", "scene": "", "script": ""},
@@ -116,7 +119,7 @@ func _ready() -> void:
 	crtFilter = false
 	defaultTheme = TaskThemes.Luna
 	defaultWindowTheme = LunaTheme
-	defaultButtonStyle = buttonStyle.Classic
+	defaultButtonStyle = buttonStyle.Y2K
 	startTheme = preload("res://MMSongs/XPStart.tres")
 	shutdownTheme = preload("res://MMSongs/XPShutdown.tres")
 	errorCount = 0
@@ -174,6 +177,9 @@ func registerWallpaper(wallpaper : Texture2D) -> void:
 		secret5 = true
 		print("SECRET 5 UNLOCKED")
 		secret5Unlocked.emit()
+
+func allSecretsFound() -> bool:
+	return secret1 and secret2 and secret3 and secret4 and secret5
 
 # True if the secret flag is set
 func isSecretUnlocked(secretName : String) -> bool:

@@ -11,6 +11,8 @@ extends Resource
 @export var duration : float = 0.0
 ## What actually gets delivered
 @export var payload : Resource
+## Folder shown in the progress dialog
+@export var saveLocation : String = "C:\\My Documents"
 
 
 func _init(
@@ -25,7 +27,7 @@ func _init(
 	fileName = p_fileName
 	fileType = p_fileType
 	fileTypeLong = p_fileTypeLong
-	filesize_num = maxf(p_filesize_num, 1.0)   # matches the >= 1 rule in the dialogs
+	filesize_num = maxf(p_filesize_num, 1.0)
 	filesize_unit = p_filesize_unit
 	websiteSource = p_websiteSource
 	duration = p_duration

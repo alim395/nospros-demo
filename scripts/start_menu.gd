@@ -13,8 +13,15 @@ class_name StartMenu
 @export var notesButton : Button
 @export var computerButton : Button
 @export var settingButton : Button
-## Placeholder entry: always shows an error (feeds Secret 1's error count)
+## Placeholder entry: always shows an error
 @export var errorButton : Button
+
+# Favorites Panel, hidden until every secret is found
+@export var favsPanel : Control
+@export var documentsButton : Button
+@export var picturesButton : Button
+@export var folderMusicButton : Button
+@export var videosButton : Button
 
 # Power Footer
 @export var shutdownButton : TextureButton
@@ -43,6 +50,16 @@ func _ready() -> void:
 		var b : Button = entry.button
 		b.focus_mode = Control.FOCUS_NONE # Mouse only for now
 		b.pressed.connect(_on_app_button_pressed.bind(entry.open))
+	
+	var folders : Dictionary = {
+		documentsButton: FileDirectory.DOCUMENTS,
+		picturesButton: FileDirectory.PICTURES,
+		folderMusicButton: FileDirectory.MUSIC,
+		videosButton: FileDirectory.VIDEOS,
+	}
+	for b : Button in folders:
+		b.icon = FileDirectory.getFolderIcon(folders[b])
+		b.pressed.connect(_on_folder_button_pressed.bind(folders[b]))
 	
 	errorButton.focus_mode = Control.FOCUS_NONE
 	errorButton.pressed.connect(_on_error_button_pressed)
@@ -96,10 +113,15 @@ func refreshIcons() -> void:
 # Hide Secret Apps
 func refreshApps() -> void:
 	wmpButton.visible = globalParameters.secret3
+	favsPanel.visible = globalParameters.allSecretsFound()
 
 func _on_app_button_pressed(method : StringName) -> void:
 	close()
 	appManager.call(method)
+
+func _on_folder_button_pressed(path : String) -> void:
+	close()
+	appManager._on_folder_button_pressed(path)
 
 func _on_error_button_pressed() -> void:
 	close()

@@ -74,6 +74,9 @@ func _process(_delta: float) -> void:
 			elif status == ResourceLoader.THREAD_LOAD_FAILED:
 				finished = true
 				push_error("Failed to load " + NEXT_SCENE_PATH)
+			# DEBUG: In case of rare freezing
+			if Engine.get_process_frames() % 60 == 0:
+				print("status=%d progress=%.3f" % [status, progress[0]])
 
 	# Smooth the bar so it lerps instead of jumping
 	$ProgressBar.value = lerpf($ProgressBar.value, target, 0.15)

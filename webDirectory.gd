@@ -125,19 +125,21 @@ func createDownloadDictionary() -> void:
 		5.0,
 		testNote
 	)
+	entry.saveLocation = FileDirectory.getAddress(FileDirectory.DOCUMENTS)
 	insertDownload(entry)
 	
-	# Photo archive (unlocks the extra wallpapers)
-	var archive := DownloadEntry.new(
-		"Photo_Archive",
-		"zip",
-		"Compressed (zipped) Folder",
-		14.2,
-		globalParameters.filesize_unit.MB,
-		"jphotos.com",
-		20.0
-	)
-	insertDownload(archive)
+	# RETIRED: Photo archive. Secret 5 unlocks the extra wallpapers now
+	#var archive := DownloadEntry.new(
+		#"Photo_Archive",
+		#"zip",
+		#"Compressed (zipped) Folder",
+		#14.2,
+		#globalParameters.filesize_unit.MB,
+		#"jphotos.com",
+		#20.0
+	#)
+	#archive.saveLocation = FileDirectory.getAddress(FileDirectory.EXTRAS)
+	#insertDownload(archive)
 
 func insertDownload(d : DownloadEntry) -> void:
 	if d == null or d.fileName == "":
@@ -157,12 +159,11 @@ func deliverDownload(d : DownloadEntry) -> void:
 	match d.fileType.to_lower():
 		"txt":
 			_deliver_text(d)
-		"zip":
-			_deliver_photo_archive(d)
+		#"zip":
+			#_deliver_photo_archive(d)
 		_:
 			push_warning("No deliver handler for filetype: " + d.fileType)
 
-## Called when the user presses Open in the finished dialog
 func openDownload(d : DownloadEntry) -> void:
 	if d == null:
 		push_error("openDownload: entry is null")
@@ -171,8 +172,8 @@ func openDownload(d : DownloadEntry) -> void:
 	match d.fileType.to_lower():
 		"txt":
 			_open_text(d)
-		"zip":
-			_open_photo_archive(d)
+		#"zip":
+			#_open_photo_archive(d)
 		_:
 			push_warning("No open handler for filetype: " + d.fileType)
 
@@ -196,16 +197,12 @@ func _open_text(d : DownloadEntry) -> void:
 		wins.saveNotepad(note.getName(), note.getText())
 	wins.openNotepad(note.getName())
 
-# --- Photo Archive Payload ---
+#func _deliver_photo_archive(_d : DownloadEntry) -> void:
+	#globalParameters.extraPhotosUnlocked = true
+	#AppManager.customMemeFolder.refreshPictures()
 
-func _deliver_photo_archive(_d : DownloadEntry) -> void:
-	globalParameters.extraPhotosUnlocked = true
-	var pics = AppManager.customPictureApp
-	if pics:
-		pics.call("generateExtraPhotoButtons")
-
-func _open_photo_archive(_d : DownloadEntry) -> void:
-	AppManager.openCustomPictureApp()
+#func _open_photo_archive(_d : DownloadEntry) -> void:
+	#AppManager.openCustomPictureApp()
 
 func downloadExists(d : DownloadEntry) -> bool:
 	if d == null:
@@ -215,8 +212,8 @@ func downloadExists(d : DownloadEntry) -> bool:
 			if d.payload is notepadInstance:
 				var note : notepadInstance = d.payload
 				return AppManager.NotepadWins.getSavedNotepad(note.getName()) != null
-		"zip":
-			return globalParameters.extraPhotosUnlocked
+		#"zip":
+			#return globalParameters.extraPhotosUnlocked
 	return false
 
 func isDownloadBusy() -> bool:

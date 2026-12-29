@@ -67,7 +67,6 @@
 [ext_resource type="Script" uid="uid://cd0pppp87510c" path="res://scripts/welcome_screen.gd" id="37_o8ni1"]
 [ext_resource type="Texture2D" uid="uid://dlb1jtlx1wgjj" path="res://sprites/userIcons/chess.jpg" id="39_3hbvx"]
 [ext_resource type="Theme" uid="uid://diofr3kthuaw" path="res://themes/eXP/eXP_Luna.tres" id="41_p4npv"]
-[ext_resource type="PackedScene" uid="uid://dfpqk58p2qjdd" path="res://scenes/customApps/customPictureApp.tscn" id="43_veukt"]
 [ext_resource type="Script" uid="uid://bghaddibpt6f1" path="res://addons/crt/crt.gd" id="44_66xif"]
 [ext_resource type="PackedScene" uid="uid://p3fcftbqut5j" path="res://scenes/customApps/customMemeFolder.tscn" id="44_nbjts"]
 [ext_resource type="Texture2D" uid="uid://cyx0102unan36" path="res://sprites/UI/XP/taskbar/Panel/Luna.png" id="50_3x338"]
@@ -816,7 +815,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 visible_characters_behavior = 1
 
-[node name="AppManager" type="Control" parent="." unique_id=1781131487 node_paths=PackedStringArray("settingApp", "pcApp", "trollApp", "trollIcon", "taskBar", "customPictureApp", "customMemeFolder", "dWins", "NotepadWins")]
+[node name="AppManager" type="Control" parent="." unique_id=1781131487 node_paths=PackedStringArray("settingApp", "pcApp", "trollApp", "trollIcon", "taskBar", "customMemeFolder", "dWins", "NotepadWins")]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(640, 360)
@@ -837,7 +836,6 @@ pcApp = NodePath("customPCApp")
 trollApp = NodePath("customTrollApp")
 trollIcon = NodePath("../IconManager/DesktopColumns/ErrorApp")
 taskBar = NodePath("../Taskbar")
-customPictureApp = NodePath("customPictureApp")
 customMemeFolder = NodePath("customMemeFolder")
 dWins = NodePath("DialogueWindows")
 NotepadWins = NodePath("NotepadWindows")
@@ -982,31 +980,72 @@ script = ExtResource("59_h5tdf")
 taskbar = NodePath("../../Taskbar")
 readmeText = "README
 --------------------------------------------------------------------------------
-v0.1.15 - Screen Saver and Picture Viewer Update (27/12/2026)
+v0.1.15 - Final Update (29/12/2026)
+
+Folders:
+- Folders now open in an Explorer window
+- Added Back, Forward and Up buttons, address bar and status bar
+- Added Tiles and Filmstrip views for folders with pictures
+- Files now show their type and size
+- Memes folder now uses the Explorer window
+
+Wallpapers:
+- Rebuilt the Wallpapers app as a filmstrip with a large preview
+- Added \"Set as Wallpaper\" button
+
+Picture Viewer:
+- Memes and pictures now open in the new Picture Viewer
+- Added previous, next, zoom, rotate and best fit buttons
+- Try deleting a meme ;)
 
 Screen Savers:
 - Added 4 screen savers: Starfield, Beziers, 3D Pipes and 3D FlowerBox
 - Added Screen Saver tab to My PC, with a live monitor preview
 - Added settings window for each screen saver
 - Added wait time (1 - 99 minutes)
+- Screen savers will not start while a video is playing
 
-Picture Viewer:
-- Memes now open in the new Picture Viewer
-- Added previous, next, zoom, rotate and best fit buttons
-- Try deleting a meme ;)
+Secrets:
+- Finding all 5 secrets now unlocks My Documents, My Pictures, My Music
+  and My Videos in the Start Menu
+- Added System Music album and a Thank You note (also need all 5 secrets)
+- Secret 5 now unlocks the extra wallpapers directly, in the Extras folder
+- Removed the Photo Archive download from the photo blog
+- Music Player now switches to the Radial Visualizer when Secret 3 is ready
+- Secret 3 messages are now easier to read (+50% brightness buff)
+- Fixed Secret 3 not starting if the Music Player was already open
+- Fixed Secret 3 ignoring a song that was already playing
+
+Startup:
+- Added boot splash screen with a loading bar
+- Web version now has a matching loading bar
 
 Media Player:
 - Fullscreen button is now disabled when no video is playing
 - Fullscreen now closes when the video ends or is stopped
 - Updated fullscreen icon
 
+Trolls:
+- Troll window now closes when its video ends
+- The first troll is now always the same one ;)
+- Fixed the same troll sometimes playing twice in a row
+
+Notepad:
+- Fixed saved notes and downloads disappearing after logging off or
+  watching the credits
+
 Windows:
 - Fixed window edges lagging behind the mouse on slow drags
 - Fixed resize cursor staying \"forbidden\" after restoring a window
+- Fixed Yes/No window error when another dialog was already open
 
 Misc:
+- Y2K is now the default icon style
+- Pictures and memes now load only when needed
 - Re-encoded music to around 128kbps and shrunk album covers
 - Album covers now use less memory
+- Download window now shows the correct save folder
+- Updated Tahoma fonts, with wider spaces between words
 - Moved alternate slider styles into the themes
 
 --------------------------------------------------------------------------------
@@ -1343,13 +1382,7 @@ HINT FOR SECRET 1: 10 Red Errors
 	- CRT Filter
 - Error Dialogs + Troll Easter Egg ;)
 - Start Menu (W.I.P)
-- Power Options
-"
-
-[node name="customPictureApp" parent="AppManager" unique_id=1996684430 node_paths=PackedStringArray("desktopWallpaper") instance=ExtResource("43_veukt")]
-visible = false
-layout_mode = 1
-desktopWallpaper = NodePath("../../DesktopBackground/Wallpaper")
+- Power Options"
 
 [node name="customMemeFolder" parent="AppManager" unique_id=234709906 instance=ExtResource("44_nbjts")]
 visible = false
@@ -1583,7 +1616,7 @@ text = "NOT YET IMPLEMENTED"
 layout_mode = 2
 text = "POWER OPTIONS"
 
-[node name="StartMenu" type="PanelContainer" parent="Taskbar/Start" unique_id=1206580004 node_paths=PackedStringArray("userIcon", "userLabel", "browserButton", "musicButton", "wmpButton", "pictureButton", "notesButton", "computerButton", "settingButton", "errorButton", "shutdownButton", "shutdownLabel", "appManager", "startButton")]
+[node name="StartMenu" type="PanelContainer" parent="Taskbar/Start" unique_id=1206580004 node_paths=PackedStringArray("userIcon", "userLabel", "browserButton", "musicButton", "wmpButton", "pictureButton", "notesButton", "computerButton", "settingButton", "errorButton", "favsPanel", "documentsButton", "picturesButton", "folderMusicButton", "videosButton", "shutdownButton", "shutdownLabel", "appManager", "startButton")]
 layout_mode = 1
 offset_top = -276.0
 offset_right = 260.0
@@ -1593,14 +1626,19 @@ theme_type_variation = &"StartMenu"
 script = ExtResource("90_smenu")
 userIcon = NodePath("VBoxContainer/UserMargin/UserInfo/IconContainer/StartIcon")
 userLabel = NodePath("VBoxContainer/UserMargin/UserInfo/Username")
-browserButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/GT")
-musicButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/Music")
-wmpButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/MP")
-pictureButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/Wallpaper")
-notesButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/README")
-computerButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/Computer")
-settingButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/Settings")
-errorButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/AllPrograms")
+browserButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/GT")
+musicButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/Music")
+wmpButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/MP")
+pictureButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/Wallpaper")
+notesButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/README")
+computerButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/Computer")
+settingButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/Settings")
+errorButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/AllPrograms")
+favsPanel = NodePath("VBoxContainer/ContentMargin/Columns/Favorites")
+documentsButton = NodePath("VBoxContainer/ContentMargin/Columns/Favorites/Buttons/MyDocuments")
+picturesButton = NodePath("VBoxContainer/ContentMargin/Columns/Favorites/Buttons/MyPictures")
+folderMusicButton = NodePath("VBoxContainer/ContentMargin/Columns/Favorites/Buttons/MyMusic")
+videosButton = NodePath("VBoxContainer/ContentMargin/Columns/Favorites/Buttons/MyVideos")
 shutdownButton = NodePath("VBoxContainer/PowerMargin/ShutdownContainer/Quit")
 shutdownLabel = NodePath("VBoxContainer/PowerMargin/ShutdownContainer/ShutdownLabel")
 appManager = NodePath("../../../AppManager")
@@ -1655,11 +1693,16 @@ theme_override_constants/margin_top = -1
 theme_override_constants/margin_right = 3
 theme_override_constants/margin_bottom = 1
 
-[node name="StartButtonContainer" type="VBoxContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin" unique_id=481455549]
+[node name="Columns" type="HBoxContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin" unique_id=1147512015]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="GT" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1458191777]
+[node name="StartButtonContainer" type="VBoxContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns" unique_id=481455549]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="GT" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=1458191777]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
@@ -1669,7 +1712,7 @@ icon = ExtResource("10_3hbvx")
 alignment = 0
 expand_icon = true
 
-[node name="Music" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1840027113]
+[node name="Music" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=1840027113]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
@@ -1679,7 +1722,7 @@ icon = ExtResource("8_q8j3a")
 alignment = 0
 expand_icon = true
 
-[node name="MP" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=57706374]
+[node name="MP" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=57706374]
 visible = false
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
@@ -1690,7 +1733,7 @@ icon = ExtResource("22_84hbc")
 alignment = 0
 expand_icon = true
 
-[node name="Wallpaper" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1526893041]
+[node name="Wallpaper" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=1526893041]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
@@ -1700,7 +1743,7 @@ icon = ExtResource("16_4nbsr")
 alignment = 0
 expand_icon = true
 
-[node name="README" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=2075000696]
+[node name="README" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=2075000696]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
@@ -1710,7 +1753,7 @@ icon = ExtResource("20_veaf0")
 alignment = 0
 expand_icon = true
 
-[node name="Computer" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1372640581]
+[node name="Computer" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=1372640581]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
@@ -1720,7 +1763,7 @@ icon = ExtResource("21_xbifu")
 alignment = 0
 expand_icon = true
 
-[node name="Settings" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=2029788987]
+[node name="Settings" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=2029788987]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
@@ -1730,13 +1773,62 @@ icon = ExtResource("14_bk1p3")
 alignment = 0
 expand_icon = true
 
-[node name="AllPrograms" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1693027418]
+[node name="AllPrograms" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=1693027418]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
 theme_type_variation = &"StartMenuButton"
 text = "All Programs"
 icon = ExtResource("91_errprog")
+alignment = 0
+expand_icon = true
+
+[node name="Favorites" type="PanelContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns" unique_id=1979009624]
+custom_minimum_size = Vector2(136, 0)
+layout_mode = 2
+theme_type_variation = &"StartMenuFavs"
+
+[node name="Buttons" type="VBoxContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/Favorites" unique_id=1223187091]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MyDocuments" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/Favorites/Buttons" unique_id=1062590302]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "My Documents"
+alignment = 0
+expand_icon = true
+
+[node name="MyPictures" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/Favorites/Buttons" unique_id=54565505]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "My Pictures"
+alignment = 0
+expand_icon = true
+
+[node name="MyMusic" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/Favorites/Buttons" unique_id=1198191780]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "My Music"
+alignment = 0
+expand_icon = true
+
+[node name="MyVideos" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/Favorites/Buttons" unique_id=863095341]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "My Videos"
 alignment = 0
 expand_icon = true
 

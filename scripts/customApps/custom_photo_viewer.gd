@@ -21,7 +21,7 @@ const ZOOM_MAX : float = 4.0
 var isMinimize : bool = false
 
 # Media
-var mediaDict : Dictionary[String, Resource] = {}
+var mediaDict : Dictionary[String, String] = {} # File name : project path
 var currentKey : String = ""
 
 # View
@@ -56,8 +56,8 @@ func _connectButton(button : Button, action : Callable) -> void:
 		myWindow.grab_focus()
 		action.call())
 
-# Keys are the names
-func setMedia(media : Dictionary[String, Resource]) -> void:
+# File names and their project paths. Pictures are only loaded when opened
+func setMedia(media : Dictionary[String, String]) -> void:
 	mediaDict = media
 	prevButton.disabled = mediaDict.size() < 2
 	nextButton.disabled = mediaDict.size() < 2
@@ -69,7 +69,7 @@ func openMedia(key : String) -> void:
 	currentKey = key
 	videoPlayer.stop()
 	
-	var media : Resource = mediaDict[key]
+	var media : Resource = load(mediaDict[key])
 	if media is VideoStream:
 		videoPlayer.stream = media
 		imageDisplay.texture = videoPlayer.get_video_texture()
@@ -79,7 +79,7 @@ func openMedia(key : String) -> void:
 		imageDisplay.texture = media as Texture2D
 	
 	mediaSize = imageDisplay.texture.get_size()
-	setTitle(getFileName() + " - " + APP_NAME)
+	setTitle(currentKey + " - " + APP_NAME)
 	quarterTurns = 0
 	fitView()
 	openWindow()
@@ -90,12 +90,6 @@ func step(direction : int) -> void:
 	MusicManager.sfx_player.play_SFX_from_library_poly("click")
 	var keys : Array = mediaDict.keys()
 	openMedia(keys[posmod(keys.find(currentKey) + direction, keys.size())])
-
-# Videos = GIFs
-func getFileName() -> String:
-	var media : Resource = mediaDict[currentKey]
-	var extension : String = "gif" if media is VideoStream else media.resource_path.get_extension()
-	return currentKey + "." + extension
 
 func fitView() -> void:
 	isFit = true
@@ -150,8 +144,9 @@ func _on_stage_gui_input(event : InputEvent) -> void:
 func _on_delete_pressed() -> void:
 	if currentKey.is_empty():
 		return
-	var msg : String = "Cannot delete " + getFileName() + ": This meme is still in use."
-	match currentKey:
+	var fileKind : String = "meme" if mediaDict[currentKey].contains("/memes/") else "file"
+	var msg : String = "Cannot delete " + currentKey + ": This " + fileKind + " is still in use."
+	match currentKey.get_basename():
 		"RickRoll":
 			msg = "Never gonna give you up
 			Never gonna let you down
@@ -200,10 +195,10 @@ func minimizeWindow() -> void:
 
 # DEBUG
 func _loadTestMedia() -> void:
-	var media : Dictionary[String, Resource] = {}
+	var media : Dictionary[String, String] = {}
 	for path in ["res://sprites/memes/", "res://video/memes/"]:
 		for file in ResourceLoader.list_directory(path):
 			if not file.ends_with("/"):
-				media[file.get_basename()] = load(path + file)
+				media[file] = path + file
 	setMedia(media)
 	openMedia(media.keys()[0])

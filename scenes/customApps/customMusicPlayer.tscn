@@ -2,8 +2,6 @@
 
 [ext_resource type="Theme" uid="uid://diofr3kthuaw" path="res://themes/eXP/eXP_Luna.tres" id="1_4tfj6"]
 [ext_resource type="Script" uid="uid://b3vnses3rnyk1" path="res://scripts/customApps/custom_music_player.gd" id="2_4tfj6"]
-[ext_resource type="Script" uid="uid://c8lu2riejct4e" path="res://addons/MusicManager/music_playlist.gd" id="3_cr27m"]
-[ext_resource type="Resource" uid="uid://bimj5fu4x7gh3" path="res://MMSongs/Albums/XP/XP_OST.tres" id="4_0adjj"]
 [ext_resource type="FontFile" uid="uid://clh8vo8b0pbmx" path="res://themes/eXP/styles/fonts/trebucbd.ttf" id="4_2xnbu"]
 [ext_resource type="Texture2D" uid="uid://cubl7kvq1j6g8" path="res://themes/eXP/styles/window/customWindow/Luna/minimize-normal.png" id="5_8byha"]
 [ext_resource type="AudioStream" uid="uid://cfbtjk8h84bkd" path="res://audio/sfx/musicPlayerButtons/Play.ogg" id="6_3occu"]
@@ -85,7 +83,7 @@ expand_margin_left = 1.0
 expand_margin_top = 4.0
 expand_margin_bottom = 4.0
 
-[node name="CustomMusicPlayer" type="Control" unique_id=189071076 node_paths=PackedStringArray("trackNumLabel", "playtimeLabel", "albumOption", "trackOption", "albumArt", "artistLabel", "seekSlider", "loopButton", "shuffleButton", "radialVisualizer", "secret3button", "titleLabel")]
+[node name="CustomMusicPlayer" type="Control" unique_id=189071076 node_paths=PackedStringArray("trackNumLabel", "playtimeLabel", "albumOption", "trackOption", "albumArt", "artistLabel", "seekSlider", "loopButton", "shuffleButton", "radialVisualizer", "displayButton", "secret3button", "titleLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -95,7 +93,6 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("1_4tfj6")
 script = ExtResource("2_4tfj6")
-albumList = Array[ExtResource("3_cr27m")]([ExtResource("4_0adjj")])
 trackNumLabel = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/HBoxContainer/DisplayPanelContainer/AudioVisualizers/PanelPlayTime/TrackNumLabel")
 playtimeLabel = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/HBoxContainer/DisplayPanelContainer/AudioVisualizers/PanelPlayTime/playTimeLabel")
 albumOption = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/OptionsContainer/AlbumContainer/AlbumOptionButton")
@@ -111,6 +108,7 @@ pauseSound = ExtResource("7_lbc8r")
 stopSound = ExtResource("8_pqava")
 changeSound = ExtResource("9_ln0js")
 radialVisualizer = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/HBoxContainer/DisplayPanelContainer/AudioVisualizers/AudioRadial")
+displayButton = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/HBoxContainer/DisplayPanelContainer/Panel Button")
 secretSongs = Dictionary[int, String]({
 0: "Butterflies",
 1: "Shine Down",
