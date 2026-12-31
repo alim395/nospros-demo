@@ -20,6 +20,7 @@
 [ext_resource type="StyleBox" uid="uid://devliitr8hi7c" path="res://themes/eXP/styles/custom/quotebox.tres" id="16_xc7hv"]
 [ext_resource type="Texture2D" uid="uid://bicu3e2gh5g0q" path="res://sprites/backgrounds/wallpapers/Red_Moon.png" id="18_ctutx"]
 [ext_resource type="Texture2D" uid="uid://cxkjry16m10be" path="res://sprites/backgrounds/extras/Nostalgia_Bliss.jpg" id="19_wu4t7"]
+[ext_resource type="SpriteFrames" uid="uid://cjueqlb4kpexg" path="res://scenes/webPages/webGIFs/rip/rip.tres" id="21_1fsmd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_obi8x"]
 bg_color = Color(0.95686275, 0.3764706, 0.21176471, 1)
@@ -60,6 +61,12 @@ shader_parameter/line_count = 60
 shader_parameter/show_scan_edge = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_d7urh"]
+shader = ExtResource("4_3xvxy")
+shader_parameter/progress = 1.0
+shader_parameter/line_count = 60
+shader_parameter/show_scan_edge = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1fsmd"]
 shader = ExtResource("4_3xvxy")
 shader_parameter/progress = 1.0
 shader_parameter/line_count = 60
@@ -469,9 +476,39 @@ O'Rear was also known as Chuck. He was married three times and had one child wit
 
 He was a conservationist who advocated for affordable housing. He also enjoyed piloting rental aircraft. He was a user of Apple Inc. products.
 
-O'Rear died of cancer in Hendersonville, North Carolina, on November 17, 2026, nine days before his 85th birthday.
+O'Rear died of cancer in Hendersonville, North Carolina, on November 17, 2026, nine days before his 85th birthday."
+fit_content = true
 
-[font_size=24][b]Bibliography[/b][/font_size]
+[node name="RIP" type="TextureRect" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=948464098]
+material = SubResource("ShaderMaterial_1fsmd")
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 5
+stretch_mode = 5
+script = ExtResource("5_kcnwj")
+frames = ExtResource("21_1fsmd")
+load_duration = 3.0
+duration_variance = 0.5
+show_scan_edge = false
+altText = "welcomeBanner.gif"
+cacheable = true
+
+[node name="bodyText8" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=391412758]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("7_a18qf")
+theme_override_fonts/bold_font = ExtResource("8_vex4r")
+theme_override_fonts/bold_italics_font = ExtResource("9_1fwdp")
+theme_override_fonts/italics_font = ExtResource("10_321kb")
+theme_override_fonts/mono_font = ExtResource("11_ffx45")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+bbcode_enabled = true
+text = "[font_size=24][b]Bibliography[/b][/font_size]
 O'Rear wrote and produced books about wine and wine regions from 1989. He worked with his wife on several books, including [i]Wine Across America[/i] (2007) and [i]Napa Valley: The Land, the Wine, the People[/i] (2011), and with designer Jenny Barry. Dan Berger of the [i]Los Angeles Times[/i] positively received O'Rear's 1990 book about Napa Valley, calling it \"one of the most spectacular coffee-table books ever\". Alfred Borcover of the [i]Chicago Tribune[/i] recommended the book for fans of Napa Valley. Fred Tasker of the [i]Miami Herald[/i] positively received the [i]Chardonnay: Photographs from Around the World[/i] book.
 
 [ul]
@@ -534,4 +571,5 @@ fit_content = true
 [connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText2" to="." method="_on_body_text_meta_clicked"]
 [connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText3" to="." method="_on_body_text_meta_clicked"]
 [connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText4" to="." method="_on_body_text_meta_clicked"]
+[connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/bodyText8" to="." method="_on_body_text_meta_clicked"]
 [connection signal="meta_clicked" from="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer/IndexText" to="." method="_on_body_text_meta_clicked"]
