@@ -1,6 +1,9 @@
 extends Control
 
-var savedNotepadInstances : Array[notepadInstance]
+signal notesChanged
+
+# The same list as globalParameters.savedNotes, not a copy
+var savedNotepadInstances : Array[notepadInstance] = globalParameters.savedNotes
 var activeNotepadInstances : Array[notepadInstance]
 
 @onready var notepadApp = preload("res://scenes/customApps/customNotepad.tscn")
@@ -9,10 +12,24 @@ var activeNotepadInstances : Array[notepadInstance]
 # README
 @export_multiline var readmeText : String
 
+# Reward for finding every secret
+@export_multiline var thankYouText : String = "Goodbye for Now"
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# README FILE
-	saveNotepad("README", readmeText)
+	if getSavedNotepad("README") == null:
+		saveNotepad("README", readmeText)
+	if globalParameters.allSecretsFound():
+		addThankYouNote()
+
+func addThankYouNote() -> void:
+	if getSavedNotepad("Thank You") == null:
+		thankYouText = thankYouText.replace("[PLAYERNAME]",globalParameters.playerName)
+		savedNotepadInstances.push_back(notepadInstance.new("Thank You", thankYouText))
+	for n in get_children():
+		n.updateSubMenu(savedNotepadInstances)
+	notesChanged.emit()
 
 func newNotepad(fName : String = "Untitled", fText : String = "Hello World!", fSave : bool = false) -> Node:
 	var tfInstance = notepadApp.instantiate()
@@ -82,6 +99,7 @@ func saveNotepad(fName : String, fText : String) -> void:
 				n.updateSubMenu(savedNotepadInstances)
 				n.isSaved = true
 	updateActiveInstances()
+	notesChanged.emit()
 
 func closeNotepad(fName : String) -> void:
 	print("CLOSING " + fName)

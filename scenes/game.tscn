@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://2njgyjcuwh7t" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="Resource" uid="uid://cm72m1my2mjmd" path="res://MMSongs/XPLogout.tres" id="3_66xif"]
 [ext_resource type="Texture2D" uid="uid://cr2ref0h8d581" path="res://sprites/backgrounds/wallpapers/Bliss.png" id="4_js0lu"]
-[ext_resource type="Texture2D" uid="uid://bljdv7mfkuqoh" path="res://sprites/backgrounds/XP_Welcome.png" id="4_lbhrr"]
 [ext_resource type="Shader" uid="uid://dfq0esfuvf8kp" path="res://shaders/GaussianBlur.gdshader" id="4_p57ef"]
 [ext_resource type="Shader" uid="uid://bhfkobcbapg2l" path="res://shaders/GrayScale.gdshader" id="4_rysoc"]
 [ext_resource type="Texture2D" uid="uid://b78wusq6vd2ao" path="res://sprites/icons/BrowserClassic2.png" id="5_15b3c"]
@@ -67,7 +66,6 @@
 [ext_resource type="Script" uid="uid://cd0pppp87510c" path="res://scripts/welcome_screen.gd" id="37_o8ni1"]
 [ext_resource type="Texture2D" uid="uid://dlb1jtlx1wgjj" path="res://sprites/userIcons/chess.jpg" id="39_3hbvx"]
 [ext_resource type="Theme" uid="uid://diofr3kthuaw" path="res://themes/eXP/eXP_Luna.tres" id="41_p4npv"]
-[ext_resource type="PackedScene" uid="uid://dfpqk58p2qjdd" path="res://scenes/customApps/customPictureApp.tscn" id="43_veukt"]
 [ext_resource type="Script" uid="uid://bghaddibpt6f1" path="res://addons/crt/crt.gd" id="44_66xif"]
 [ext_resource type="PackedScene" uid="uid://p3fcftbqut5j" path="res://scenes/customApps/customMemeFolder.tscn" id="44_nbjts"]
 [ext_resource type="Texture2D" uid="uid://cyx0102unan36" path="res://sprites/UI/XP/taskbar/Panel/Luna.png" id="50_3x338"]
@@ -80,6 +78,7 @@
 [ext_resource type="Texture2D" uid="uid://cei5r47ftc4mp" path="res://sprites/UI/XP/taskbar/Panel/Zune.png" id="55_dku7i"]
 [ext_resource type="Script" uid="uid://dit8ot1adx3r8" path="res://scripts/apps/notepad/notepad_windows.gd" id="59_h5tdf"]
 [ext_resource type="Texture2D" uid="uid://oqu17jxhsyo7" path="res://sprites/UI/XP/taskbar/RoyaleDark.png" id="70_vniw0"]
+[ext_resource type="Texture2D" uid="uid://81wkg45o4cm3" path="res://sprites/backgrounds/XP_Panel00.png" id="76_veukt"]
 [ext_resource type="Texture2D" uid="uid://bv1lttol3h0r3" path="res://sprites/UI/XP/taskbar/Panel/RoyaleDark.png" id="77_lddog"]
 [ext_resource type="Texture2D" uid="uid://b6f5lay58ahsw" path="res://sprites/UI/XP/panels/Volume.png" id="80_8tghg"]
 [ext_resource type="Script" uid="uid://ddvb572cjdwj1" path="res://scripts/volumeSysTray.gd" id="83_473mq"]
@@ -435,7 +434,7 @@ _data = {
 &"becomeGray": SubResource("Animation_rysoc")
 }
 
-[node name="Game" type="Node2D" unique_id=1925003757 node_paths=PackedStringArray("welcomeScreen", "welcomeName", "welcomeAnimation", "startMenu", "ScreenFilter", "softBlur", "crtNode", "Task_Bar", "iconManager", "appManager", "taskBar", "loginDelay", "logScreen", "logAnimation", "shutdownScreen", "shutdownAnimation", "dialogueWindowNode")]
+[node name="Game" type="Node2D" unique_id=1925003757 node_paths=PackedStringArray("welcomeScreen", "welcomeName", "welcomeAnimation", "startMenu", "ScreenFilter", "softBlur", "crtNode", "Task_Bar", "iconManager", "appManager", "taskBar", "loginDelay", "logScreen", "logAnimation", "shutdownScreen", "shutdownAnimation", "dialogueWindowNode", "Wallpaper")]
 script = ExtResource("1_lnu2h")
 welcomeScreen = NodePath("WelcomeScreen")
 welcomeName = NodePath("WelcomeScreen/Profile/VBoxContainer/NameLabel")
@@ -455,6 +454,7 @@ logOffSong = ExtResource("3_66xif")
 shutdownScreen = NodePath("ShutdownScreen")
 shutdownAnimation = NodePath("ShutdownScreen/shutdownAnimation")
 dialogueWindowNode = NodePath("AppManager/DialogueWindows")
+Wallpaper = NodePath("DesktopBackground/Wallpaper")
 
 [node name="DesktopBackground" type="Control" parent="." unique_id=605795239]
 layout_mode = 3
@@ -481,7 +481,7 @@ stretch_mode = 6
 one_shot = true
 autostart = true
 
-[node name="IconManager" type="Control" parent="." unique_id=824099501 node_paths=PackedStringArray("browserAppButton", "musicAppButton", "pictureAppButton", "settingAppButton", "errorAppButton", "memeFolderButton", "textFileButton", "pcButton", "wmpButton", "errorApp", "memeFolder", "wmpApp", "desktopColumns")]
+[node name="IconManager" type="Control" parent="." unique_id=824099501 node_paths=PackedStringArray("browserAppButton", "musicAppButton", "pictureAppButton", "settingAppButton", "errorAppButton", "memeFolderButton", "textFileButton", "pcButton", "wmpButton", "tyButton", "errorApp", "memeFolder", "wmpApp", "tyApp", "desktopColumns")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 3
@@ -497,9 +497,11 @@ memeFolderButton = NodePath("DesktopColumns/MemeFolder/MemeFolderBox/AppButton")
 textFileButton = NodePath("DesktopColumns/NotesApp/NotesAppBox/AppButton")
 pcButton = NodePath("DesktopColumns/ComputerApp/BrowserAppBox/AppButton")
 wmpButton = NodePath("DesktopColumns/wmpApp/wmpAppBox/AppButton")
+tyButton = NodePath("DesktopColumns/TYApp/NotesAppBox/AppButton")
 errorApp = NodePath("DesktopColumns/ErrorApp")
 memeFolder = NodePath("DesktopColumns/MemeFolder")
 wmpApp = NodePath("DesktopColumns/wmpApp")
+tyApp = NodePath("DesktopColumns/TYApp")
 classicIcons = Array[Texture2D]([ExtResource("5_15b3c"), ExtResource("5_v2yb1"), ExtResource("9_7ixpq"), ExtResource("8_oaba0"), ExtResource("11_yd4ix"), ExtResource("12_veaf0"), ExtResource("13_tc8uq"), ExtResource("14_gdf8r"), ExtResource("13_15b3c")])
 YTKIcons = Array[Texture2D]([ExtResource("10_3hbvx"), ExtResource("15_2gnni"), ExtResource("16_4nbsr"), ExtResource("14_bk1p3"), ExtResource("18_84hbc"), ExtResource("19_dku7i"), ExtResource("20_veaf0"), ExtResource("21_fkywm"), ExtResource("22_84hbc")])
 desktopColumns = NodePath("DesktopColumns")
@@ -779,6 +781,40 @@ text = "README"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TYApp" type="MarginContainer" parent="IconManager/DesktopColumns" unique_id=986287336]
+visible = false
+custom_minimum_size = Vector2(32, 40)
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="NotesAppBox" type="VBoxContainer" parent="IconManager/DesktopColumns/TYApp" unique_id=1156001]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="AppButton" type="TextureButton" parent="IconManager/DesktopColumns/TYApp/NotesAppBox" unique_id=1866169519]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("20_xjcjm")
+texture_focused = ExtResource("6_js0lu")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="AppName" type="Label" parent="IconManager/DesktopColumns/TYApp/NotesAppBox" unique_id=202321700]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.1)
+theme_override_constants/shadow_outline_size = 2
+theme_override_fonts/font = ExtResource("24_vgxg3")
+theme_override_font_sizes/font_size = 24
+text = "Thank You"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="wmpApp" type="MarginContainer" parent="IconManager/DesktopColumns" unique_id=778072240]
 visible = false
 custom_minimum_size = Vector2(32, 40)
@@ -815,7 +851,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 visible_characters_behavior = 1
 
-[node name="AppManager" type="Control" parent="." unique_id=1781131487 node_paths=PackedStringArray("settingApp", "pcApp", "trollApp", "trollIcon", "taskBar", "customPictureApp", "customMemeFolder", "dWins", "NotepadWins")]
+[node name="AppManager" type="Control" parent="." unique_id=1781131487 node_paths=PackedStringArray("settingApp", "pcApp", "trollApp", "trollIcon", "taskBar", "customMemeFolder", "dWins", "NotepadWins")]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(640, 360)
@@ -836,7 +872,6 @@ pcApp = NodePath("customPCApp")
 trollApp = NodePath("customTrollApp")
 trollIcon = NodePath("../IconManager/DesktopColumns/ErrorApp")
 taskBar = NodePath("../Taskbar")
-customPictureApp = NodePath("customPictureApp")
 customMemeFolder = NodePath("customMemeFolder")
 dWins = NodePath("DialogueWindows")
 NotepadWins = NodePath("NotepadWindows")
@@ -847,8 +882,8 @@ layout_mode = 1
 myPCInfo = "System:
              Nostalgia Process eXP
              Alpha Build
-             Version 0.1.14
-             Revision 2
+             Version 0.1.15
+             Revision 0
 
 Registered to:
              PLAYERNAME"
@@ -980,6 +1015,87 @@ mouse_filter = 2
 script = ExtResource("59_h5tdf")
 taskbar = NodePath("../../Taskbar")
 readmeText = "README
+--------------------------------------------------------------------------------
+v0.1.15 - Final Update (31/12/2026)
+
+Folders:
+- Folders now open in an Explorer window
+- Added Back, Forward and Up buttons, address bar and status bar
+- Added Tiles and Filmstrip views for folders with pictures
+- Files now show their type and size
+- Memes folder now uses the Explorer window
+
+Wallpapers:
+- Rebuilt the Wallpapers app as a filmstrip with a large preview
+- Added \"Set as Wallpaper\" button
+
+Picture Viewer:
+- Memes and pictures now open in the new Picture Viewer
+- Added previous, next, zoom, rotate and best fit buttons
+- Try deleting a meme ;)
+
+Screen Savers:
+- Added 4 screen savers: Starfield, Beziers, 3D Pipes and 3D FlowerBox
+- Added Screen Saver tab to My PC, with a live monitor preview
+- Added settings window for each screen saver
+- Added wait time (1 - 99 minutes)
+- Screen savers will not start while a video is playing
+
+Secrets:
+- Finding all 5 secrets now unlocks My Documents, My Pictures, My Music
+  and My Videos in the Start Menu
+- Added System Music album and a Thank You note (also need all 5 secrets)
+- Thank You note greets you by name, and gets its own desktop icon
+- Secret 5 now unlocks the extra wallpapers directly, in the Extras folder
+- Removed the Photo Archive download from the photo blog
+- Music Player now switches to the Radial Visualizer when Secret 3 is ready
+- Secret 3 messages are now easier to read (+50% brightness buff)
+- Fixed Secret 3 not starting if the Music Player was already open
+- Fixed Secret 3 ignoring a song that was already playing
+- Fixed the final unlock not appearing if you logged off too early
+
+Startup:
+- Added boot splash screen with a loading bar
+- Added boot sound
+- Web version now has a matching loading bar
+- Updated background for the menu, login, welcome and shutdown screens
+
+Loading Screen:
+- Rebuilt the loading screen as a classic setup screen
+- Added setup steps, so you can see what is loading
+- Added pages with tips, jokes and a few hints ;)
+- Click to skip once loading is done
+- Fixed the game sometimes getting stuck while loading
+- Fixed download errors being hidden by the next download (web)
+
+Media Player:
+- Fullscreen button is now disabled when no video is playing
+- Fullscreen now closes when the video ends or is stopped
+- Updated fullscreen icon
+
+Trolls:
+- Troll window now closes when its video ends
+- The first troll is now always the same one ;)
+- Fixed the same troll sometimes playing twice in a row
+
+Notepad:
+- Fixed saved notes and downloads disappearing after logging off or
+  watching the credits
+
+Windows:
+- Fixed window edges lagging behind the mouse on slow drags
+- Fixed resize cursor staying \"forbidden\" after restoring a window
+- Fixed Yes/No window error when another dialog was already open
+
+Misc:
+- Y2K is now the default icon style
+- Pictures and memes now load only when needed
+- Re-encoded music to around 128kbps and shrunk album covers
+- Album covers now use less memory
+- Download window now shows the correct save folder
+- Updated Tahoma fonts, with wider spaces between words
+- Moved alternate slider styles into the themes
+
 --------------------------------------------------------------------------------
 v0.1.14-2 - Start Menu and QoL Update (16/12/2026)
 
@@ -1314,13 +1430,47 @@ HINT FOR SECRET 1: 10 Red Errors
 	- CRT Filter
 - Error Dialogs + Troll Easter Egg ;)
 - Start Menu (W.I.P)
-- Power Options
-"
+- Power Options"
+thankYouText = "Dear [PLAYERNAME],
 
-[node name="customPictureApp" parent="AppManager" unique_id=1996684430 node_paths=PackedStringArray("desktopWallpaper") instance=ExtResource("43_veukt")]
-visible = false
-layout_mode = 1
-desktopWallpaper = NodePath("../../DesktopBackground/Wallpaper")
+Whether you're a returning player, or someone new, thank you so much for playing my game! :D
+
+Click \"Format\" and enable Word Wrap for this one please. It'll be easier to read.
+
+I never imagined I would get this far, to be perfectly frank. I'm usually the type of person to jump between different things, often struggling to commit to anything in the long term. Especially nowadays, when it feels like the whole world is collapsing and trying to kill you. But that's 2026 for you. Praying that 2027 will be better, since New Year's is right around the corner. ;)
+
+There's a lot I want to say, but Notepad isn't the best for long stretches of text. I'd be happy if you could humor me, but I understand if you'd rather not :)
+
+---
+
+I came up with the idea for this project during the summer of 2025, when I was jobless, depressed, and high on nostalgia. I'd made some stuff before this, but this was my first game project that was genuinely personal to me. I had this whole story mocked up, with the player following two kids from the 2000s as they grew up with technology around them. It was a sort of mirror/parallel to my own experiences, and meant to serve as a sort of grieving process, hence the name \"Nostalgia Process\".
+
+Part of that was grieving a \"Lost Future\": the memories I was nostalgic for, and the future that technology seemed to promise back then. But on a more meta level, I was also grieving a \"Lost Dream\". Growing up, I wanted to be a game developer, until I realized that working for a game company would be a terrible idea, since having to make games for money would likely ruin game dev for me. Especially given the horror stories I'd heard around that time from big companies like EA and Ubisoft, where the toxicity even leaked into the games they were making. I did not want to be a part of that.
+
+In fact, the original tagline for this game was \"Swan Song for Nostalgia\". I thought this would be the last game I'd ever make, and that I'd move on from game dev forever, like I have with most of my other hobbies.
+
+But I was wrong. In a roundabout sense, I guess I didnt lose the dream completely. Just not in the form I expected it would be :)
+
+Originally, the game was going to have 3 chapters, each set in a different era with its own OS. You'd spend the game chatting with your best friend as the two of you grew up. At first, you're kids on Windows XP, discovering the PC for the first time. Everything is bright, shiny, and full of wonder, and you talk over an AIM style messenger about how cool computers are. Then you're on Windows 7, and now you're in high school, chatting on a social media site akin to Facebook and dreaming of becoming software engineers. Everything looks clean, glassy, and utopian, but your friend is struggling with their grades, and their dad is never home because of his big tech job. In the final chapter, on Windows 11, you've both graduated into the modern job market. The desktop is flat and lifeless, everything is stuffed with ads and slop, your friend can't find work, and their dad just got laid off.
+
+Your interactions with your friend along the way would shape how they saw the world, and whether your friendship survived it. There weren't going to be strictly \"good\" or \"bad\" endings, just a spectrum, where you'd decide for yourself if you did right by them. It was meant to be a story about friendship, the fall of tech optimism, and whether or not hope can endure in these trying times.
+
+So the game was originally going to be largely narrative based, and I had most of the main beats written down. But I couldn't quite figure out how to convey it all through the medium of a video game. I like to think I'm decent at writing character dialogue, but I struggle with consistency, and with developing threads to a natural conclusion. I'm by no means a story writer, and I was hoping to build those skills through this project.
+
+I later narrowed my scope to a tech demo, to explore the mechanics and features that would sit alongside the story. That then expanded massively into what basically amounts to a full-on OS simulator, almost completely removed from any mention of a story. It is what you see in front of you now :D
+
+At this stage, I am beyond satisfied with the current state of this tech demo, and a lot has happened since I started. I got my first full-time job, rekindled some old friendships, watched some missiles explode like fireworks, adopted two kittens, and finished this game, for now. Despite some of the crazy stuff happening internationally, I'm feeling a lot better on a personal note, and this project is a large part of why. I haven't always been consistent in working on it, or in making proper git commits, but it kept me going in a way I can't be grateful enough for.
+
+I'm happy that I actually finished, but I can't escape this sense of dread, or grief, not really sure what to call it TBH. If I had to put it into words, it's like this project helped me cope with the stresses of this year, even when I was no longer high on nostalgia.
+
+I've said this many times before, but I've always viewed game dev as an art form. So this project is both an exercise of my technical skills and my own form of creative expression. That friction you get when you're trying to figure out how something works, and the challenges involved in learning it, is something I enjoy GREATLY. Game dev or otherwise, I'll never understand those who'd rather take the easy way out for a quick buck, unless they're only motivated by superficial stuff like money and clout.
+
+But if you're doing something for fun, and want to make the most of your time, I really want to emphasize that working through a problem earnestly makes a difference. The satisfaction you get from that is unlike anything else, and no one can take it away from you, because it was all you. It makes you feel powerful, almost invincible in that moment. Those little moments are what pushed me through, and let me make this short experience for you to enjoy.
+
+I hope you had fun, and I hope you have a good day today.
+
+Goodbye for now :)
+- Zenko"
 
 [node name="customMemeFolder" parent="AppManager" unique_id=234709906 instance=ExtResource("44_nbjts")]
 visible = false
@@ -1554,7 +1704,7 @@ text = "NOT YET IMPLEMENTED"
 layout_mode = 2
 text = "POWER OPTIONS"
 
-[node name="StartMenu" type="PanelContainer" parent="Taskbar/Start" unique_id=1206580004 node_paths=PackedStringArray("userIcon", "userLabel", "browserButton", "musicButton", "wmpButton", "pictureButton", "notesButton", "computerButton", "settingButton", "errorButton", "shutdownButton", "shutdownLabel", "appManager", "startButton")]
+[node name="StartMenu" type="PanelContainer" parent="Taskbar/Start" unique_id=1206580004 node_paths=PackedStringArray("userIcon", "userLabel", "browserButton", "musicButton", "wmpButton", "pictureButton", "notesButton", "computerButton", "settingButton", "errorButton", "favsPanel", "documentsButton", "picturesButton", "folderMusicButton", "videosButton", "shutdownButton", "shutdownLabel", "appManager", "startButton")]
 layout_mode = 1
 offset_top = -276.0
 offset_right = 260.0
@@ -1564,14 +1714,19 @@ theme_type_variation = &"StartMenu"
 script = ExtResource("90_smenu")
 userIcon = NodePath("VBoxContainer/UserMargin/UserInfo/IconContainer/StartIcon")
 userLabel = NodePath("VBoxContainer/UserMargin/UserInfo/Username")
-browserButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/GT")
-musicButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/Music")
-wmpButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/MP")
-pictureButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/Wallpaper")
-notesButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/README")
-computerButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/Computer")
-settingButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/Settings")
-errorButton = NodePath("VBoxContainer/ContentMargin/StartButtonContainer/AllPrograms")
+browserButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/GT")
+musicButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/Music")
+wmpButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/MP")
+pictureButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/Wallpaper")
+notesButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/README")
+computerButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/Computer")
+settingButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/Settings")
+errorButton = NodePath("VBoxContainer/ContentMargin/Columns/StartButtonContainer/AllPrograms")
+favsPanel = NodePath("VBoxContainer/ContentMargin/Columns/Favorites")
+documentsButton = NodePath("VBoxContainer/ContentMargin/Columns/Favorites/Buttons/MyDocuments")
+picturesButton = NodePath("VBoxContainer/ContentMargin/Columns/Favorites/Buttons/MyPictures")
+folderMusicButton = NodePath("VBoxContainer/ContentMargin/Columns/Favorites/Buttons/MyMusic")
+videosButton = NodePath("VBoxContainer/ContentMargin/Columns/Favorites/Buttons/MyVideos")
 shutdownButton = NodePath("VBoxContainer/PowerMargin/ShutdownContainer/Quit")
 shutdownLabel = NodePath("VBoxContainer/PowerMargin/ShutdownContainer/ShutdownLabel")
 appManager = NodePath("../../../AppManager")
@@ -1626,11 +1781,16 @@ theme_override_constants/margin_top = -1
 theme_override_constants/margin_right = 3
 theme_override_constants/margin_bottom = 1
 
-[node name="StartButtonContainer" type="VBoxContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin" unique_id=481455549]
+[node name="Columns" type="HBoxContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin" unique_id=1147512015]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="GT" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1458191777]
+[node name="StartButtonContainer" type="VBoxContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns" unique_id=481455549]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="GT" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=1458191777]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
@@ -1640,7 +1800,7 @@ icon = ExtResource("10_3hbvx")
 alignment = 0
 expand_icon = true
 
-[node name="Music" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1840027113]
+[node name="Music" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=1840027113]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
@@ -1650,7 +1810,7 @@ icon = ExtResource("8_q8j3a")
 alignment = 0
 expand_icon = true
 
-[node name="MP" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=57706374]
+[node name="MP" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=57706374]
 visible = false
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
@@ -1661,7 +1821,7 @@ icon = ExtResource("22_84hbc")
 alignment = 0
 expand_icon = true
 
-[node name="Wallpaper" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1526893041]
+[node name="Wallpaper" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=1526893041]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
@@ -1671,7 +1831,7 @@ icon = ExtResource("16_4nbsr")
 alignment = 0
 expand_icon = true
 
-[node name="README" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=2075000696]
+[node name="README" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=2075000696]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
@@ -1681,7 +1841,7 @@ icon = ExtResource("20_veaf0")
 alignment = 0
 expand_icon = true
 
-[node name="Computer" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1372640581]
+[node name="Computer" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=1372640581]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
@@ -1691,7 +1851,7 @@ icon = ExtResource("21_xbifu")
 alignment = 0
 expand_icon = true
 
-[node name="Settings" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=2029788987]
+[node name="Settings" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=2029788987]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
@@ -1701,13 +1861,62 @@ icon = ExtResource("14_bk1p3")
 alignment = 0
 expand_icon = true
 
-[node name="AllPrograms" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/StartButtonContainer" unique_id=1693027418]
+[node name="AllPrograms" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/StartButtonContainer" unique_id=1693027418]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 focus_mode = 0
 theme_type_variation = &"StartMenuButton"
 text = "All Programs"
 icon = ExtResource("91_errprog")
+alignment = 0
+expand_icon = true
+
+[node name="Favorites" type="PanelContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns" unique_id=1979009624]
+custom_minimum_size = Vector2(136, 0)
+layout_mode = 2
+theme_type_variation = &"StartMenuFavs"
+
+[node name="Buttons" type="VBoxContainer" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/Favorites" unique_id=1223187091]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MyDocuments" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/Favorites/Buttons" unique_id=1062590302]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "My Documents"
+alignment = 0
+expand_icon = true
+
+[node name="MyPictures" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/Favorites/Buttons" unique_id=54565505]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "My Pictures"
+alignment = 0
+expand_icon = true
+
+[node name="MyMusic" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/Favorites/Buttons" unique_id=1198191780]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "My Music"
+alignment = 0
+expand_icon = true
+
+[node name="MyVideos" type="Button" parent="Taskbar/Start/StartMenu/VBoxContainer/ContentMargin/Columns/Favorites/Buttons" unique_id=863095341]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"StartMenuButton"
+text = "My Videos"
 alignment = 0
 expand_icon = true
 
@@ -1763,10 +1972,15 @@ script = ExtResource("37_o8ni1")
 pfp = NodePath("Profile/PFP_Container/profilePicture")
 nameLabel = NodePath("Profile/VBoxContainer/NameLabel")
 
-[node name="XpWelcome" type="Sprite2D" parent="WelcomeScreen" unique_id=1906733484]
-position = Vector2(320, 180)
-scale = Vector2(1, 0.75)
-texture = ExtResource("4_lbhrr")
+[node name="XpBackground" type="TextureRect" parent="WelcomeScreen" unique_id=1517466986]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("76_veukt")
 
 [node name="WelcomeText" type="RichTextLabel" parent="WelcomeScreen" unique_id=1083110451]
 layout_mode = 0
@@ -1839,10 +2053,15 @@ offset_bottom = 360.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="XpWelcome" type="Sprite2D" parent="ShutdownScreen" unique_id=1861651782]
-position = Vector2(320, 180)
-scale = Vector2(1, 0.75)
-texture = ExtResource("4_lbhrr")
+[node name="XpBackground" type="TextureRect" parent="ShutdownScreen" unique_id=1643524249]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("76_veukt")
 
 [node name="WelcomeText" type="RichTextLabel" parent="ShutdownScreen" unique_id=1591993996]
 layout_mode = 0
@@ -2030,6 +2249,7 @@ metadata/_custom_type_script = "uid://bghaddibpt6f1"
 [connection signal="pressed" from="IconManager/DesktopColumns/ErrorApp/ErrorAppBox/AppButton" to="AppManager" method="_on_troll_button_pressed"]
 [connection signal="pressed" from="IconManager/DesktopColumns/MemeFolder/MemeFolderBox/AppButton" to="AppManager" method="_on_meme_button_pressed"]
 [connection signal="pressed" from="IconManager/DesktopColumns/NotesApp/NotesAppBox/AppButton" to="AppManager" method="_on_textFile_button_pressed"]
+[connection signal="pressed" from="IconManager/DesktopColumns/TYApp/NotesAppBox/AppButton" to="AppManager" method="_on_ty_button_pressed"]
 [connection signal="pressed" from="IconManager/DesktopColumns/wmpApp/wmpAppBox/AppButton" to="AppManager" method="_on_wmp_button_pressed"]
 [connection signal="theme_changed" from="AppManager/settingApp" to="AppManager/settingApp" method="_on_theme_changed"]
 [connection signal="close_requested" from="AppManager/settingApp/Window" to="AppManager/settingApp" method="_on_window_close_requested"]

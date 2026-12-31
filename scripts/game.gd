@@ -33,9 +33,15 @@ var shutdownSong : MusicTrack
 @onready var ynWindow = preload("res://scenes/dialogs/customYN.tscn")
 #var currentError : Node
 
+# Screensaver Manager
+var screensaverManager : ScreensaverManager
+@export var Wallpaper : TextureRect
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	globalParameters.gameNode = self
+	if globalParameters.defaultWallpaper:
+		Wallpaper.texture = globalParameters.defaultWallpaper
 	# Connect Signal
 	globalParameters.CloseAppSignal.connect(closeApp)
 	globalParameters.unlockWMP.connect(_on_secret_3_button_pressed)
@@ -62,6 +68,10 @@ func _ready() -> void:
 		Task_Bar.visibility_changed.emit()
 		iconManager.visible = true;
 	WebDirectory.AppManager = appManager
+	screensaverManager = ScreensaverManager.new()
+	screensaverManager.name = "ScreensaverManager"
+	add_child(screensaverManager)
+	checkAllSecrets() # Fixes Secret 4/5 not appearing if log off
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -120,6 +130,16 @@ func _on_untitled_button_pressed() -> void:
 	taskBar._on_power_options_pressed()
 	spawnError()
 
+# If not welcome or Logging on/off or shutting dow.=n.
+func canStartScreensaver() -> bool:
+	if is_instance_valid(welcomeScreen) and welcomeScreen.visible:
+		return false
+	if not Task_Bar.visible:
+		return false
+	if logScreen.visible or shutdownScreen.visible:
+		return false
+	return true
+
 func closeApp(taskApp : String) -> void:
 	appManager.taskBar.closeTask(taskApp)
 
@@ -142,7 +162,7 @@ func spawnYN(msg:String = "YES or No?", title:String = "Untitled", isCool : bool
 	dialogueWindowNode.add_child(d)
 	if dialogueWindowNode.get_children():
 		if dialogueWindowNode.get_child_count() > 1:
-			d.myWindow.position += Vector2i(randi_range(10,40), randi_range(10,40))
+			d.myWindow.position += Vector2(randi_range(10,40), randi_range(10,40))
 	dialogueWindowNode.move_to_front()
 	return d
 
@@ -150,6 +170,7 @@ func _on_secret_2_button_pressed() -> void:
 	if globalParameters.secret2 == false:
 		globalParameters.secret2 = true
 		spawnError("SECRET 2 UNLOCKED!\n Memes Folder Available", globalParameters.errorType.alert)
+		appManager.checkSecret3() # In case the Music Player is already open
 
 func _on_secret_3_button_pressed() -> void:
 	if globalParameters.secret3 == false:
@@ -166,22 +187,50 @@ func _on_secret_5_unlocked() -> void:
 	await get_tree().create_timer(1.0).timeout
 	if not is_inside_tree():
 		return
-	spawnError("SECRET 5 UNLOCKED!\n Something appeared at the end of the rainbow...", globalParameters.errorType.alert)
+	appManager.customMemeFolder.refreshPictures() # Shows the Extras folder
+	var yn = spawnYN("SECRET 5 UNLOCKED!\nSomething appeared at the end of the rainbow...\nTake a look?", "Extra Wallpapers", true)
+	yn.yesPress.connect(appManager.openFolder.bind(FileDirectory.EXTRAS))
 	checkAllSecrets()
 
+func setWallpaper(picture : Texture2D) -> void:
+	globalParameters.defaultWallpaper = picture
+	globalParameters.registerWallpaper(picture) # Secret 5
+	Wallpaper.texture = picture
+
 func allSecretsFound() -> bool:
-	return globalParameters.secret1 and globalParameters.secret2 and globalParameters.secret3 and globalParameters.secret4 and globalParameters.secret5
+	return globalParameters.allSecretsFound()
 
 func checkAllSecrets() -> void:
 	if globalParameters.creditsBool or not allSecretsFound():
 		return
 	globalParameters.creditsBool = true
+	iconManager.tyApp.visible = true
+	unlockFolders()
 	await get_tree().create_timer(10.0).timeout
 	# Prevents popup if player logs out
 	if not is_inside_tree():
 		return
 	var yn = spawnYN("ALL SECRETS UNLOCKED\nWould you like to see the credits?","Game Complete", true)
 	yn.yesPress.connect(beginCredits)
+
+# My Documents, My Pictures, My Music and My Videos
+func unlockFolders() -> void:
+	appManager.NotepadWins.addThankYouNote()
+	appManager.customMemeFolder.updateNavigation()
+	await get_tree().create_timer(3.0).timeout
+	if is_inside_tree():
+		spawnError("ALL SECRETS UNLOCKED!\nAll Folders Unlocked :D", globalParameters.errorType.alert)
+
+# DEBUG: UNLOCK ALL SECRETS.
+func _unhandled_key_input(event : InputEvent) -> void:
+	if OS.is_debug_build() and event.is_pressed() and event.keycode == KEY_F10 and not allSecretsFound():
+		for s in ["secret1", "secret2", "secret3", "secret4", "secret5"]:
+			globalParameters.set(s, true)
+		globalParameters.creditsBool = true
+		iconManager.memeFolder.visible = true
+		iconManager.wmpApp.visible = true
+		iconManager.tyApp.visible = true
+		unlockFolders()
 
 func beginCredits() -> void:
 	#globalParameters.creditsBool = true

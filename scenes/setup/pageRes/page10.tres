@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SetupPage" format=3 uid="uid://b203fvixj84d"]
+
+[ext_resource type="Script" uid="uid://deaiy8tm5g325" path="res://scenes/setup/setupPage.gd" id="1_uxjqw"]
+
+[resource]
+script = ExtResource("1_uxjqw")
+title = "Surf the Web"
+body = "Browse the World Wide Web to learn about your computer.
+
+Might even help you decorate your Desk ;)"
+metadata/_custom_type_script = "uid://deaiy8tm5g325"

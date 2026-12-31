@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SetupPage" format=3 uid="uid://bhrmbw404esko"]
+
+[ext_resource type="Script" uid="uid://deaiy8tm5g325" path="res://scenes/setup/setupPage.gd" id="1_jqhjt"]
+
+[resource]
+script = ExtResource("1_jqhjt")
+title = "Five Little Secrets"
+body = "There are five secrets hidden on this computer. Find them all, and a few new folders may appear.
+
+Stuck? Try the README. Yes, someone finally wrote one worth reading."
+metadata/_custom_type_script = "uid://deaiy8tm5g325"

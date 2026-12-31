@@ -20,10 +20,30 @@
 [ext_resource type="VideoStream" uid="uid://dfj2oofn0fmol" path="res://video/memes/Photograph.ogv" id="18_bclsn"]
 [ext_resource type="Script" uid="uid://bwv74ljx4xnh7" path="res://scripts/handlesCustom.gd" id="19_1rbmf"]
 [ext_resource type="Texture2D" uid="uid://b1h46t7101ipn" path="res://sprites/UI/XP/panels/sys.png" id="19_ekskm"]
+[ext_resource type="PackedScene" uid="uid://oqtloxixj5fo" path="res://scenes/customApps/customSubWindow.tscn" id="21_sssub"]
+[ext_resource type="PackedScene" uid="uid://bnh2u2edq3j87" path="res://scenes/groupBox/groupBox.tscn" id="22_grpbx"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7vdpk"]
 
-[node name="CustomSubWindow" type="Control" unique_id=766435961 node_paths=PackedStringArray("sysinfoLabel", "titleLabel", "imageDisplay", "videoPlayer")]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_08m0y"]
+texture = ExtResource("19_ekskm")
+texture_margin_left = 11.0
+texture_margin_top = 15.0
+texture_margin_right = 14.0
+texture_margin_bottom = 32.0
+region_rect = Rect2(0, 0, 177, 159)
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yi5uq"]
+content_margin_left = 3.0
+content_margin_top = 0.0
+content_margin_right = 3.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9607843, 0.95686275, 0.9411765, 1)
+border_width_bottom = 6
+border_color = Color(0.9607843, 0.95686275, 0.9411765, 1)
+
+[node name="CustomSubWindow" type="Control" unique_id=766435961 node_paths=PackedStringArray("sysinfoLabel", "screensaverPreview", "screensaverSelect", "screensaverSettingsButton", "screensaverPreviewButton", "screensaverWait", "settingsWindowNode", "titleLabel", "imageDisplay", "videoPlayer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,6 +62,12 @@ myPCInfo = "System:
 Registered to:
         PLAYERNAME"
 sysinfoLabel = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/General/HBoxContainer/SystemInfo")
+screensaverPreview = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/AspectRatioContainer/PreviewContainer")
+screensaverSelect = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup/Frame/Content/Primary/OptionButton")
+screensaverSettingsButton = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup/Frame/Content/Primary/Settings")
+screensaverPreviewButton = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup/Frame/Content/Primary/Preview")
+screensaverWait = NodePath("WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup/Frame/Content/Secondary/SpinBox")
+settingsWindowNode = NodePath("ScreensaverSettings")
 title = "My Computer"
 isSubWindow = true
 titleLabel = NodePath("WindowContainer/Layout/TitleBarContainer/MarginContainer/TitleBar/TitleLabel")
@@ -49,7 +75,7 @@ imageDisplay = NodePath("WindowContainer/Layout/PanelMargin/Panel/ImageDisplay")
 videoPlayer = NodePath("WindowContainer/Layout/PanelMargin/Panel/VideoPlayer")
 
 [node name="WindowContainer" type="Control" parent="." unique_id=608076780]
-custom_minimum_size = Vector2(340, 240)
+custom_minimum_size = Vector2(340, 320)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -244,6 +270,73 @@ text = "System:
 Registered to:
         PlayerName"
 
+[node name="Screen Saver" type="MarginContainer" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer" unique_id=344664726]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="HBoxContainer" type="VBoxContainer" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver" unique_id=927488515]
+layout_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer" unique_id=1830291885]
+layout_mode = 2
+ratio = 1.1132
+
+[node name="PreviewContainer" type="PanelContainer" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/AspectRatioContainer" unique_id=2065789110]
+custom_minimum_size = Vector2(177, 159)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_08m0y")
+
+[node name="ScreenSaverGroup" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer" unique_id=1530712204 instance=ExtResource("22_grpbx")]
+layout_mode = 2
+title = "Screen saver"
+title_background = Color(0.9607843, 0.95686275, 0.9411765, 1)
+
+[node name="Primary" type="HBoxContainer" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup/Frame/Content" parent_id_path=PackedInt32Array(1530712204, 2099260457) index="0" unique_id=1530712205]
+layout_mode = 2
+
+[node name="OptionButton" type="OptionButton" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup/Frame/Content/Primary" unique_id=1530712206]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 1
+popup/item_0/text = "(None)"
+popup/item_0/id = 0
+
+[node name="Settings" type="Button" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup/Frame/Content/Primary" unique_id=1530712207]
+layout_mode = 2
+text = "Settings"
+
+[node name="Preview" type="Button" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup/Frame/Content/Primary" unique_id=1530712208]
+layout_mode = 2
+text = "Preview"
+
+[node name="Secondary" type="HBoxContainer" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup/Frame/Content" parent_id_path=PackedInt32Array(1530712204, 2099260457) index="1" unique_id=1530712209]
+layout_mode = 2
+
+[node name="Wait" type="Label" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup/Frame/Content/Secondary" unique_id=1530712210]
+layout_mode = 2
+text = "Wait"
+
+[node name="SpinBox" type="SpinBox" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup/Frame/Content/Secondary" unique_id=1530712211]
+layout_mode = 2
+size_flags_horizontal = 0
+min_value = 1.0
+max_value = 99.0
+value = 10.0
+rounded = true
+
+[node name="Label" type="Label" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup/Frame/Content/Secondary" unique_id=1530712212]
+layout_mode = 2
+text = "minutes"
+
+[node name="Title" parent="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup/TitleLayer" parent_id_path=PackedInt32Array(1530712204, 1871022547) index="0" unique_id=926229960]
+offset_right = 75.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_yi5uq")
+text = "Screen saver"
+
 [node name="Handles" type="Control" parent="WindowContainer" unique_id=140569596]
 layout_mode = 1
 anchors_preset = 15
@@ -337,6 +430,11 @@ grow_horizontal = 0
 grow_vertical = 0
 mouse_default_cursor_shape = 12
 
+[node name="ScreensaverSettings" parent="." unique_id=1427705113 instance=ExtResource("21_sssub")]
+visible = false
+layout_mode = 1
+title = "Screen Saver Settings"
+
 [connection signal="theme_changed" from="." to="." method="_on_theme_changed"]
 [connection signal="focus_entered" from="WindowContainer" to="." method="_on_window_container_focus_entered"]
 [connection signal="focus_exited" from="WindowContainer" to="." method="_on_window_container_focus_exited"]
@@ -348,3 +446,5 @@ mouse_default_cursor_shape = 12
 [connection signal="button_up" from="WindowContainer/Layout/TitleBarContainer/MarginContainer/TitleBar/RestoreButton" to="." method="_on_restore_button_button_up"]
 [connection signal="button_up" from="WindowContainer/Layout/TitleBarContainer/MarginContainer/TitleBar/CloseButton" to="." method="_on_close_button_button_up"]
 [connection signal="gui_input" from="WindowContainer/Layout/PanelMargin/Panel" to="." method="_on_panel_gui_input"]
+
+[editable path="WindowContainer/Layout/PanelMargin/Panel/MarginContainer/VBoxContainer/TabContainer/Screen Saver/HBoxContainer/ScreenSaverGroup"]

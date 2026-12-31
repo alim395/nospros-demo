@@ -2,22 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bljdv7mfkuqoh"
-path="res://.godot/imported/XP_Welcome.png-19542643650238bf73cd237b2280758a.ctex"
+uid="uid://btskn6s5l5nql"
+path="res://.godot/imported/fit.png-02d36de3275009e603a736ab37dfe1de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/backgrounds/XP_Welcome.png"
-dest_files=["res://.godot/imported/XP_Welcome.png-19542643650238bf73cd237b2280758a.ctex"]
+source_file="res://sprites/photoViewer/fit.png"
+dest_files=["res://.godot/imported/fit.png-02d36de3275009e603a736ab37dfe1de.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
-compress/lossy_quality=0.8
+compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

@@ -42,6 +42,7 @@ var randomIndex : int
 # For Secret 3
 @export var secret3Active : bool = false
 @export var radialVisualizer : Control
+@export var displayButton : BaseButton
 @export var secretSongs : Dictionary[int,String]
 @export_multiline var secretMessages : Array[String]
 var secretFlags : Array[bool]
@@ -53,9 +54,10 @@ func _ready() -> void:
 	# Signals
 	if !MusicManager.is_connected("all_music_finished", _on_all_music_finished):
 		MusicManager.all_music_finished.connect(_on_all_music_finished)
-	
-	if MusicFiles.getAlbumList():
-		updateAlbumList(MusicFiles.getAlbumList())
+	# ONLY FOR DEBUG, Load Music During testing
+	if MusicFiles.getAlbumList().is_empty():
+		await MusicFiles.createAlbumList()
+	updateAlbumList(MusicFiles.getAlbumList())
 	defaultAlbum = albumList[0]
 	currentTrackNum = 0
 	currentAlbumNum = 0
@@ -186,6 +188,23 @@ func updateAlbum() -> void:
 	for t in currentAlbum.tracks:
 		trackOption.add_item(t.name)
 	trackOption.select(0)
+
+# Play a song picked in My Music
+func playFile(albumName : String, trackNum : int) -> void:
+	# The System Music album may have been added while the player was open
+	updateAlbumList(MusicFiles.getAlbumList())
+	for i in range(albumOption.item_count, albumList.size()):
+		albumOption.add_item(albumList[i].name)
+	for i in albumList.size():
+		if albumList[i].name == albumName:
+			currentAlbumNum = i
+	if isPaused:
+		MusicManager.resume_music.emit()
+	albumOption.select(currentAlbumNum)
+	updateAlbum()
+	currentTrackNum = trackNum
+	trackOption.select(trackNum)
+	updateSong()
 
 func updateSong() -> void:
 	if isPaused:
@@ -363,7 +382,15 @@ func updateAlbumList(aL : Array[MusicPlaylist]) -> void:
 	albumList = aL
 
 func activateS3() -> void:
+	# Runs on every click of the Music icon, but should only change the display once
+	if secret3Active:
+		return
 	secret3Active = true
+	displayButton.showVisual(radialVisualizer)
+	# A secret song might already be playing
+	if isPlaying:
+		checkS3Songs(currentTrack.name)
+		checkS3Flags(currentTrack.name)
 
 func checkS3Songs(songName : String) -> void:
 	for s in secretSongs:

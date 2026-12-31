@@ -9,6 +9,7 @@ var defaultVideo : VideoStreamTheora
 
 var currentIndex : int = 0
 var randomArray : Array[int]
+var isFirst : bool = true
 
 #signal trollButtonPress
 
@@ -32,10 +33,7 @@ func openWindow(isRandom : bool = true, vidSrc : VideoStream = defaultVideo) -> 
 	#MusicManager.stop_music.emit()
 	if isRandom:
 		if randomArray.is_empty() || currentIndex == randomArray.size():
-			currentIndex = 0
-			randomArray.assign(range(trollVideos.size()))
-			randomArray.shuffle()
-			print(randomArray)
+			fillBag()
 		var vIndex = randomArray[currentIndex]
 		currentIndex += 1
 		if vIndex == 4:
@@ -47,6 +45,19 @@ func openWindow(isRandom : bool = true, vidSrc : VideoStream = defaultVideo) -> 
 		videoPlayer.stream = vidSrc
 	videoPlayer.play()
 	_on_window_container_focus_entered()
+
+func fillBag() -> void:
+	var lastVideo : int = -1 if randomArray.is_empty() else randomArray.back()
+	currentIndex = 0
+	randomArray.assign(range(trollVideos.size()))
+	randomArray.shuffle()
+	if isFirst:
+		isFirst = false
+		randomArray.erase(0)
+		randomArray.push_front(0)
+	elif randomArray[0] == lastVideo:
+		randomArray.push_back(randomArray.pop_front())
+	print(randomArray)
 
 func _on_close_button_button_up() -> void:
 	super._on_close_button_button_up()
@@ -84,3 +95,7 @@ func _on_secret_2_button_pressed() -> void:
 		#emit_signal("trollButtonPress")
 	else:
 		print("CANT TROLL RN MOFO")
+
+
+func _on_video_player_finished() -> void:
+	closeWindow()

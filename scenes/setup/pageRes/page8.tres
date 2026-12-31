@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SetupPage" format=3 uid="uid://ft3oglgohotk"]
+
+[ext_resource type="Script" uid="uid://deaiy8tm5g325" path="res://scenes/setup/setupPage.gd" id="1_8itka"]
+
+[resource]
+script = ExtResource("1_8itka")
+title = "A Nostalgiac Peak into the past"
+body = "A taste of the past from a warm lens.
+
+Explore the game to find everything we remembered, and a few things we made up."
+metadata/_custom_type_script = "uid://deaiy8tm5g325"

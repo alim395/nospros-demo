@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cjueqlb4kpexg"]
+
+[ext_resource type="Texture2D" uid="uid://dxsjvb8thtfc5" path="res://scenes/webPages/webGIFs/rip/rip_000.png" id="1_5t7ox"]
+[ext_resource type="Texture2D" uid="uid://cgcvdxywx012g" path="res://scenes/webPages/webGIFs/rip/rip_001.png" id="2_fsopx"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5t7ox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_fsopx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]

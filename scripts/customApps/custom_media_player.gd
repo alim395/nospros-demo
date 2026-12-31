@@ -68,6 +68,7 @@ func _ready() -> void:
 	if fullscreenButton:
 		fullscreenButton.toggle_mode = true
 		fullscreenButton.toggled.connect(setFullscreen)
+		fullscreenButton.disabled = true # Enabled once a video plays
 	# Double-click the video to enter fullscreen
 	videoPlayer.gui_input.connect(_on_video_gui_input)
 
@@ -151,6 +152,8 @@ func _on_play_button_button_up() -> void:
 	
 	pauseButton.disabled = false
 	stopButton.disabled = false
+	if fullscreenButton:
+		fullscreenButton.disabled = false
 
 func _on_pause_button_button_up() -> void:
 	videoPlayer.paused = true
@@ -169,6 +172,10 @@ func _on_stop_button_button_up() -> void:
 	stopButton.disabled = true
 	pauseButton.disabled = true
 	playButton.disabled = false
+	if fullscreenButton:
+		fullscreenButton.disabled = true
+	if isFullscreen:
+		setFullscreen(false)
 
 func _on_mute_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
@@ -190,6 +197,9 @@ func updateProgramIcon() -> void:
 
 func setFullscreen(on : bool) -> void:
 	if on == isFullscreen:
+		return
+	# Also blocks double-clicking a stopped video
+	if on and fullscreenButton and fullscreenButton.disabled:
 		return
 	isFullscreen = on
 	if fullscreenButton:

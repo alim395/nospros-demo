@@ -1,7 +1,28 @@
 [gd_scene format=3 uid="uid://cf2l1t7spb5bd"]
 
-[ext_resource type="Texture2D" uid="uid://bljdv7mfkuqoh" path="res://sprites/backgrounds/XP_Welcome.png" id="1_e04e5"]
 [ext_resource type="Script" uid="uid://cn3mg30j35m3d" path="res://scripts/load_start_xp.gd" id="1_i0c2x"]
+[ext_resource type="Texture2D" uid="uid://brqdka47u2jkn" path="res://sprites/backgrounds/XP_Setup.png" id="2_i0c2x"]
+[ext_resource type="Texture2D" uid="uid://bktl207l7j7pp" path="res://sprites/setup/step_active.png" id="3_active"]
+[ext_resource type="Texture2D" uid="uid://dfd5a2ea0jpy8" path="res://sprites/setup/step_pending.png" id="4_pending"]
+[ext_resource type="LabelSettings" path="res://themes/setup/stepActive.tres" id="5_active"]
+[ext_resource type="LabelSettings" path="res://themes/setup/stepPending.tres" id="6_pending"]
+[ext_resource type="Script" uid="uid://c83ymg11r2rlf" path="res://scripts/setup_squares.gd" id="7_squares"]
+[ext_resource type="Script" uid="uid://baq00whlsilp2" path="res://scenes/setup/pages.gd" id="8_gcytq"]
+[ext_resource type="FontFile" uid="uid://dnq1b7g5qfkfb" path="res://fonts/tahoma8.otf" id="8_regular"]
+[ext_resource type="FontFile" uid="uid://dx8bumt1hb7f7" path="res://fonts/tahomabd.ttf" id="9_bold"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bar"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.039, 0.604, 0.039, 1)
 
 [node name="LoadStartXp" type="Control" unique_id=431630044]
 layout_mode = 3
@@ -17,38 +38,196 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = 120.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1, 0.75)
-texture = ExtResource("1_e04e5")
+mouse_filter = 2
+texture = ExtResource("2_i0c2x")
+
+[node name="Steps" type="VBoxContainer" parent="." unique_id=1750200009]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 48.0
+offset_right = 172.0
+offset_bottom = 224.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Step1" type="HBoxContainer" parent="Steps" unique_id=766667086]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Bullet" type="TextureRect" parent="Steps/Step1" unique_id=1910332227]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("3_active")
+
+[node name="Label" type="Label" parent="Steps/Step1" unique_id=162664951]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "Collecting
+information"
+label_settings = ExtResource("5_active")
+
+[node name="Step2" type="HBoxContainer" parent="Steps" unique_id=222524002]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Bullet" type="TextureRect" parent="Steps/Step2" unique_id=1783356417]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4_pending")
+
+[node name="Label" type="Label" parent="Steps/Step2" unique_id=1644155994]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "Dynamic
+Update"
+label_settings = ExtResource("6_pending")
+
+[node name="Step3" type="HBoxContainer" parent="Steps" unique_id=2098889259]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Bullet" type="TextureRect" parent="Steps/Step3" unique_id=1834309805]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4_pending")
+
+[node name="Label" type="Label" parent="Steps/Step3" unique_id=792053082]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "Preparing
+installation"
+label_settings = ExtResource("6_pending")
+
+[node name="Step4" type="HBoxContainer" parent="Steps" unique_id=7896187]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Bullet" type="TextureRect" parent="Steps/Step4" unique_id=45985980]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4_pending")
+
+[node name="Label" type="Label" parent="Steps/Step4" unique_id=91561071]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "Installing"
+label_settings = ExtResource("6_pending")
+
+[node name="Step5" type="HBoxContainer" parent="Steps" unique_id=1193439907]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Bullet" type="TextureRect" parent="Steps/Step5" unique_id=2118354623]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4_pending")
+
+[node name="Label" type="Label" parent="Steps/Step5" unique_id=1741338215]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "Finalizing
+installation"
+label_settings = ExtResource("6_pending")
+
+[node name="BarFrame" type="Panel" parent="." unique_id=917867439]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 290.0
+offset_right = 154.0
+offset_bottom = 304.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=470299913]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -256.0
-offset_top = -24.0
-offset_right = 256.0
-offset_bottom = 24.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_left = 28.0
+offset_top = 292.0
+offset_right = 152.0
+offset_bottom = 302.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_bar")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+show_percentage = false
 
 [node name="StatusLabel" type="Label" parent="." unique_id=1100718151]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -260.0
-offset_top = 38.0
-offset_right = 260.0
-offset_bottom = 61.0
-grow_horizontal = 2
-grow_vertical = 2
+custom_minimum_size = Vector2(146, 56)
+layout_mode = 0
+offset_left = 26.0
+offset_top = 230.0
+offset_right = 172.0
+offset_bottom = 286.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("8_regular")
+theme_override_font_sizes/font_size = 16
 text = "STATUS LABEL"
-horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 2
+
+[node name="Pages" type="VBoxContainer" parent="." unique_id=382866185]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 48.0
+offset_right = 560.0
+offset_bottom = 312.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+script = ExtResource("8_gcytq")
+
+[node name="Title" type="Label" parent="Pages" unique_id=1447760750]
+custom_minimum_size = Vector2(344, 23)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.101960786, 0.21176471, 0.53333336, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("9_bold")
+theme_override_font_sizes/font_size = 18
+text = "Page title goes here"
+autowrap_mode = 2
+
+[node name="Body" type="Label" parent="Pages" unique_id=582404389]
+custom_minimum_size = Vector2(344, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/line_spacing = 1
+theme_override_fonts/font = ExtResource("8_regular")
+theme_override_font_sizes/font_size = 16
+text = "First paragraph of the page. This placeholder shows how a longer line wraps inside the page area.
+
+Second paragraph. Leave an empty line between paragraphs."
+autowrap_mode = 2
+
+[node name="Timer" type="Timer" parent="Pages" unique_id=405590544]
+wait_time = 9.0
+
+[node name="Squares" type="Control" parent="." unique_id=1175529664]
+anchors_preset = 0
+offset_left = 552.0
+offset_top = 338.0
+offset_right = 615.0
+offset_bottom = 345.0
+mouse_filter = 2
+script = ExtResource("7_squares")

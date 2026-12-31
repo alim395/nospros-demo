@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SetupPage" format=3 uid="uid://dlsalfho3vl4u"]
+
+[ext_resource type="Script" uid="uid://deaiy8tm5g325" path="res://scenes/setup/setupPage.gd" id="1_yqtc1"]
+
+[resource]
+script = ExtResource("1_yqtc1")
+title = "Make It Yours"
+body = "Change your theme and icon style in Settings, then pick a new background in Wallpapers.
+
+Spend an hour on this and call it productivity."
+metadata/_custom_type_script = "uid://deaiy8tm5g325"

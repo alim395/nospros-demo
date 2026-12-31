@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/file_button.gd" id="1"]
+[ext_resource type="Texture2D" path="res://sprites/explorer/file_jpg.png" id="2"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[node name="FileButton" type="Button" node_paths=PackedStringArray("fileIcon", "nameLabel", "detailLabel", "typeLabel")]
+clip_contents = true
+custom_minimum_size = Vector2(128, 44)
+focus_mode = 0
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/pressed = SubResource("empty")
+theme_override_styles/hover = SubResource("empty")
+theme_override_styles/hover_pressed = SubResource("empty")
+theme_override_styles/disabled = SubResource("empty")
+script = ExtResource("1")
+fileIcon = NodePath("Row/Icon")
+nameLabel = NodePath("Row/Info/FileName")
+detailLabel = NodePath("Row/Info/Detail")
+typeLabel = NodePath("Row/Info/Type")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="Row"]
+texture_filter = 4
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="Row"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="FileName" type="Label" parent="Row/Info"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "picture.jpg"
+
+[node name="Detail" type="Label" parent="Row/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+text = "640 x 480"
+
+[node name="Type" type="Label" parent="Row/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+text = "JPEG Image"

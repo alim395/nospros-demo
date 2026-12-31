@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cb0lj145achmt"]
 
 [ext_resource type="Script" uid="uid://ddf2u76pxmdy2" path="res://scripts/options.gd" id="1_1sggn"]
-[ext_resource type="Texture2D" uid="uid://bljdv7mfkuqoh" path="res://sprites/backgrounds/XP_Welcome.png" id="1_c2u1v"]
 [ext_resource type="Script" uid="uid://dnas3f24bagh0" path="res://scripts/setting_screen.gd" id="2_kv8mn"]
+[ext_resource type="Texture2D" uid="uid://81wkg45o4cm3" path="res://sprites/backgrounds/XP_Panel00.png" id="2_o7i7e"]
 [ext_resource type="Shader" uid="uid://dfq0esfuvf8kp" path="res://shaders/GaussianBlur.gdshader" id="3_1sggn"]
 [ext_resource type="Script" uid="uid://bghaddibpt6f1" path="res://addons/crt/crt.gd" id="4_e6vpq"]
 [ext_resource type="Script" uid="uid://b4xe2sthx85xq" path="res://scripts/preview.gd" id="4_o7i7e"]
@@ -20,9 +20,16 @@ shader_parameter/blur_strength = 1.0
 [node name="Options" type="Node2D" unique_id=1547786111]
 script = ExtResource("1_1sggn")
 
-[node name="XpWelcome" type="Sprite2D" parent="." unique_id=1793706626]
-position = Vector2(320, 180)
-texture = ExtResource("1_c2u1v")
+[node name="TextureRect" type="TextureRect" parent="." unique_id=917630675]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -44.0
+offset_right = 640.0
+offset_bottom = 406.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_o7i7e")
 
 [node name="settingScreen" type="Control" parent="." unique_id=856882762 node_paths=PackedStringArray("softBlur", "highFidelity", "crtFilter", "fullScreen", "masterVol", "musicVol", "sfxVol")]
 layout_mode = 3

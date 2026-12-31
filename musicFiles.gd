@@ -7,6 +7,10 @@ var albumPath : String = "res://audio/music/Albums/"
 var albumList : Array[MusicPlaylist]
 var albumsLoaded : bool = false
 
+# Cache for Album Covers
+const COVER_MAX_PX : int = 512
+var coverCache : Dictionary = {}
+
 #@export var imageDataString : String
 #var file = null
 
@@ -84,19 +88,31 @@ func createAlbumList() -> void:
 					if tags.has("tracknumber"):
 						mTrack.trackNum = tags["tracknumber"]
 					if tags.has("metadata_block_picture"):
-						# Remove image/jpeg header
-						var imageIndex : int = tags["metadata_block_picture"].find("/9j/")
-						#var imageHeader : String = tags["metadata_block_picture"].left(imageIndex)
-						var cleanString : String = tags["metadata_block_picture"].right(-imageIndex)
-						var imageCover : Image = Image.new()
-						var imageRaw : PackedByteArray = Marshalls.base64_to_raw(cleanString)
-							#print(imageHeader)
-						var error = imageCover.load_jpg_from_buffer(imageRaw)
-						if error != OK:
-							push_error("FAILED TO LOAD IMAGE FROM BUFFER")
+						var coverKey : String = tags["metadata_block_picture"].md5_text()
+						if coverCache.has(coverKey):
+							# Same image as an earlier track: reuse its texture
+							mTrack.coverArt = coverCache[coverKey]
 						else:
-							mTrack.coverArt = ImageTexture.create_from_image(imageCover)
-							#print(mTrack.name + ": Cover ART FOUND")
+							# Remove image/jpeg header
+							var imageIndex : int = tags["metadata_block_picture"].find("/9j/")
+							#var imageHeader : String = tags["metadata_block_picture"].left(imageIndex)
+							var cleanString : String = tags["metadata_block_picture"].right(-imageIndex)
+							var imageCover : Image = Image.new()
+							var imageRaw : PackedByteArray = Marshalls.base64_to_raw(cleanString)
+								#print(imageHeader)
+							var error = imageCover.load_jpg_from_buffer(imageRaw)
+							if error != OK:
+								push_error("FAILED TO LOAD IMAGE FROM BUFFER")
+							else:
+								# Downscale large covers (a 1200px cover is ~5.8MB uncompressed)
+								var longest : int = maxi(imageCover.get_width(), imageCover.get_height())
+								if longest > COVER_MAX_PX:
+									var factor : float = float(COVER_MAX_PX) / longest
+									imageCover.resize(maxi(1, roundi(imageCover.get_width() * factor)), maxi(1, roundi(imageCover.get_height() * factor)), Image.INTERPOLATE_LANCZOS)
+								var coverTexture : ImageTexture = ImageTexture.create_from_image(imageCover)
+								coverCache[coverKey] = coverTexture
+								mTrack.coverArt = coverTexture
+								#print(mTrack.name + ": Cover ART FOUND")
 					#print(t)
 					albumTracks.append(mTrack)
 					doneTracks += 1
@@ -109,4 +125,28 @@ func createAlbumList() -> void:
 		albumList = aL
 
 func getAlbumList() -> Array[MusicPlaylist]:
+	if globalParameters.allSecretsFound():
+		addSystemMusic()
 	return albumList
+
+# Bonus album with the game's own startup, background and ending music
+const SYSTEM_ALBUM : String = "System Music"
+const SYSTEM_PATH : String = "res://audio/music/OS/"
+func addSystemMusic() -> void:
+	for a in albumList:
+		if a.name == SYSTEM_ALBUM:
+			return
+	var album : MusicPlaylist = MusicPlaylist.new()
+	album.name = SYSTEM_ALBUM
+	for folder in ResourceLoader.list_directory(SYSTEM_PATH):
+		if not folder.contains("/"):
+			continue
+		for t in ResourceLoader.list_directory(SYSTEM_PATH + folder):
+			if not t.contains(".ogg"):
+				continue
+			var mTrack : MusicTrack = MusicTrack.new()
+			mTrack.track = ResourceLoader.load(SYSTEM_PATH + folder + t)
+			mTrack.name = t.get_basename()
+			mTrack.artist = "System"
+			album.tracks.append(mTrack)
+	albumList.append(album)

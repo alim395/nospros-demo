@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SetupPage" format=3 uid="uid://c7r5rak7e4hfv"]
+
+[ext_resource type="Script" uid="uid://deaiy8tm5g325" path="res://scenes/setup/setupPage.gd" id="1_bq6yp"]
+
+[resource]
+script = ExtResource("1_bq6yp")
+title = "Embrace the Memes"
+body = "Have fun getting trolled on occasion.
+
+Pepe sure does love a laugh XD"
+metadata/_custom_type_script = "uid://deaiy8tm5g325"

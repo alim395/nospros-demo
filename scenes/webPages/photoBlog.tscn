@@ -188,7 +188,7 @@ theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
 text = "[b]BONUS:[/b] [url=download:Photo_Archive][rainbow freq=0.5 sat=0.8 val=0.8]Over the Rainbow[/rainbow][/url]"
 fit_content = true
-metadata/requiresSecret = "secret5"
+metadata/requiresSecret = "RETIRED"
 
 [node name="bodyText3" type="RichTextLabel" parent="ScrollContainer/MarginContainer/webPageContainer/webPanel/MarginContainer/VBoxContainer" unique_id=1675607206]
 custom_minimum_size = Vector2(300, 0)

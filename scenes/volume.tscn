@@ -3,14 +3,10 @@
 [ext_resource type="Script" uid="uid://ff2m73ec4hcg" path="res://scripts/volume.gd" id="1_8ty1d"]
 [ext_resource type="Theme" uid="uid://diofr3kthuaw" path="res://themes/eXP/eXP_Luna.tres" id="1_bml30"]
 [ext_resource type="StyleBox" uid="uid://qjkyaffojyep" path="res://themes/eXP/styles/custom/statusbar/StatusBorder_First.tres" id="2_wvjlw"]
-[ext_resource type="Texture2D" uid="uid://wn6nt17n6fj2" path="res://themes/eXP/styles/custom/slider_alt/slider-horz-scale.png" id="3_7oq1j"]
 [ext_resource type="StyleBox" uid="uid://du0hynwy7v360" path="res://themes/eXP/styles/custom/statusbar/StatusbarPanelBorder.tres" id="3_mch7p"]
 [ext_resource type="StyleBox" uid="uid://nmfxlw37mbif" path="res://themes/eXP/styles/custom/panelContainer_1.tres" id="3_yduor"]
-[ext_resource type="Texture2D" uid="uid://bmaaeu5lysxqi" path="res://themes/eXP/styles/custom/slider_alt/slider-horz-scale-hover.png" id="4_mch7p"]
 [ext_resource type="Texture2D" uid="uid://57sdfc3e2dia" path="res://sprites/UI/XP/panels/Sound (left) (small).png" id="4_wv35w"]
-[ext_resource type="Texture2D" uid="uid://dt4njyt18d6ic" path="res://themes/eXP/styles/custom/slider_alt/slider-horz-scale-disabled.png" id="5_gocru"]
 [ext_resource type="Texture2D" uid="uid://dg2yqdxt70kee" path="res://sprites/UI/XP/panels/Sound (right) (small).png" id="8_1ohds"]
-[ext_resource type="StyleBox" uid="uid://dea58gi66rjws" path="res://themes/eXP/styles/custom/range/Vslider_Simple.tres" id="9_1ohds"]
 [ext_resource type="StyleBox" uid="uid://b5duolq4gnb61" path="res://themes/eXP/styles/custom/panelContainer_2.tres" id="10_hjk02"]
 [ext_resource type="StyleBox" uid="uid://dbfg8c65ul42t" path="res://themes/eXP/styles/custom/statusbar/StatusBorder_Last.tres" id="13_yduor"]
 [ext_resource type="AudioStream" uid="uid://fn41kq21gnjv" path="res://audio/sfx/Ding.ogg" id="14_fqi84"]
@@ -23,21 +19,6 @@
 bg_color = Color(0.9254902, 0.9137255, 0.84705883, 1)
 border_width_bottom = 2
 border_blend = true
-
-[sub_resource type="Gradient" id="Gradient_1ohds"]
-colors = PackedColorArray(0.5019608, 0.5019608, 0.5019608, 1, 0.5019608, 0.5019608, 0.5019608, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_lhf5r"]
-gradient = SubResource("Gradient_1ohds")
-width = 1
-height = 3
-
-[sub_resource type="Gradient" id="Gradient_d5iur"]
-colors = PackedColorArray(0.5019608, 0.5019608, 0.5019608, 1, 0.5019608, 0.5019608, 0.5019608, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_fqi84"]
-gradient = SubResource("Gradient_d5iur")
-width = 3
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7oq1j"]
 
@@ -161,11 +142,7 @@ expand_mode = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_constants/tick_offset = 11
-theme_override_icons/grabber = ExtResource("3_7oq1j")
-theme_override_icons/grabber_highlight = ExtResource("4_mch7p")
-theme_override_icons/grabber_disabled = ExtResource("5_gocru")
-theme_override_icons/tick = SubResource("GradientTexture2D_lhf5r")
+theme_type_variation = &"HSliderScale"
 min_value = -1.0
 max_value = 1.0
 step = 0.01
@@ -191,9 +168,7 @@ size_flags_vertical = 3
 [node name="VolSlider" type="VSlider" parent="Window/Panel/VBoxContainer/BodyContainer/Master/MarginContainer/VBoxContainer/VolumeContainer" unique_id=1628442937]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/tick_offset = 11
-theme_override_icons/tick = SubResource("GradientTexture1D_fqi84")
-theme_override_styles/slider = ExtResource("9_1ohds")
+theme_type_variation = &"VSliderScale"
 max_value = 1.0
 step = 0.001
 value = 1.0
@@ -269,11 +244,7 @@ expand_mode = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_constants/tick_offset = 11
-theme_override_icons/grabber = ExtResource("3_7oq1j")
-theme_override_icons/grabber_highlight = ExtResource("4_mch7p")
-theme_override_icons/grabber_disabled = ExtResource("5_gocru")
-theme_override_icons/tick = SubResource("GradientTexture2D_lhf5r")
+theme_type_variation = &"HSliderScale"
 min_value = -1.0
 max_value = 1.0
 step = 0.01
@@ -299,9 +270,7 @@ size_flags_vertical = 3
 [node name="VolSlider" type="VSlider" parent="Window/Panel/VBoxContainer/BodyContainer/Others/MarginContainer/HBoxContainer/MusicContainer/PanelContainer2/VBoxContainer/VolumeContainer" unique_id=239706602]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/tick_offset = 11
-theme_override_icons/tick = SubResource("GradientTexture1D_fqi84")
-theme_override_styles/slider = ExtResource("9_1ohds")
+theme_type_variation = &"VSliderScale"
 max_value = 1.0
 step = 0.001
 value = 1.0
@@ -358,11 +327,7 @@ expand_mode = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_constants/tick_offset = 11
-theme_override_icons/grabber = ExtResource("3_7oq1j")
-theme_override_icons/grabber_highlight = ExtResource("4_mch7p")
-theme_override_icons/grabber_disabled = ExtResource("5_gocru")
-theme_override_icons/tick = SubResource("GradientTexture2D_lhf5r")
+theme_type_variation = &"HSliderScale"
 min_value = -1.0
 max_value = 1.0
 step = 0.01
@@ -388,9 +353,7 @@ size_flags_vertical = 3
 [node name="VolSlider" type="VSlider" parent="Window/Panel/VBoxContainer/BodyContainer/Others/MarginContainer/HBoxContainer/SFXContainer/PanelContainer2/VBoxContainer/VolumeContainer" unique_id=1576393446]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/tick_offset = 11
-theme_override_icons/tick = SubResource("GradientTexture1D_fqi84")
-theme_override_styles/slider = ExtResource("9_1ohds")
+theme_type_variation = &"VSliderScale"
 max_value = 1.0
 step = 0.001
 value = 1.0

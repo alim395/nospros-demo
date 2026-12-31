@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://c7pbugsh5ew6t"]
 
 [ext_resource type="Script" uid="uid://bcftsay7b1tfs" path="res://scripts/main.gd" id="1_o5qli"]
-[ext_resource type="Texture2D" uid="uid://bljdv7mfkuqoh" path="res://sprites/backgrounds/XP_Welcome.png" id="2_0wfyh"]
 [ext_resource type="Resource" uid="uid://bmi65rld62jqb" path="res://MMSongs/XPIntro.tres" id="2_tipki"]
 [ext_resource type="Texture2D" uid="uid://dlb1jtlx1wgjj" path="res://sprites/userIcons/chess.jpg" id="4_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://bsvmx2fbyra7a" path="res://sprites/buttons/Settings.png" id="4_eb6dy"]
 [ext_resource type="Script" uid="uid://djbdchum132fo" path="res://scripts/dialogs/user_form.gd" id="4_jkv2x"]
 [ext_resource type="FontFile" uid="uid://dt08s88mopq3p" path="res://fonts/tahoma.ttf" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://81wkg45o4cm3" path="res://sprites/backgrounds/XP_Panel00.png" id="4_qkpxi"]
 [ext_resource type="Texture2D" uid="uid://cdxbew7cfl0kc" path="res://sprites/buttons/Shutdown_Pressed.png" id="5_85g3d"]
 [ext_resource type="Texture2D" uid="uid://dkjvu2x6gon81" path="res://sprites/buttons/Settings_Pressed.png" id="5_trceg"]
 [ext_resource type="Texture2D" uid="uid://b8yd0wr3odftt" path="res://sprites/buttons/Shutdown_Hover.png" id="6_85g3d"]
@@ -55,10 +55,16 @@ script = ExtResource("1_o5qli")
 backgroundSong = ExtResource("2_tipki")
 shutdownButton = NodePath("ButtonManager/PowerContainer/Quit")
 
-[node name="XpWelcome" type="Sprite2D" parent="." unique_id=571113323]
-position = Vector2(320, 180)
-scale = Vector2(1, 0.75)
-texture = ExtResource("2_0wfyh")
+[node name="XpBackground" type="TextureRect" parent="." unique_id=1852004695]
+custom_minimum_size = Vector2(640, 360)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_qkpxi")
 
 [node name="TOP" type="Line2D" parent="." unique_id=1950448590]
 position = Vector2(0, 33.730087)
@@ -162,14 +168,16 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = 275.0
+offset_top = 285.0
 offset_right = 207.0
 offset_bottom = 320.0
 grow_vertical = 0
 
 [node name="Quit" type="TextureButton" parent="ButtonManager/PowerContainer" unique_id=1213161393]
-custom_minimum_size = Vector2(45, 45)
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("7_o6xl0")
 texture_pressed = ExtResource("5_85g3d")
 texture_hover = ExtResource("6_85g3d")
@@ -187,7 +195,6 @@ scroll_active = false
 vertical_alignment = 1
 
 [node name="OptionsContainer" type="HBoxContainer" parent="ButtonManager" unique_id=401670332]
-custom_minimum_size = Vector2(207, 0)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -195,15 +202,17 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 393.0
-offset_top = 275.0
+offset_top = 285.0
 offset_right = 600.0
 offset_bottom = 320.0
 grow_horizontal = 0
 grow_vertical = 0
 
 [node name="Options" type="TextureButton" parent="ButtonManager/OptionsContainer" unique_id=397228892]
-custom_minimum_size = Vector2(45, 45)
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("4_eb6dy")
 texture_pressed = ExtResource("5_trceg")
 texture_hover = ExtResource("6_a8y0u")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SetupPage" format=3 uid="uid://b8tur2dsy3ajq"]
+
+[ext_resource type="Script" uid="uid://deaiy8tm5g325" path="res://scenes/setup/setupPage.gd" id="1_qktk7"]
+
+[resource]
+script = ExtResource("1_qktk7")
+title = "Errors Are a Feature"
+body = "See a red error? Don't panic. Cause another one.
+
+A sensible person would stop before ten."
+metadata/_custom_type_script = "uid://deaiy8tm5g325"

@@ -1,0 +1,40 @@
+Dear [PLAYERNAME],
+
+Whether you're a returning player, or someone new, thank you so much for playing my game! :D
+
+Click "Format" and enable Word Wrap for this one please. It'll be easier to read.
+
+I never imagined I would get this far, to be perfectly frank. I'm usually the type of person to jump between different things, often struggling to commit to anything in the long term. Especially nowadays, when it feels like the whole world is collapsing and trying to kill you. But that's 2026 for you. Praying that 2027 will be better, since New Year's is right around the corner. ;)
+
+There's a lot I want to say, but Notepad isn't the best for long stretches of text. I'd be happy if you could humor me, but I understand if you'd rather not :)
+
+---
+
+I came up with the idea for this project during the summer of 2025, when I was jobless, depressed, and high on nostalgia. I'd made some stuff before this, but this was my first game project that was genuinely personal to me. I had this whole story mocked up, with the player following two kids from the 2000s as they grew up with technology around them. It was a sort of mirror/parallel to my own experiences, and meant to serve as a sort of grieving process, hence the name "Nostalgia Process".
+
+Part of that was grieving a "Lost Future": the memories I was nostalgic for, and the future that technology seemed to promise back then. But on a more meta level, I was also grieving a "Lost Dream". Growing up, I wanted to be a game developer, until I realized that working for a game company would be a terrible idea, since having to make games for money would likely ruin game dev for me. Especially given the horror stories I'd heard around that time from big companies like EA and Ubisoft, where the toxicity even leaked into the games they were making. I did not want to be a part of that.
+
+In fact, the original tagline for this game was "Swan Song for Nostalgia". I thought this would be the last game I'd ever make, and that I'd move on from game dev forever, like I have with most of my other hobbies.
+
+But I was wrong. In a roundabout sense, I guess I didnt lose the dream completely. Just not in the form I expected it would be :)
+
+Originally, the game was going to have 3 chapters, each set in a different era with its own OS. You'd spend the game chatting with your best friend as the two of you grew up. At first, you're kids on Windows XP, discovering the PC for the first time. Everything is bright, shiny, and full of wonder, and you talk over an AIM style messenger about how cool computers are. Then you're on Windows 7, and now you're in high school, chatting on a social media site akin to Facebook and dreaming of becoming software engineers. Everything looks clean, glassy, and utopian, but your friend is struggling with their grades, and their dad is never home because of his big tech job. In the final chapter, on Windows 11, you've both graduated into the modern job market. The desktop is flat and lifeless, everything is stuffed with ads and slop, your friend can't find work, and their dad just got laid off.
+
+Your interactions with your friend along the way would shape how they saw the world, and whether your friendship survived it. There weren't going to be strictly "good" or "bad" endings, just a spectrum, where you'd decide for yourself if you did right by them. It was meant to be a story about friendship, the fall of tech optimism, and whether or not hope can endure in these trying times.
+
+So the game was originally going to be largely narrative based, and I had most of the main beats written down. But I couldn't quite figure out how to convey it all through the medium of a video game. I like to think I'm decent at writing character dialogue, but I struggle with consistency, and with developing threads to a natural conclusion. I'm by no means a story writer, and I was hoping to build those skills through this project.
+
+I later narrowed my scope to a tech demo, to explore the mechanics and features that would sit alongside the story. That then expanded massively into what basically amounts to a full-on OS simulator, almost completely removed from any mention of a story. It is what you see in front of you now :D
+
+At this stage, I am beyond satisfied with the current state of this tech demo, and a lot has happened since I started. I got my first full-time job, rekindled some old friendships, watched some missiles explode like fireworks, adopted two kittens, and finished this game, for now. Despite some of the crazy stuff happening internationally, I'm feeling a lot better on a personal note, and this project is a large part of why. I haven't always been consistent in working on it, or in making proper git commits, but it kept me going in a way I can't be grateful enough for.
+
+I'm happy that I actually finished, but I can't escape this sense of dread, or grief, not really sure what to call it TBH. If I had to put it into words, it's like this project helped me cope with the stresses of this year, even when I was no longer high on nostalgia.
+
+I've said this many times before, but I've always viewed game dev as an art form. So this project is both an exercise of my technical skills and my own form of creative expression. That friction you get when you're trying to figure out how something works, and the challenges involved in learning it, is something I enjoy GREATLY. Game dev or otherwise, I'll never understand those who'd rather take the easy way out for a quick buck, unless they're only motivated by superficial stuff like money and clout.
+
+But if you're doing something for fun, and want to make the most of your time, I really want to emphasize that working through a problem earnestly makes a difference. The satisfaction you get from that is unlike anything else, and no one can take it away from you, because it was all you. It makes you feel powerful, almost invincible in that moment. Those little moments are what pushed me through, and let me make this short experience for you to enjoy.
+
+I hope you had fun, and I hope you have a good day today.
+
+Goodbye for now :)
+- Zenko

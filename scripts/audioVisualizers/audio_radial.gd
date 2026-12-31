@@ -44,6 +44,7 @@ var _jet_timers : PackedFloat32Array
 var _particles : Array = []
 
 # Secret 3
+const SECRET_BRIGHTNESS = 1.5 # Higher makes the hidden text easier to spot
 @export var showSecret : bool   = false
 @export_multiline var secretMessage : String = "" # Should not exceed 32 x 9 Chars
 @export var secretFont : FontFile
@@ -146,7 +147,7 @@ func _draw() -> void:
 	if showSecret and secretMessage != "":
 		var secret_color := Color(1.0, 0.0, 0.0)
 		# Dim ceiling kept low — never reads as intentional at a glance
-		secret_color.a   = clampf(avg_energy, 0.02, 0.75)
+		secret_color.a   = clampf(avg_energy * SECRET_BRIGHTNESS, 0.10, 0.75)
 		#var font : Font = secretFont
 		#var fontSize : int = 8
 		s3Label.add_theme_color_override("font_color", secret_color)

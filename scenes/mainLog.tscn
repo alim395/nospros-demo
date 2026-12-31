@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ysvx6tfrjahy" path="res://scripts/main_log.gd" id="1_b4ej1"]
 [ext_resource type="Resource" uid="uid://dv5ej0sf8dx8v" path="res://MMSongs/XPLogin.tres" id="2_ti1w0"]
 [ext_resource type="Texture2D" uid="uid://kmrc5u8tchu5" path="res://textures/UserTextureXP.tres" id="3_a4nra"]
-[ext_resource type="Texture2D" uid="uid://bljdv7mfkuqoh" path="res://sprites/backgrounds/XP_Welcome.png" id="3_icvme"]
+[ext_resource type="Texture2D" uid="uid://81wkg45o4cm3" path="res://sprites/backgrounds/XP_Panel00.png" id="3_tc1es"]
 [ext_resource type="Texture2D" uid="uid://dlb1jtlx1wgjj" path="res://sprites/userIcons/chess.jpg" id="4_icvme"]
 [ext_resource type="Texture2D" uid="uid://bsvmx2fbyra7a" path="res://sprites/buttons/Settings.png" id="4_ti1w0"]
 [ext_resource type="Texture2D" uid="uid://dkjvu2x6gon81" path="res://sprites/buttons/Settings_Pressed.png" id="5_hin8t"]
@@ -55,10 +55,15 @@ creditsButtonContainer = NodePath("ButtonManager/BottomContainer/CreditsContaine
 softBlur = NodePath("ScreenFilters/BackBufferCopy1")
 crtNode = NodePath("CRT")
 
-[node name="XpWelcome" type="Sprite2D" parent="." unique_id=1687561640]
-position = Vector2(320, 180)
-scale = Vector2(1, 0.75)
-texture = ExtResource("3_icvme")
+[node name="XpWelcome2" type="TextureRect" parent="." unique_id=660753875]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_tc1es")
 
 [node name="TOP" type="Line2D" parent="." unique_id=750515425]
 position = Vector2(0, 33.730087)
@@ -148,24 +153,24 @@ text = "Adjust user Settings"
 scroll_active = false
 
 [node name="BottomContainer" type="HBoxContainer" parent="ButtonManager" unique_id=1400905990]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -44.0
+offset_top = -36.0
 offset_right = 4.0
 grow_horizontal = 2
 grow_vertical = 0
 
 [node name="ShutdownContainer" type="HBoxContainer" parent="ButtonManager/BottomContainer" unique_id=2081276967]
-custom_minimum_size = Vector2(320, 44)
+custom_minimum_size = Vector2(320, 36)
 layout_mode = 2
 size_flags_vertical = 0
 
 [node name="Quit" type="TextureButton" parent="ButtonManager/BottomContainer/ShutdownContainer" unique_id=1028706206]
-custom_minimum_size = Vector2(44, 0)
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 texture_normal = ExtResource("8_tc1es")
 texture_pressed = ExtResource("9_6lklk")
@@ -185,12 +190,12 @@ scroll_active = false
 vertical_alignment = 1
 
 [node name="CreditsContainer" type="HBoxContainer" parent="ButtonManager/BottomContainer" unique_id=1345823302]
-custom_minimum_size = Vector2(320, 44)
+custom_minimum_size = Vector2(320, 36)
 layout_mode = 2
 size_flags_vertical = 0
 
 [node name="Credits" type="TextureButton" parent="ButtonManager/BottomContainer/CreditsContainer" unique_id=1382332367]
-custom_minimum_size = Vector2(44, 0)
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 texture_normal = ExtResource("16_aqspi")
 texture_pressed = ExtResource("17_tc1es")
