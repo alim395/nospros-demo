@@ -9,11 +9,13 @@ extends Control
 @export var textFileButton := TextureButton
 @export var pcButton := TextureButton
 @export var wmpButton := TextureButton
+@export var tyButton := TextureButton
 
 # App Icon Refrences
 @export var errorApp := Control
 @export var memeFolder := Control
 @export var wmpApp := Control
+@export var tyApp := Control
 
 # Icons
 @export var classicIcons : Array[Texture2D]
@@ -39,6 +41,8 @@ func _ready() -> void:
 		memeFolder.visible = true
 	if globalParameters.secret3:
 		wmpApp.visible = true
+	if globalParameters.creditsBool:
+		tyApp.visible = true
 	
 	globalParameters.unlockWMP.connect(_on_secret_3_button_pressed)
 	_on_small_icons_toggled(globalParameters.smallIcons)
@@ -58,6 +62,7 @@ func setButtonClassic() -> void:
 	memeFolderButton.texture_normal = classicIcons[5]
 	globalParameters.icon_dict.set("memes", classicIcons[5])
 	textFileButton.texture_normal = classicIcons[6]
+	tyButton.texture_normal = classicIcons[6]
 	globalParameters.icon_dict.set("notes", classicIcons[6])
 	pcButton.texture_normal = classicIcons[7]
 	globalParameters.icon_dict.set("Computer", classicIcons[7])
@@ -79,6 +84,7 @@ func setButtonY2K() -> void:
 	memeFolderButton.texture_normal = YTKIcons[5]
 	globalParameters.icon_dict.set("memes", YTKIcons[5])
 	textFileButton.texture_normal = YTKIcons[6]
+	tyButton.texture_normal = YTKIcons[6]
 	globalParameters.icon_dict.set("notes", YTKIcons[6])
 	pcButton.texture_normal = YTKIcons[7]
 	globalParameters.icon_dict.set("Computer", YTKIcons[7])

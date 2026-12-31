@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" format=3]
+
+[ext_resource type="FontFile" uid="uid://dx8bumt1hb7f7" path="res://fonts/tahomabd.ttf" id="1_font"]
+
+[resource]
+line_spacing = 0.0
+font = ExtResource("1_font")
+font_size = 11
+font_color = Color(1, 1, 1, 1)

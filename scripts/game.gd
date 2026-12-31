@@ -71,6 +71,7 @@ func _ready() -> void:
 	screensaverManager = ScreensaverManager.new()
 	screensaverManager.name = "ScreensaverManager"
 	add_child(screensaverManager)
+	checkAllSecrets() # Fixes Secret 4/5 not appearing if log off
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -203,6 +204,7 @@ func checkAllSecrets() -> void:
 	if globalParameters.creditsBool or not allSecretsFound():
 		return
 	globalParameters.creditsBool = true
+	iconManager.tyApp.visible = true
 	unlockFolders()
 	await get_tree().create_timer(10.0).timeout
 	# Prevents popup if player logs out
@@ -227,6 +229,7 @@ func _unhandled_key_input(event : InputEvent) -> void:
 		globalParameters.creditsBool = true
 		iconManager.memeFolder.visible = true
 		iconManager.wmpApp.visible = true
+		iconManager.tyApp.visible = true
 		unlockFolders()
 
 func beginCredits() -> void:

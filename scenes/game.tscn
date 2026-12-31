@@ -79,6 +79,7 @@
 [ext_resource type="Texture2D" uid="uid://cei5r47ftc4mp" path="res://sprites/UI/XP/taskbar/Panel/Zune.png" id="55_dku7i"]
 [ext_resource type="Script" uid="uid://dit8ot1adx3r8" path="res://scripts/apps/notepad/notepad_windows.gd" id="59_h5tdf"]
 [ext_resource type="Texture2D" uid="uid://oqu17jxhsyo7" path="res://sprites/UI/XP/taskbar/RoyaleDark.png" id="70_vniw0"]
+[ext_resource type="Texture2D" uid="uid://81wkg45o4cm3" path="res://sprites/backgrounds/XP_Panel00.png" id="76_veukt"]
 [ext_resource type="Texture2D" uid="uid://bv1lttol3h0r3" path="res://sprites/UI/XP/taskbar/Panel/RoyaleDark.png" id="77_lddog"]
 [ext_resource type="Texture2D" uid="uid://b6f5lay58ahsw" path="res://sprites/UI/XP/panels/Volume.png" id="80_8tghg"]
 [ext_resource type="Script" uid="uid://ddvb572cjdwj1" path="res://scripts/volumeSysTray.gd" id="83_473mq"]
@@ -481,7 +482,7 @@ stretch_mode = 6
 one_shot = true
 autostart = true
 
-[node name="IconManager" type="Control" parent="." unique_id=824099501 node_paths=PackedStringArray("browserAppButton", "musicAppButton", "pictureAppButton", "settingAppButton", "errorAppButton", "memeFolderButton", "textFileButton", "pcButton", "wmpButton", "errorApp", "memeFolder", "wmpApp", "desktopColumns")]
+[node name="IconManager" type="Control" parent="." unique_id=824099501 node_paths=PackedStringArray("browserAppButton", "musicAppButton", "pictureAppButton", "settingAppButton", "errorAppButton", "memeFolderButton", "textFileButton", "pcButton", "wmpButton", "tyButton", "errorApp", "memeFolder", "wmpApp", "tyApp", "desktopColumns")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 3
@@ -497,9 +498,11 @@ memeFolderButton = NodePath("DesktopColumns/MemeFolder/MemeFolderBox/AppButton")
 textFileButton = NodePath("DesktopColumns/NotesApp/NotesAppBox/AppButton")
 pcButton = NodePath("DesktopColumns/ComputerApp/BrowserAppBox/AppButton")
 wmpButton = NodePath("DesktopColumns/wmpApp/wmpAppBox/AppButton")
+tyButton = NodePath("DesktopColumns/TYApp/NotesAppBox/AppButton")
 errorApp = NodePath("DesktopColumns/ErrorApp")
 memeFolder = NodePath("DesktopColumns/MemeFolder")
 wmpApp = NodePath("DesktopColumns/wmpApp")
+tyApp = NodePath("DesktopColumns/TYApp")
 classicIcons = Array[Texture2D]([ExtResource("5_15b3c"), ExtResource("5_v2yb1"), ExtResource("9_7ixpq"), ExtResource("8_oaba0"), ExtResource("11_yd4ix"), ExtResource("12_veaf0"), ExtResource("13_tc8uq"), ExtResource("14_gdf8r"), ExtResource("13_15b3c")])
 YTKIcons = Array[Texture2D]([ExtResource("10_3hbvx"), ExtResource("15_2gnni"), ExtResource("16_4nbsr"), ExtResource("14_bk1p3"), ExtResource("18_84hbc"), ExtResource("19_dku7i"), ExtResource("20_veaf0"), ExtResource("21_fkywm"), ExtResource("22_84hbc")])
 desktopColumns = NodePath("DesktopColumns")
@@ -779,6 +782,40 @@ text = "README"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TYApp" type="MarginContainer" parent="IconManager/DesktopColumns" unique_id=986287336]
+visible = false
+custom_minimum_size = Vector2(32, 40)
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="NotesAppBox" type="VBoxContainer" parent="IconManager/DesktopColumns/TYApp" unique_id=1156001]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="AppButton" type="TextureButton" parent="IconManager/DesktopColumns/TYApp/NotesAppBox" unique_id=1866169519]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("20_xjcjm")
+texture_focused = ExtResource("6_js0lu")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="AppName" type="Label" parent="IconManager/DesktopColumns/TYApp/NotesAppBox" unique_id=202321700]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.1)
+theme_override_constants/shadow_outline_size = 2
+theme_override_fonts/font = ExtResource("24_vgxg3")
+theme_override_font_sizes/font_size = 24
+text = "Thank You"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="wmpApp" type="MarginContainer" parent="IconManager/DesktopColumns" unique_id=778072240]
 visible = false
 custom_minimum_size = Vector2(32, 40)
@@ -980,7 +1017,7 @@ script = ExtResource("59_h5tdf")
 taskbar = NodePath("../../Taskbar")
 readmeText = "README
 --------------------------------------------------------------------------------
-v0.1.15 - Final Update (29/12/2026)
+v0.1.15 - Final Update (31/12/2026)
 
 Folders:
 - Folders now open in an Explorer window
@@ -1009,16 +1046,28 @@ Secrets:
 - Finding all 5 secrets now unlocks My Documents, My Pictures, My Music
   and My Videos in the Start Menu
 - Added System Music album and a Thank You note (also need all 5 secrets)
+- Thank You note greets you by name, and gets its own desktop icon
 - Secret 5 now unlocks the extra wallpapers directly, in the Extras folder
 - Removed the Photo Archive download from the photo blog
 - Music Player now switches to the Radial Visualizer when Secret 3 is ready
 - Secret 3 messages are now easier to read (+50% brightness buff)
 - Fixed Secret 3 not starting if the Music Player was already open
 - Fixed Secret 3 ignoring a song that was already playing
+- Fixed the final unlock not appearing if you logged off too early
 
 Startup:
 - Added boot splash screen with a loading bar
+- Added boot sound
 - Web version now has a matching loading bar
+- Updated background for the menu, login, welcome and shutdown screens
+
+Loading Screen:
+- Rebuilt the loading screen as a classic setup screen
+- Added setup steps, so you can see what is loading
+- Added pages with tips, jokes and a few hints ;)
+- Click to skip once loading is done
+- Fixed the game sometimes getting stuck while loading
+- Fixed download errors being hidden by the next download (web)
 
 Media Player:
 - Fullscreen button is now disabled when no video is playing
@@ -1383,6 +1432,46 @@ HINT FOR SECRET 1: 10 Red Errors
 - Error Dialogs + Troll Easter Egg ;)
 - Start Menu (W.I.P)
 - Power Options"
+thankYouText = "Dear [PLAYERNAME],
+
+Whether you're a returning player, or someone new, thank you so much for playing my game! :D
+
+Click \"Format\" and enable Word Wrap for this one please. It'll be easier to read.
+
+I never imagined I would get this far, to be perfectly frank. I'm usually the type of person to jump between different things, often struggling to commit to anything in the long term. Especially nowadays, when it feels like the whole world is collapsing and trying to kill you. But that's 2026 for you. Praying that 2027 will be better, since New Year's is right around the corner. ;)
+
+There's a lot I want to say, but Notepad isn't the best for long stretches of text. I'd be happy if you could humor me, but I understand if you'd rather not :)
+
+---
+
+I came up with the idea for this project during the summer of 2025, when I was jobless, depressed, and high on nostalgia. I'd made some stuff before this, but this was my first game project that was genuinely personal to me. I had this whole story mocked up, with the player following two kids from the 2000s as they grew up with technology around them. It was a sort of mirror/parallel to my own experiences, and meant to serve as a sort of grieving process, hence the name \"Nostalgia Process\".
+
+Part of that was grieving a \"Lost Future\": the memories I was nostalgic for, and the future that technology seemed to promise back then. But on a more meta level, I was also grieving a \"Lost Dream\". Growing up, I wanted to be a game developer, until I realized that working for a game company would be a terrible idea, since having to make games for money would likely ruin game dev for me. Especially given the horror stories I'd heard around that time from big companies like EA and Ubisoft, where the toxicity even leaked into the games they were making. I did not want to be a part of that.
+
+In fact, the original tagline for this game was \"Swan Song for Nostalgia\". I thought this would be the last game I'd ever make, and that I'd move on from game dev forever, like I have with most of my other hobbies.
+
+But I was wrong. In a roundabout sense, I guess I didnt lose the dream completely. Just not in the form I expected it would be :)
+
+Originally, the game was going to have 3 chapters, each set in a different era with its own OS. You'd spend the game chatting with your best friend as the two of you grew up. At first, you're kids on Windows XP, discovering the PC for the first time. Everything is bright, shiny, and full of wonder, and you talk over an AIM style messenger about how cool computers are. Then you're on Windows 7, and now you're in high school, chatting on a social media site akin to Facebook and dreaming of becoming software engineers. Everything looks clean, glassy, and utopian, but your friend is struggling with their grades, and their dad is never home because of his big tech job. In the final chapter, on Windows 11, you've both graduated into the modern job market. The desktop is flat and lifeless, everything is stuffed with ads and slop, your friend can't find work, and their dad just got laid off.
+
+Your interactions with your friend along the way would shape how they saw the world, and whether your friendship survived it. There weren't going to be strictly \"good\" or \"bad\" endings, just a spectrum, where you'd decide for yourself if you did right by them. It was meant to be a story about friendship, the fall of tech optimism, and whether or not hope can endure in these trying times.
+
+So the game was originally going to be largely narrative based, and I had most of the main beats written down. But I couldn't quite figure out how to convey it all through the medium of a video game. I like to think I'm decent at writing character dialogue, but I struggle with consistency, and with developing threads to a natural conclusion. I'm by no means a story writer, and I was hoping to build those skills through this project.
+
+I later narrowed my scope to a tech demo, to explore the mechanics and features that would sit alongside the story. That then expanded massively into what basically amounts to a full-on OS simulator, almost completely removed from any mention of a story. It is what you see in front of you now :D
+
+At this stage, I am beyond satisfied with the current state of this tech demo, and a lot has happened since I started. I got my first full-time job, rekindled some old friendships, watched some missiles explode like fireworks, adopted two kittens, and finished this game, for now. Despite some of the crazy stuff happening internationally, I'm feeling a lot better on a personal note, and this project is a large part of why. I haven't always been consistent in working on it, or in making proper git commits, but it kept me going in a way I can't be grateful enough for.
+
+I'm happy that I actually finished, but I can't escape this sense of dread, or grief, not really sure what to call it TBH. If I had to put it into words, it's like this project helped me cope with the stresses of this year, even when I was no longer high on nostalgia.
+
+I've said this many times before, but I've always viewed game dev as an art form. So this project is both an exercise of my technical skills and my own form of creative expression. That friction you get when you're trying to figure out how something works, and the challenges involved in learning it, is something I enjoy GREATLY. Game dev or otherwise, I'll never understand those who'd rather take the easy way out for a quick buck, unless they're only motivated by superficial stuff like money and clout.
+
+But if you're doing something for fun, and want to make the most of your time, I really want to emphasize that working through a problem earnestly makes a difference. The satisfaction you get from that is unlike anything else, and no one can take it away from you, because it was all you. It makes you feel powerful, almost invincible in that moment. Those little moments are what pushed me through, and let me make this short experience for you to enjoy.
+
+I hope you had fun, and I hope you have a good day today.
+
+Goodbye for now :)
+- Zenko"
 
 [node name="customMemeFolder" parent="AppManager" unique_id=234709906 instance=ExtResource("44_nbjts")]
 visible = false
@@ -1885,9 +1974,20 @@ pfp = NodePath("Profile/PFP_Container/profilePicture")
 nameLabel = NodePath("Profile/VBoxContainer/NameLabel")
 
 [node name="XpWelcome" type="Sprite2D" parent="WelcomeScreen" unique_id=1906733484]
+visible = false
 position = Vector2(320, 180)
 scale = Vector2(1, 0.75)
 texture = ExtResource("4_lbhrr")
+
+[node name="XpBackground" type="TextureRect" parent="WelcomeScreen" unique_id=1517466986]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("76_veukt")
 
 [node name="WelcomeText" type="RichTextLabel" parent="WelcomeScreen" unique_id=1083110451]
 layout_mode = 0
@@ -1961,9 +2061,20 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="XpWelcome" type="Sprite2D" parent="ShutdownScreen" unique_id=1861651782]
+visible = false
 position = Vector2(320, 180)
 scale = Vector2(1, 0.75)
 texture = ExtResource("4_lbhrr")
+
+[node name="XpBackground" type="TextureRect" parent="ShutdownScreen" unique_id=1643524249]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("76_veukt")
 
 [node name="WelcomeText" type="RichTextLabel" parent="ShutdownScreen" unique_id=1591993996]
 layout_mode = 0
@@ -2151,6 +2262,7 @@ metadata/_custom_type_script = "uid://bghaddibpt6f1"
 [connection signal="pressed" from="IconManager/DesktopColumns/ErrorApp/ErrorAppBox/AppButton" to="AppManager" method="_on_troll_button_pressed"]
 [connection signal="pressed" from="IconManager/DesktopColumns/MemeFolder/MemeFolderBox/AppButton" to="AppManager" method="_on_meme_button_pressed"]
 [connection signal="pressed" from="IconManager/DesktopColumns/NotesApp/NotesAppBox/AppButton" to="AppManager" method="_on_textFile_button_pressed"]
+[connection signal="pressed" from="IconManager/DesktopColumns/TYApp/NotesAppBox/AppButton" to="AppManager" method="_on_ty_button_pressed"]
 [connection signal="pressed" from="IconManager/DesktopColumns/wmpApp/wmpAppBox/AppButton" to="AppManager" method="_on_wmp_button_pressed"]
 [connection signal="theme_changed" from="AppManager/settingApp" to="AppManager/settingApp" method="_on_theme_changed"]
 [connection signal="close_requested" from="AppManager/settingApp/Window" to="AppManager/settingApp" method="_on_window_close_requested"]

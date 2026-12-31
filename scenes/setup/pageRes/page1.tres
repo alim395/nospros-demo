@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SetupPage" format=3 uid="uid://ckmq27c24tmn2"]
+
+[ext_resource type="Script" uid="uid://deaiy8tm5g325" path="res://scenes/setup/setupPage.gd" id="1_03off"]
+
+[resource]
+script = ExtResource("1_03off")
+title = "eXperience the Future"
+body = "A whole new world at your fingertips, with near endless possibilities.
+
+Just as you remembered it from back in the day."
+metadata/_custom_type_script = "uid://deaiy8tm5g325"

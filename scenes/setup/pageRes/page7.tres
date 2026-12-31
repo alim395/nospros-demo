@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SetupPage" format=3 uid="uid://dicccb11ragum"]
+
+[ext_resource type="Script" uid="uid://deaiy8tm5g325" path="res://scenes/setup/setupPage.gd" id="1_jslkk"]
+
+[resource]
+script = ExtResource("1_jslkk")
+title = "Are You Listening?"
+body = "Check our totally original music! 
+
+Click the clock for some visuals too. Some songs have more to say than others."
+metadata/_custom_type_script = "uid://deaiy8tm5g325"

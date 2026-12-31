@@ -322,8 +322,8 @@ func _on_textFile_button_pressed() -> void:
 	openTextFile()
 	MusicManager.sfx_player.play_SFX_from_library_poly("click")
 
-func openTextFile() -> void:
-	openNote("README")
+func openTextFile(filename : String = "README") -> void:
+	openNote(filename)
 
 func closeTextInstance() -> void:
 	taskBar.closeTask("README - Notepad")
@@ -400,3 +400,7 @@ func updateAppIcons() -> void:
 			if p.has_method("updateProgramIcon"):
 				p.updateProgramIcon()
 	NotepadWins.updateIcon()
+
+func _on_ty_button_pressed() -> void:
+	openTextFile("Thank You")
+	MusicManager.sfx_player.play_SFX_from_library_poly("click")

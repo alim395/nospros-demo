@@ -25,6 +25,7 @@ func _ready() -> void:
 
 func addThankYouNote() -> void:
 	if getSavedNotepad("Thank You") == null:
+		thankYouText = thankYouText.replace("[PLAYERNAME]",globalParameters.playerName)
 		savedNotepadInstances.push_back(notepadInstance.new("Thank You", thankYouText))
 	for n in get_children():
 		n.updateSubMenu(savedNotepadInstances)

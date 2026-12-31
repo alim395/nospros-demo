@@ -2,12 +2,16 @@ extends Control
 
 @export_file("*.tscn") var nextScenePath : String = "res://scenes/main.tscn"
 @export var logoTime : float = 0.5
-@export var minLoadTime : float = 5.0
+@export var minLoadTime : float = 5.5
 @export var blackTime : float = 2.0
 
 @onready var bar : Control = $Screen/Bar
+@export var bootSound : AudioStreamOggVorbis
 
 func _ready() -> void:
+	if bootSound:
+		$AudioStreamPlayer.stream = bootSound
+		$AudioStreamPlayer.play()
 	$Screen.hide()
 	await get_tree().create_timer(blackTime).timeout
 	$Screen.show()

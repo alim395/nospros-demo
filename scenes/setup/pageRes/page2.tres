@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SetupPage" format=3 uid="uid://dx17vykn38np6"]
+
+[ext_resource type="Script" uid="uid://deaiy8tm5g325" path="res://scenes/setup/setupPage.gd" id="1_225m5"]
+
+[resource]
+script = ExtResource("1_225m5")
+title = "Memories May Be Compressed"
+body = "For your convenience, some details of the past have been removed to save space.
+
+These include viruses, toolbars, and waiting your turn to use the family computer."
+metadata/_custom_type_script = "uid://deaiy8tm5g325"

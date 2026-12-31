@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bclnf0gj35sy7"]
 
 [ext_resource type="Script" uid="uid://bt15ta71d6iww" path="res://scripts/splash.gd" id="1_splash"]
+[ext_resource type="AudioStream" uid="uid://c531d76fgjy21" path="res://audio/sfx/Boot.ogg" id="2_5svwm"]
 [ext_resource type="Script" uid="uid://ysi2wvgqrm35" path="res://scripts/splash_bar.gd" id="2_bar"]
 [ext_resource type="Texture2D" uid="uid://btm5rhkwv2wlv" path="res://sprites/splash/SplashScreen00.png" id="3_image"]
 
@@ -13,6 +14,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_splash")
+bootSound = ExtResource("2_5svwm")
 
 [node name="Black" type="ColorRect" parent="." unique_id=95280149]
 layout_mode = 1
@@ -46,3 +48,6 @@ offset_top = 263.0
 offset_right = 369.0
 offset_bottom = 276.0
 script = ExtResource("2_bar")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=193869372]
+volume_db = -6.0
