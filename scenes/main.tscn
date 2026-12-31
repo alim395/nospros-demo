@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c7pbugsh5ew6t"]
 
 [ext_resource type="Script" uid="uid://bcftsay7b1tfs" path="res://scripts/main.gd" id="1_o5qli"]
-[ext_resource type="Texture2D" uid="uid://bljdv7mfkuqoh" path="res://sprites/backgrounds/XP_Welcome.png" id="2_0wfyh"]
 [ext_resource type="Resource" uid="uid://bmi65rld62jqb" path="res://MMSongs/XPIntro.tres" id="2_tipki"]
 [ext_resource type="Texture2D" uid="uid://dlb1jtlx1wgjj" path="res://sprites/userIcons/chess.jpg" id="4_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://bsvmx2fbyra7a" path="res://sprites/buttons/Settings.png" id="4_eb6dy"]
@@ -55,12 +54,6 @@ corner_radius_bottom_left = 4
 script = ExtResource("1_o5qli")
 backgroundSong = ExtResource("2_tipki")
 shutdownButton = NodePath("ButtonManager/PowerContainer/Quit")
-
-[node name="XpWelcome" type="Sprite2D" parent="." unique_id=571113323]
-visible = false
-position = Vector2(320, 180)
-scale = Vector2(1, 0.75)
-texture = ExtResource("2_0wfyh")
 
 [node name="XpBackground" type="TextureRect" parent="." unique_id=1852004695]
 custom_minimum_size = Vector2(640, 360)

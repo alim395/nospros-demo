@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://2njgyjcuwh7t" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="Resource" uid="uid://cm72m1my2mjmd" path="res://MMSongs/XPLogout.tres" id="3_66xif"]
 [ext_resource type="Texture2D" uid="uid://cr2ref0h8d581" path="res://sprites/backgrounds/wallpapers/Bliss.png" id="4_js0lu"]
-[ext_resource type="Texture2D" uid="uid://bljdv7mfkuqoh" path="res://sprites/backgrounds/XP_Welcome.png" id="4_lbhrr"]
 [ext_resource type="Shader" uid="uid://dfq0esfuvf8kp" path="res://shaders/GaussianBlur.gdshader" id="4_p57ef"]
 [ext_resource type="Shader" uid="uid://bhfkobcbapg2l" path="res://shaders/GrayScale.gdshader" id="4_rysoc"]
 [ext_resource type="Texture2D" uid="uid://b78wusq6vd2ao" path="res://sprites/icons/BrowserClassic2.png" id="5_15b3c"]
@@ -1973,12 +1972,6 @@ script = ExtResource("37_o8ni1")
 pfp = NodePath("Profile/PFP_Container/profilePicture")
 nameLabel = NodePath("Profile/VBoxContainer/NameLabel")
 
-[node name="XpWelcome" type="Sprite2D" parent="WelcomeScreen" unique_id=1906733484]
-visible = false
-position = Vector2(320, 180)
-scale = Vector2(1, 0.75)
-texture = ExtResource("4_lbhrr")
-
 [node name="XpBackground" type="TextureRect" parent="WelcomeScreen" unique_id=1517466986]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 1
@@ -2059,12 +2052,6 @@ offset_right = 640.0
 offset_bottom = 360.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="XpWelcome" type="Sprite2D" parent="ShutdownScreen" unique_id=1861651782]
-visible = false
-position = Vector2(320, 180)
-scale = Vector2(1, 0.75)
-texture = ExtResource("4_lbhrr")
 
 [node name="XpBackground" type="TextureRect" parent="ShutdownScreen" unique_id=1643524249]
 custom_minimum_size = Vector2(640, 360)
